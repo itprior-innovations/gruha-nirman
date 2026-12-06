@@ -2,592 +2,310 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Edde Gruha Nirman Projects — A Name You Can Trust</title>
-<meta name="description" content="VMRDA & AP RERA-approved open plots and villas across Visakhapatnam. Seven layouts from Bhogapuram to Bhimili. Edde Gruha Nirman Projects.">
-<link rel="icon" href="assets/logo.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gruha Nirman Projects — A Name You Can Trust</title>
+<meta name="description" content="Gruha Nirman Projects — VMRDA-approved premium open plots across Vizag. Fly through every layout before you visit.">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --cream:#f5f0e6; --cream2:#efe8d9; --ink:#191510; --ink2:#4c4335;
-  --gold:#a8832a; --gold2:#d4af37; --dark:#0e0c08; --line:rgba(25,21,16,.14);
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:auto}
-body{background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-.serif{font-family:Fraunces,Georgia,serif}
-img{display:block;max-width:100%}
-a{color:inherit}
-::selection{background:var(--gold2);color:var(--dark)}
-
-/* ---------- veil ---------- */
-#veil{position:fixed;inset:0;background:var(--cream);z-index:60;display:flex;flex-direction:column;gap:18px;align-items:center;justify-content:center;transition:opacity .7s ease}
-#veil img{width:120px;border-radius:14px}
-#veil .vt{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--ink2)}
-
-/* ---------- nav ---------- */
-.nav{position:fixed;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:center;padding:16px 26px;z-index:40;mix-blend-mode:difference;color:#f5f0e6}
-.nav .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.nav .brand img{width:40px;height:40px;object-fit:contain;background:#f5f0e6;border-radius:9px;padding:3px}
-.nav .brand b{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:15px;letter-spacing:.14em;text-transform:uppercase}
-.nav .links{display:flex;gap:26px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;align-items:center}
-.nav .links a{text-decoration:none;opacity:.8}
-.nav .links a:hover{opacity:1}
-.nav .wa{border:1px solid currentColor;border-radius:999px;padding:9px 18px;opacity:1!important}
-@media(max-width:820px){.nav .links a:not(.wa){display:none}}
-
-/* ---------- hero ---------- */
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:14vh 22px 8vh;position:relative}
-.kick{letter-spacing:.4em;text-transform:uppercase;font-size:11px;color:var(--gold);font-weight:600}
-.hero h1{font-size:clamp(46px,9.4vw,110px);font-weight:400;line-height:1.02;margin:22px 0 20px;letter-spacing:-.01em}
-.hero h1 em{font-style:italic;color:var(--gold)}
-.hero .sub{color:var(--ink2);font-size:clamp(14px,2.2vw,17px);max-width:600px;line-height:1.7}
-.hero .heroimg{margin-top:7vh;width:min(1100px,94vw);border-radius:22px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(25,21,16,.45)}
-.hero .heroimg img{width:100%;height:min(62vh,620px);object-fit:cover;transform:scale(1.12)}
-.hint{margin-top:5vh;font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--ink2);animation:bob 2.4s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(7px)}}
-
-/* ---------- film track ---------- */
-#track{height:760vh;position:relative;background:var(--dark)}
-#stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--dark)}
-.film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .22s linear;pointer-events:none}
-#scrim{position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(to top,rgba(14,12,8,.82) 0%,rgba(14,12,8,.25) 45%,rgba(14,12,8,.12) 70%,rgba(14,12,8,.3))}
-.beat{position:absolute;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;text-align:center;pointer-events:none;opacity:0;transition:opacity .45s ease;z-index:6;padding:16px 32px 18px;border-radius:20px;background:rgba(14,12,8,.62);border:1px solid rgba(212,175,55,.25);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--cream)}
-.beat.on{opacity:1}
-.beat h2{font-size:clamp(26px,4.8vw,50px);font-weight:400}
-.beat h2 em{font-style:italic;color:var(--gold2)}
-.beat p{color:#cfc4ad;font-size:clamp(12.5px,1.9vw,15.5px);margin-top:9px;letter-spacing:.05em}
-.beat.top{top:10svh}.beat.bot{bottom:9svh}
-#finale{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;opacity:0;transition:opacity .6s ease;background:radial-gradient(ellipse at center,rgba(14,12,8,.55),rgba(14,12,8,.88));color:var(--cream);padding:0 22px}
-#finale.on{opacity:1}
-#finale img{width:104px;border-radius:16px;background:#f5f0e6;padding:6px}
-#finale h2{font-size:clamp(30px,6vw,64px);font-weight:400}
-#finale h2 em{font-style:italic;color:var(--gold2)}
-#finale p{color:#cfc4ad;font-size:14px;letter-spacing:.08em}
-.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:120px;height:2px;background:rgba(245,240,230,.18);border-radius:2px;z-index:39;opacity:0;transition:opacity .3s}
-.bar.on{opacity:1}
-.bar i{display:block;height:100%;width:0;background:var(--gold2);border-radius:2px}
-
-/* ---------- sections ---------- */
-section{position:relative}
-.wrap{width:min(1180px,92vw);margin:0 auto}
-.eyebrow{letter-spacing:.34em;text-transform:uppercase;font-size:11px;color:var(--gold);font-weight:600;margin-bottom:16px}
-.big{font-size:clamp(32px,5.6vw,64px);font-weight:400;line-height:1.12;letter-spacing:-.01em}
-.big em{font-style:italic;color:var(--gold)}
-
-/* manifesto */
-.manifesto{padding:18vh 0 14vh;background:var(--cream)}
-.manifesto .big{max-width:1000px}
-.manifesto .md{margin-top:8vh;display:flex;gap:22px;align-items:center;border-top:1px solid var(--line);padding-top:30px}
-.manifesto .md .role{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink2)}
-.manifesto .md .name{font-family:Fraunces,Georgia,serif;font-size:22px}
-.stats{display:flex;gap:0;margin-top:9vh;border-top:1px solid var(--line)}
-.stat{flex:1;padding:30px 10px 0;border-left:1px solid var(--line)}
-.stat:first-child{border-left:0;padding-left:0}
-.stat .n{font-family:Fraunces,Georgia,serif;font-size:clamp(34px,4.6vw,54px);color:var(--ink)}
-.stat .l{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);margin-top:6px}
-@media(max-width:700px){.stats{flex-wrap:wrap}.stat{flex:1 1 40%}}
-
-/* index list */
-.index{background:var(--dark);color:var(--cream);padding:16vh 0}
-.index .big{color:var(--cream)}
-.index .big em{color:var(--gold2)}
-.plist{margin-top:8vh;border-top:1px solid rgba(245,240,230,.14)}
-.prow{display:grid;grid-template-columns:70px 1fr auto auto;gap:18px;align-items:baseline;padding:26px 6px;border-bottom:1px solid rgba(245,240,230,.14);text-decoration:none;transition:background .3s,padding .3s}
-.prow:hover{background:rgba(212,175,55,.07);padding-left:16px}
-.prow .no{font-family:Fraunces,Georgia,serif;font-size:15px;color:var(--gold2)}
-.prow .nm{font-family:Fraunces,Georgia,serif;font-size:clamp(20px,3.4vw,34px);font-weight:400}
-.prow .ar{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#b7ab92}
-.prow .pr{font-family:Fraunces,Georgia,serif;font-size:clamp(15px,2vw,20px);color:var(--gold2);white-space:nowrap}
-@media(max-width:700px){.prow{grid-template-columns:44px 1fr;row-gap:4px}.prow .ar{grid-column:2}.prow .pr{grid-column:2}}
-
-/* chapters */
-.chapter{padding:16vh 0;border-top:1px solid var(--line)}
-.chapter .head{display:grid;grid-template-columns:110px 1fr;gap:24px;align-items:start;margin-bottom:7vh}
-.chapter .no{font-family:Fraunces,Georgia,serif;font-size:clamp(50px,7vw,88px);color:transparent;-webkit-text-stroke:1px var(--gold);line-height:1}
-.chapter h3{font-size:clamp(30px,5vw,56px);font-weight:400;line-height:1.06}
-.chapter h3 em{font-style:italic;color:var(--gold)}
-.chapter .loc{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink2);margin-top:12px}
-.chapter .body{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:start}
-.chapter.flip .body{grid-template-columns:7fr 5fr}
-.chapter.flip .col-t{order:2}
-.price{font-family:Fraunces,Georgia,serif;font-size:clamp(30px,4vw,44px);color:var(--ink)}
-.price span{font-size:15px;font-family:Inter,sans-serif;color:var(--ink2)}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
-.badge{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:7px 14px;font-weight:600}
-.hls{list-style:none;margin:6px 0 26px}
-.hls li{padding:13px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--ink2);line-height:1.55;display:flex;gap:12px}
-.hls li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold2);margin-top:7px;flex:none}
-.enq{display:inline-block;text-decoration:none;border:1px solid var(--ink);color:var(--ink);padding:14px 30px;border-radius:999px;letter-spacing:.2em;text-transform:uppercase;font-size:11.5px;font-weight:600;transition:background .3s,color .3s}
-.enq:hover{background:var(--ink);color:var(--cream)}
-.col-i{display:grid;gap:22px}
-.col-i figure{border-radius:18px;overflow:hidden;box-shadow:0 30px 70px -28px rgba(25,21,16,.4)}
-.col-i figure img{width:100%;height:auto;transform:scale(1.06)}
-.col-i figcaption{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);padding:12px 4px 0}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-@media(max-width:900px){
-  .chapter .body,.chapter.flip .body{grid-template-columns:1fr;gap:34px}
-  .chapter.flip .col-t{order:0}
-  .chapter .head{grid-template-columns:1fr;gap:6px}
-}
-
-/* amenities */
-.amen{background:var(--dark);color:var(--cream);padding:16vh 0}
-.amen .big{color:var(--cream)}.amen .big em{color:var(--gold2)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:rgba(245,240,230,.12);margin-top:8vh;border:1px solid rgba(245,240,230,.12)}
-.cell{background:var(--dark);padding:34px 26px}
-.cell .t{font-family:Fraunces,Georgia,serif;font-size:19px;margin-bottom:8px}
-.cell .d{font-size:12.5px;color:#b7ab92;line-height:1.6}
-.cell .ic{width:30px;height:30px;margin-bottom:16px;color:var(--gold2)}
-
-/* trust strip */
-.trust{padding:12vh 0;background:var(--cream2)}
-.trust .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:6vh}
-.tcard{background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:30px}
-.tcard .t{font-family:Fraunces,Georgia,serif;font-size:21px;margin-bottom:10px}
-.tcard .d{font-size:13.5px;color:var(--ink2);line-height:1.65}
-.fineprint{margin-top:5vh;font-size:12px;color:var(--ink2);line-height:1.8;border-top:1px solid var(--line);padding-top:18px}
-
-/* visit */
-.visit{background:var(--dark);color:var(--cream);padding:16vh 0 12vh;text-align:center}
-.visit .big{color:var(--cream)}.visit .big em{color:var(--gold2)}
-.visit .addr{margin:5vh auto 0;max-width:520px;color:#cfc4ad;line-height:1.9;font-size:15px}
-.visit .row{display:flex;gap:16px;justify-content:center;margin-top:5vh;flex-wrap:wrap}
-.visit .cta{display:inline-block;text-decoration:none;padding:16px 36px;border-radius:999px;letter-spacing:.2em;text-transform:uppercase;font-size:12px;font-weight:600}
-.visit .cta.gold{background:var(--gold2);color:var(--dark)}
-.visit .cta.ghost{border:1px solid rgba(245,240,230,.4);color:var(--cream)}
-footer{background:var(--dark);color:#8d8271;padding:40px 24px 70px;text-align:center;font-size:11.5px;line-height:2;border-top:1px solid rgba(245,240,230,.1)}
-footer a{color:#b7ab92;text-decoration:none}
-
-/* flagship panel */
-.flag{background:var(--dark);color:var(--cream);border-radius:22px;padding:56px 42px;text-align:center;box-shadow:0 30px 70px -28px rgba(25,21,16,.5)}
-.flag-n{font-size:clamp(46px,6vw,72px);color:var(--gold2)}
-.flag-l{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:#b7ab92;margin-top:10px}
-.flag-d{margin-top:26px;font-size:14px;color:#cfc4ad;line-height:1.75;border-top:1px solid rgba(245,240,230,.14);padding-top:24px}
-/* reveal */
-.rv{opacity:0;transform:translateY(46px);transition:opacity .9s cubic-bezier(.22,.61,.36,1),transform .9s cubic-bezier(.22,.61,.36,1)}
-.rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+  :root { --gold: #d8b36a; --ink: #0b0e11; }
+  html { scroll-behavior: auto; }
+  body { background: var(--ink); color: #e9e4d8; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+  .serif { font-family: 'Cormorant Garamond', serif; }
+  .glass { background: rgba(12, 14, 17, .55); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,.09); }
+  .pill-link { letter-spacing: .18em; font-size: 11px; font-weight: 500; color: rgba(233,228,216,.75); transition: color .3s; }
+  .pill-link:hover { color: var(--gold); }
+  .chip { font-size: 10px; letter-spacing: .14em; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); color: rgba(233,228,216,.8); }
+  .plot { cursor: pointer; transition: all .35s cubic-bezier(.4,0,.2,1); }
+  .plot rect { fill: rgba(216,179,106,.08); stroke: rgba(216,179,106,.45); stroke-width: 1; transition: all .35s; }
+  .plot:hover rect, .plot.active rect { fill: rgba(216,179,106,.4); stroke: var(--gold); }
+  .plot text { fill: rgba(233,228,216,.85); font-size: 10px; letter-spacing: .12em; font-family: 'Inter'; }
+  .plot.active text { fill: #0b0e11; font-weight: 600; }
+  .tod-btn { transition: all .3s; }
+  .tod-btn.active { background: var(--gold); color: #0b0e11; border-color: var(--gold); }
+  .scroll-line { width: 1px; height: 56px; background: linear-gradient(to bottom, transparent, var(--gold)); animation: drip 2.2s ease-in-out infinite; }
+  @keyframes drip { 0%{transform:scaleY(0);transform-origin:top} 45%{transform:scaleY(1);transform-origin:top} 55%{transform:scaleY(1);transform-origin:bottom} 100%{transform:scaleY(0);transform-origin:bottom} }
+  video { object-fit: cover; }
+  .stage-media { transition: filter 1.2s ease; }
+  .tod-morning { filter: brightness(1.08) saturate(1.15) sepia(.18) hue-rotate(-8deg); }
+  .tod-day { filter: none; }
+  .tod-sunset { filter: brightness(.92) saturate(1.7) sepia(.4) hue-rotate(-18deg); }
+  .tod-night { filter: brightness(.42) saturate(.55) hue-rotate(18deg) contrast(1.08); }
+  .fade-up { opacity: 0; transform: translateY(40px); }
+  ::-webkit-scrollbar { width: 4px; } ::-webkit-scrollbar-thumb { background: rgba(216,179,106,.4); }
 </style>
 </head>
 <body>
 
-<div id="veil"><img src="assets/logo.png" alt="GNP logo"><div class="vt">A name you can trust</div></div>
+<!-- FLOATING PILL NAV -->
+<nav id="nav" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 glass rounded-full px-6 md:px-8 py-3 flex items-center gap-5 md:gap-8 opacity-0">
+  <button data-goto="#projects" class="pill-link hidden md:block">PROJECTS</button>
+  <button data-goto="#picker" class="pill-link hidden md:block">LAYOUTS</button>
+  <button data-goto="#location" class="pill-link hidden lg:block">LOCATION</button>
+  <img src="assets/logo.png" alt="GNP" class="h-7 md:h-8 w-auto cursor-pointer" data-goto="#hero">
+  <button data-goto="#visit" class="text-[11px] tracking-[.18em] font-semibold px-4 py-2 rounded-full bg-[var(--gold)] text-[#0b0e11] hover:bg-[#e8c886] transition-colors whitespace-nowrap">BOOK A SITE VISIT</button>
+</nav>
 
-<div class="nav">
-  <a class="brand" href="#top"><img src="assets/logo.png" alt="GNP"><b>Edde GNP</b></a>
-  <div class="links">
-    <a href="#projects">Projects</a>
-    <a href="#amenities">Amenities</a>
-    <a href="#visit">Visit</a>
-    <a class="wa" href="https://wa.me/9197004955988?text=Hello%20GNP%2C%20I%20saw%20your%20website%20and%20want%20plot%20details." target="_blank" rel="noopener">WhatsApp</a>
+<!-- 1 · HERO -->
+<section id="hero" class="relative h-screen w-full overflow-hidden">
+  <video class="absolute inset-0 w-full h-full" src="assets/film-flow.mp4" autoplay muted loop playsinline></video>
+  <div class="absolute inset-0 bg-gradient-to-b from-[#0b0e11cc] via-transparent to-[#0b0e11]"></div>
+  <div class="relative z-10 h-full flex flex-col items-center justify-center text-center px-6">
+    <img id="heroLogo" src="assets/logo.png" alt="Gruha Nirman Projects" class="w-44 md:w-64 fade-up">
+    <h1 id="heroTitle" class="serif text-4xl md:text-7xl mt-6 leading-tight fade-up">A name you can trust.</h1>
+    <p id="heroSub" class="mt-4 text-xs md:text-sm tracking-[.3em] text-[rgba(233,228,216,.65)] fade-up">VMRDA-APPROVED PLOTTED COMMUNITIES · VIZAG</p>
+  </div>
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-3">
+    <span class="text-[10px] tracking-[.35em] text-[rgba(233,228,216,.55)]">SCROLL TO FLY IN</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- 2 · SCROLL FLY-THROUGH -->
+<section id="fly" class="relative h-[320vh]">
+  <div id="flyStage" class="sticky top-0 h-screen w-full overflow-hidden">
+    <video id="flyVideo" class="absolute inset-0 w-full h-full" src="assets/film-river.mp4" muted playsinline preload="auto"></video>
+    <div class="absolute inset-0 bg-[#0b0e11] opacity-30 pointer-events-none"></div>
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+      <h2 id="flyCap1" class="serif absolute text-3xl md:text-6xl text-center px-6 opacity-0">You can't walk the land<br>from a brochure.</h2>
+      <h2 id="flyCap2" class="serif absolute text-3xl md:text-6xl text-center px-6 opacity-0">So we fly you in.</h2>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · PICK YOUR LAYOUT -->
+<section id="picker" class="relative min-h-screen w-full py-24 px-6 md:px-16 flex flex-col justify-center" style="background: radial-gradient(1200px 700px at 75% 30%, #17202a 0%, #0b0e11 60%);">
+  <p class="text-[10px] tracking-[.35em] text-[var(--gold)] mb-3" id="projects">THE PROJECTS</p>
+  <h2 class="serif text-4xl md:text-6xl mb-12">Pick your layout.</h2>
+  <div class="grid lg:grid-cols-[380px_1fr] gap-10 items-center">
+    <!-- glass info panel -->
+    <div id="pickPanel" class="glass rounded-2xl p-8 min-h-[300px]">
+      <p class="text-[10px] tracking-[.3em] text-[var(--gold)]" id="ppKicker">LAYOUT 01</p>
+      <h3 class="serif text-3xl mt-2" id="ppName">E Airport City</h3>
+      <p class="text-sm text-[rgba(233,228,216,.6)] mt-1" id="ppArea">Denkada, Vizag</p>
+      <div class="mt-6 flex items-end gap-2">
+        <span class="serif text-4xl text-[var(--gold)]" id="ppPrice">₹16,500</span>
+        <span class="text-xs text-[rgba(233,228,216,.55)] mb-2">/ sq. yd</span>
+      </div>
+      <div class="flex gap-2 mt-5 flex-wrap" id="ppTags"></div>
+      <button id="ppFly" class="mt-8 w-full py-3 rounded-full bg-[var(--gold)] text-[#0b0e11] text-xs tracking-[.2em] font-semibold hover:bg-[#e8c886] transition-colors">FLY INTO THIS LAYOUT ↓</button>
+    </div>
+    <!-- schematic map -->
+    <div class="w-full">
+      <svg id="map" viewBox="0 0 800 460" class="w-full h-auto select-none">
+        <g opacity=".35" stroke="rgba(255,255,255,.12)" fill="none">
+          <path d="M40 60 H760 M40 160 H760 M40 260 H760 M40 360 H760 M150 20 V440 M350 20 V440 M550 20 V440 M700 20 V440"/>
+          <path d="M40 420 C 250 380, 500 440, 760 400" stroke="rgba(216,179,106,.25)" stroke-dasharray="4 6"/>
+        </g>
+        <g id="plots"></g>
+        <text x="40" y="445" fill="rgba(233,228,216,.35)" font-size="10" letter-spacing="2">INDICATIVE SCHEMATIC · NOT TO SCALE · SEVEN COMMUNITIES ACROSS VIZAG</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · PROJECT STAGE (fly-in) -->
+<section id="stage" class="relative h-screen w-full overflow-hidden flex items-center justify-center">
+  <div id="stageFrame" class="relative w-full h-full overflow-hidden">
+    <video id="stageVideo" class="stage-media absolute inset-0 w-full h-full tod-day" src="assets/film-airport.mp4" muted loop autoplay playsinline></video>
+    <div class="absolute inset-0 bg-gradient-to-t from-[#0b0e11e6] via-transparent to-[#0b0e1180]"></div>
+  </div>
+  <!-- glass card -->
+  <div id="stageCard" class="absolute z-10 left-6 md:left-16 bottom-24 md:bottom-auto md:top-1/2 md:-translate-y-1/2 glass rounded-2xl p-7 md:p-9 w-[calc(100%-3rem)] max-w-md">
+    <button id="backToMap" class="text-[10px] tracking-[.25em] text-[rgba(233,228,216,.6)] hover:text-[var(--gold)] transition-colors">← BACK TO THE MAP</button>
+    <h3 id="stName" class="serif text-4xl mt-3">E Airport City</h3>
+    <p id="stArea" class="text-sm text-[rgba(233,228,216,.6)] mt-1">Denkada, Vizag</p>
+    <div class="h-px bg-white/10 my-5"></div>
+    <div class="grid grid-cols-2 gap-y-4 text-sm">
+      <div><p class="text-[9px] tracking-[.25em] text-[rgba(233,228,216,.5)]">PRICE</p><p id="stPrice" class="serif text-2xl text-[var(--gold)] mt-1">₹16,500<span class="text-xs text-[rgba(233,228,216,.55)]"> /yd²</span></p></div>
+      <div><p class="text-[9px] tracking-[.25em] text-[rgba(233,228,216,.5)]">STATUS</p><p id="stStatus" class="mt-1 text-[13px]">Open plots available</p></div>
+      <div class="col-span-2"><p class="text-[9px] tracking-[.25em] text-[rgba(233,228,216,.5)]">APPROVALS</p><p id="stAppr" class="mt-1 text-[12px] leading-relaxed text-[rgba(233,228,216,.85)]"></p></div>
+    </div>
+    <p id="stNote" class="text-[11px] text-[rgba(233,228,216,.5)] mt-4">+₹200/yd² for north, east &amp; corner plots</p>
+    <div class="flex gap-3 mt-6">
+      <button id="openPlan" class="flex-1 py-3 rounded-full border border-[rgba(216,179,106,.6)] text-[var(--gold)] text-[11px] tracking-[.18em] font-semibold hover:bg-[rgba(216,179,106,.12)] transition-colors">MASTER PLAN</button>
+      <a id="stWa" href="#" target="_blank" rel="noopener" class="flex-1 py-3 rounded-full bg-[var(--gold)] text-[#0b0e11] text-[11px] tracking-[.18em] font-semibold text-center hover:bg-[#e8c886] transition-colors">ENQUIRE ↗</a>
+    </div>
+    <!-- time of day -->
+    <div class="mt-6">
+      <p class="text-[9px] tracking-[.25em] text-[rgba(233,228,216,.5)] mb-2">SEE IT THROUGH THE DAY</p>
+      <div class="flex gap-2">
+        <button class="tod-btn chip" data-tod="tod-morning">MORNING</button>
+        <button class="tod-btn chip active" data-tod="tod-day">DAY</button>
+        <button class="tod-btn chip" data-tod="tod-sunset">SUNSET</button>
+        <button class="tod-btn chip" data-tod="tod-night">NIGHT</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · MASTER PLAN MODAL -->
+<div id="planModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-6" style="background:rgba(5,6,8,.85);backdrop-filter:blur(10px)">
+  <div class="glass rounded-2xl max-w-3xl w-full p-8 relative">
+    <button id="closePlan" class="absolute top-4 right-5 text-2xl text-[rgba(233,228,216,.6)] hover:text-[var(--gold)]">×</button>
+    <p class="text-[10px] tracking-[.3em] text-[var(--gold)]">MASTER PLAN</p>
+    <h3 id="pmName" class="serif text-3xl mt-1 mb-6">E Airport City</h3>
+    <svg viewBox="0 0 640 360" class="w-full h-auto rounded-lg" style="background:#10151c">
+      <g stroke="rgba(216,179,106,.3)" fill="none"><path d="M30 40 H610 M30 140 H610 M30 240 H610 M30 330 H610 M140 20 V350 M320 20 V350 M480 20 V350"/></g>
+      <g id="pmPlots"></g>
+      <text x="30" y="352" fill="rgba(233,228,216,.4)" font-size="9" letter-spacing="2">SCHEMATIC ONLY · PLOT DIMENSIONS &amp; ORIENTATION PER APPROVED LAYOUT · VISIT SITE FOR SURVEY</text>
+    </svg>
+    <div class="flex gap-4 mt-4 text-[11px] text-[rgba(233,228,216,.7)]">
+      <span><i class="inline-block w-3 h-3 rounded-sm mr-1" style="background:rgba(216,179,106,.5)"></i>Available</span>
+      <span><i class="inline-block w-3 h-3 rounded-sm mr-1" style="background:rgba(120,130,140,.35)"></i>Held</span>
+      <span><i class="inline-block w-3 h-3 rounded-sm mr-1" style="background:rgba(216,179,106,.15)"></i>Road / green</span>
+    </div>
   </div>
 </div>
 
-<header class="hero" id="top">
-  <div class="kick">Edde Gruha Nirman Projects · Visakhapatnam</div>
-  <h1 class="serif">A name you<br><em>can trust.</em></h1>
-  <p class="sub">VMRDA &amp; AP RERA-approved open plots and villas across seven layouts — from Bhogapuram's runway to the banks of the Gostani.</p>
-  <div class="heroimg" data-plx="0.06"><img src="assets/hero-poster.jpg" alt="Aerial view of a GNP layout near Bhogapuram"></div>
-  <div class="hint">Scroll — the sites speak</div>
-</header>
+<!-- 6 · LOCATION -->
+<section id="location" class="py-24 px-6 md:px-16">
+  <p class="text-[10px] tracking-[.35em] text-[var(--gold)] mb-3">LOCATION</p>
+  <h2 class="serif text-4xl md:text-6xl mb-10">Seven addresses.<br>One coastline.</h2>
+  <div id="locList" class="divide-y divide-white/10 max-w-3xl"></div>
+</section>
 
-<!-- ===== scroll film ===== -->
-<div id="track">
-  <div id="stage">
-    <video class="film" id="vA" muted playsinline preload="auto" src="assets/film-airport.mp4"></video>
-    <video class="film" id="vB" muted playsinline preload="auto" src="assets/film-river.mp4"></video>
-    <video class="film" id="vC" muted playsinline preload="auto" src="assets/film-site.mp4"></video>
-    <div id="scrim"></div>
-    <div class="beat top" id="b0"><h2 class="serif">From the <em>runway's shadow</em></h2><p>E Airport City — 10 acres beside Bhogapuram International Airport</p></div>
-    <div class="beat bot" id="b1"><h2 class="serif">Gated. Blacktop. <em>Ready.</em></h2><p>Entrance arch, 40-ft roads, open electricity with street lights</p></div>
-    <div class="beat top" id="b2"><h2 class="serif">On the <em>Gostani's banks</em></h2><p>River Front @ Bhimili — open plots and duplex villas by the river</p></div>
-    <div class="beat bot" id="b3"><h2 class="serif">Built, <em>not promised</em></h2><p>GNP layouts on the ground — roads, compound walls, plantation</p></div>
-    <div id="finale">
-      <img src="assets/logo.png" alt="GNP">
-      <h2 class="serif">Seven layouts.<br><em>One name.</em></h2>
-      <p>Keep scrolling — every project, every price, on record.</p>
-    </div>
-  </div>
-</div>
-<div class="bar" id="bar"><i id="barfill"></i></div>
-
-<!-- ===== manifesto ===== -->
-<section class="manifesto">
-  <div class="wrap">
-    <div class="eyebrow rv">The company</div>
-    <h2 class="big serif rv">A trusted real-estate house in Visakhapatnam, building <em>approved, bankable layouts</em> — open plots and villas in the corridors the city is growing into.</h2>
-    <div class="stats">
-      <div class="stat rv"><div class="n serif" data-count="7">0</div><div class="l">Layouts on sale</div></div>
-      <div class="stat rv" data-d="80"><div class="n serif" data-count="2">0</div><div class="l">Districts — Vizag &amp; Vizianagaram</div></div>
-      <div class="stat rv" data-d="160"><div class="n serif">100%</div><div class="l">Vaasthu &amp; clear titles</div></div>
-      <div class="stat rv" data-d="240"><div class="n serif">Spot</div><div class="l">Registration &amp; bank loans</div></div>
-    </div>
-    <div class="md rv">
-      <div><div class="name serif">D. Santosh</div><div class="role">Managing Director</div></div>
-    </div>
+<!-- 7 · VISIT -->
+<section id="visit" class="relative py-32 px-6 text-center" style="background: radial-gradient(800px 400px at 50% 100%, #1a1410 0%, #0b0e11 70%);">
+  <h2 class="serif text-4xl md:text-6xl">Walk it for real.</h2>
+  <p class="text-sm text-[rgba(233,228,216,.6)] mt-4 max-w-md mx-auto">Free site visit, every day. Our team picks you up, walks every plot with you, and shows you the papers before you decide.</p>
+  <div class="flex flex-col sm:flex-row gap-4 justify-center mt-10">
+    <a href="https://wa.me/919704955988?text=Hi%20Gruha%20Nirman%2C%20I%27d%20like%20to%20book%20a%20site%20visit." target="_blank" rel="noopener" class="px-10 py-4 rounded-full bg-[var(--gold)] text-[#0b0e11] text-xs tracking-[.2em] font-semibold hover:bg-[#e8c886] transition-colors">BOOK ON WHATSAPP</a>
+    <a href="tel:+919704955988" class="px-10 py-4 rounded-full border border-[rgba(216,179,106,.6)] text-[var(--gold)] text-xs tracking-[.2em] font-semibold hover:bg-[rgba(216,179,106,.12)] transition-colors">CALL 97049 55988</a>
   </div>
 </section>
 
-<!-- ===== index ===== -->
-<section class="index" id="projects">
-  <div class="wrap">
-    <div class="eyebrow rv">The record</div>
-    <h2 class="big serif rv">Seven layouts, <em>one price book.</em></h2>
-    <div class="plist rv">
-      <a class="prow" href="#p1"><span class="no">01</span><span class="nm">E Airport City</span><span class="ar">Denkada · Vizianagaram</span><span class="pr">₹16,500 / sq.yd</span></a>
-      <a class="prow" href="#p2"><span class="no">02</span><span class="nm">Highway Pearl Phase III</span><span class="ar">Pusapatirega</span><span class="pr">₹17,000 / sq.yd</span></a>
-      <a class="prow" href="#p3"><span class="no">03</span><span class="nm">Manikandan Greencity I</span><span class="ar">Pandalapaka</span><span class="pr">₹22,500 / sq.yd</span></a>
-      <a class="prow" href="#p4"><span class="no">04</span><span class="nm">Manikandan Greencity II</span><span class="ar">Pandalapaka</span><span class="pr">₹22,500 / sq.yd</span></a>
-      <a class="prow" href="#p5"><span class="no">05</span><span class="nm">River Front @ Bhimili</span><span class="ar">Bhimili Chittivalasa</span><span class="pr">₹31,500 / sq.yd</span></a>
-      <a class="prow" href="#p6"><span class="no">06</span><span class="nm">New Anandapuram</span><span class="ar">Anandapuram</span><span class="pr">₹36,500 / sq.yd</span></a>
-      <a class="prow" href="#p7"><span class="no">07</span><span class="nm">Punyagiri Township</span><span class="ar">Thatipudi</span><span class="pr">₹12,500 / sq.yd</span></a>
-    </div>
+<footer class="px-6 md:px-16 py-12 border-t border-white/10 text-[12px] text-[rgba(233,228,216,.5)] flex flex-col md:flex-row gap-6 justify-between">
+  <div>
+    <img src="assets/logo.png" class="h-8 mb-3" alt="GNP">
+    <p>Gruha Nirman Projects · MD: D. Santosh</p>
+    <p>Flat 101 &amp; 102, Block-7, Paras Paradise, Old Dairy Farm, Visakhapatnam 530040</p>
   </div>
-</section>
-
-<!-- ===== 01 airport city ===== -->
-<section class="chapter" id="p1">
-  <div class="wrap">
-    <div class="head"><div class="no rv">01</div>
-      <div><h3 class="serif rv">E Airport City — <em>smart investment meets smart location</em></h3>
-      <div class="loc rv">Gunupuru Village · Denkada Mandal · Vizianagaram District</div></div>
-    </div>
-    <div class="body">
-      <div class="col-t">
-        <div class="price rv">₹16,500 <span>per sq.yd</span></div>
-        <div class="badges rv"><span class="badge">VMRDA 89/2020/1167</span><span class="badge">AP RERA P02270065681</span><span class="badge">Gated community</span></div>
-        <ul class="hls">
-          <li class="rv">Beside Bhogapuram International Airport — the corridor Vizag is growing into</li>
-          <li class="rv" data-d="60">10-acre VMRDA-approved gated layout with grand entrance arch</li>
-          <li class="rv" data-d="120">40-ft blacktop roads, underground drainage, open electricity with street lights</li>
-          <li class="rv" data-d="180">Clubhouse, swimming pool, jogging track, kids' play area, box cricket</li>
-        </ul>
-        <a class="enq rv" href="https://wa.me/9197004955988?text=Hello%20GNP%2C%20I%27m%20interested%20in%20E%20Airport%20City%20(Denkada).%20Please%20share%20plot%20details%20and%20a%20site%20visit%20slot." target="_blank" rel="noopener">Enquire on WhatsApp</a>
-      </div>
-      <div class="col-i">
-        <figure class="rv" data-plx="0.05"><img src="assets/airport-render.jpg" alt="E Airport City — smart investment meets smart location"><figcaption>Launch brochure — E Airport City</figcaption></figure>
-        <figure class="rv" data-plx="0.09"><img src="assets/airport-layout.jpg" alt="E Airport City approved layout plan"><figcaption>Approved layout plan</figcaption></figure>
-      </div>
-    </div>
+  <div class="md:text-right">
+    <p>97049 55988 · gruhanirmanprojects@gmail.com</p>
+    <p class="mt-2">All layouts VMRDA-approved · RERA-registered where noted</p>
   </div>
-</section>
-
-<!-- ===== 02 highway pearl ===== -->
-<section class="chapter flip" id="p2">
-  <div class="wrap">
-    <div class="head"><div class="no rv">02</div>
-      <div><h3 class="serif rv">Highway Pearl III — <em>live where the highway works for you</em></h3>
-      <div class="loc rv">Pusapatirega · Vizianagaram District</div></div>
-    </div>
-    <div class="body">
-      <div class="col-t">
-        <div class="price rv">₹17,000 <span>per sq.yd</span></div>
-        <div class="badges rv"><span class="badge">2 BHK houses</span><span class="badge">Open plots</span></div>
-        <ul class="hls">
-          <li class="rv">2 BHK independent houses and open plots, from ₹29 lakhs onwards</li>
-          <li class="rv" data-d="60">Phase III of an established GNP community on the highway corridor</li>
-          <li class="rv" data-d="120">Developed internal roads, compound walls and avenue plantation</li>
-        </ul>
-        <a class="enq rv" href="https://wa.me/9197004955988?text=Hello%20GNP%2C%20I%27m%20interested%20in%20Highway%20Pearl%20Phase%20III%20(Pusapatirega).%20Please%20share%20details." target="_blank" rel="noopener">Enquire on WhatsApp</a>
-      </div>
-      <div class="col-i">
-        <figure class="rv" data-plx="0.05"><img src="assets/site-still.jpg" alt="GNP layout development — blacktop internal roads and plantation"><figcaption>GNP layout development — roads and plantation in place</figcaption></figure>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 03 greencity I ===== -->
-<section class="chapter" id="p3">
-  <div class="wrap">
-    <div class="head"><div class="no rv">03</div>
-      <div><h3 class="serif rv">Manikandan Greencity I — <em>a home in the heart of Vizag's growth</em></h3>
-      <div class="loc rv">Pandalapaka Village · Anandapuram Mandal · Visakhapatnam</div></div>
-    </div>
-    <div class="body">
-      <div class="col-t">
-        <div class="price rv">₹22,500 <span>per sq.yd</span></div>
-        <div class="badges rv"><span class="badge">VMRDA LP 20/2025</span><span class="badge">AP RERA P03250175836</span></div>
-        <ul class="hls">
-          <li class="rv">Minutes from Google's AI Data Hub — the city's newest growth engine</li>
-          <li class="rv" data-d="60">2 BHK independent houses and open plots in one approved layout</li>
-          <li class="rv" data-d="120">Avenue plantation, walking track, parks with play courts</li>
-        </ul>
-        <a class="enq rv" href="https://wa.me/9197004955988?text=Hello%20GNP%2C%20I%27m%20interested%20in%20Manikandan%20Greencity%20Phase%20I.%20Please%20share%20details." target="_blank" rel="noopener">Enquire on WhatsApp</a>
-      </div>
-      <div class="col-i">
-        <figure class="rv" data-plx="0.05"><img src="assets/greencity-render.jpg" alt="Manikandan Greencity — home in the heart of Vizag's growth"><figcaption>Launch brochure — Manikandan Greencity</figcaption></figure>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 04 greencity II ===== -->
-<section class="chapter flip" id="p4">
-  <div class="wrap">
-    <div class="head"><div class="no rv">04</div>
-      <div><h3 class="serif rv">Manikandan Greencity II — <em>the master plan, doubled</em></h3>
-      <div class="loc rv">Pandalapaka Village · Anandapuram Mandal · Visakhapatnam</div></div>
-    </div>
-    <div class="body">
-      <div class="col-t">
-        <div class="price rv">₹22,500 <span>per sq.yd</span></div>
-        <div class="badges rv"><span class="badge">VMRDA LP 20/2025</span><span class="badge">AP RERA P03250175836</span></div>
-        <ul class="hls">
-          <li class="rv">Phase II of the same approved master plan — 33-ft and 40-ft wide roads</li>
-          <li class="rv" data-d="60">East and west-facing duplex villa options with floor plans on record</li>
-          <li class="rv" data-d="120">Same growth corridor: Anandapuram, beside the AI Data Hub belt</li>
-        </ul>
-        <a class="enq rv" href="https://wa.me/9197004955988?text=Hello%20GNP%2C%20I%27m%20interested%20in%20Manikandan%20Greencity%20Phase%20II.%20Please%20share%20details." target="_blank" rel="noopener">Enquire on WhatsApp</a>
-      </div>
-      <div class="col-i">
-        <figure class="rv" data-plx="0.05"><img src="assets/greencity-layout.jpg" alt="Manikandan Greencity master layout plan — phases I and II"><figcaption>Master layout plan — Phases I &amp; II</figcaption></figure>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 05 river front ===== -->
-<section class="chapter" id="p5">
-  <div class="wrap">
-    <div class="head"><div class="no rv">05</div>
-      <div><h3 class="serif rv">River Front @ Bhimili — <em>smart living with nature</em></h3>
-      <div class="loc rv">Chittivalasa · Bhimili · Visakhapatnam</div></div>
-    </div>
-    <div class="body">
-      <div class="col-t">
-        <div class="price rv">₹31,500 <span>per sq.yd</span></div>
-        <div class="badges rv"><span class="badge">Open plots</span><span class="badge">Duplex villas</span><span class="badge">Gostani riverfront</span></div>
-        <ul class="hls">
-          <li class="rv">Plots from 166 to 488 sq.yds along the Gostani river</li>
-          <li class="rv" data-d="60">East and west-facing duplex villas — 30x50 sites, floor plans on record</li>
-          <li class="rv" data-d="120">Near the beach corridor, NIT Medical College and Avanthi colleges</li>
-          <li class="rv" data-d="180">Yoga centre, open-air theatre, volleyball court, children's park</li>
-        </ul>
-        <a class="enq rv" href="https://wa.me/9197004955988?text=Hello%20GNP%2C%20I%27m%20interested%20in%20River%20Front%20%40%20Bhimili.%20Please%20share%20plot%20and%20villa%20details." target="_blank" rel="noopener">Enquire on WhatsApp</a>
-      </div>
-      <div class="col-i">
-        <figure class="rv" data-plx="0.05"><img src="assets/riverfront-cover.jpg" alt="River Front @ Bhimili — smart living with nature"><figcaption>Launch brochure — River Front @ Bhimili</figcaption></figure>
-        <div class="duo">
-          <figure class="rv" data-plx="0.08"><img src="assets/villa-east.jpg" alt="East-facing duplex villa elevation"><figcaption>East-facing duplex villa</figcaption></figure>
-          <figure class="rv" data-plx="0.1"><img src="assets/villa-west.jpg" alt="West-facing duplex villa elevation"><figcaption>West-facing duplex villa</figcaption></figure>
-        </div>
-        <figure class="rv" data-plx="0.06"><img src="assets/riverfront-layout.jpg" alt="River Front layout plan on the Gostani river"><figcaption>Layout plan on the Gostani</figcaption></figure>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 06 new anandapuram ===== -->
-<section class="chapter flip" id="p6">
-  <div class="wrap">
-    <div class="head"><div class="no rv">06</div>
-      <div><h3 class="serif rv">New Anandapuram — <em>the flagship address</em></h3>
-      <div class="loc rv">Anandapuram · Visakhapatnam</div></div>
-    </div>
-    <div class="body">
-      <div class="col-t">
-        <div class="price rv">₹36,500 <span>per sq.yd</span></div>
-        <div class="badges rv"><span class="badge">Premium corridor</span><span class="badge">Open plots</span></div>
-        <ul class="hls">
-          <li class="rv">The price book's flagship — Anandapuram, Vizag's fastest-appreciating corridor</li>
-          <li class="rv" data-d="60">Same belt as the AI Data Hub, the highway and the city's northern growth</li>
-          <li class="rv" data-d="120">Master plan and plot availability shared on enquiry</li>
-        </ul>
-        <a class="enq rv" href="https://wa.me/9197004955988?text=Hello%20GNP%2C%20I%27m%20interested%20in%20New%20Anandapuram.%20Please%20share%20the%20master%20plan%20and%20availability." target="_blank" rel="noopener">Enquire on WhatsApp</a>
-      </div>
-      <div class="col-i">
-        <div class="flag rv" data-plx="0.03">
-          <div class="flag-n serif">₹36,500</div>
-          <div class="flag-l">per sq.yd · Anandapuram corridor</div>
-          <div class="flag-d">The highest-confidence number in the book. Enquire for the master plan, facing options and corner availability.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 07 punyagiri ===== -->
-<section class="chapter" id="p7">
-  <div class="wrap">
-    <div class="head"><div class="no rv">07</div>
-      <div><h3 class="serif rv">Punyagiri Township — <em>let nature be your neighbour</em></h3>
-      <div class="loc rv">Thatipudi · Vizianagaram District</div></div>
-    </div>
-    <div class="body">
-      <div class="col-t">
-        <div class="price rv">₹12,500 <span>per sq.yd</span></div>
-        <div class="badges rv"><span class="badge">VMRDA LP 47/2025/1167</span><span class="badge">AP RERA P02300066406</span></div>
-        <ul class="hls">
-          <li class="rv">Premium plots beside Thatipudi Reservoir — the book's most accessible entry</li>
-          <li class="rv" data-d="60">Close to JSW Industrial Park — employment next door</li>
-          <li class="rv" data-d="120">Grand entrance, landscaped park, 9:12 temple, yoga and meditation centre</li>
-          <li class="rv" data-d="180">A project with Chaganti Developers</li>
-        </ul>
-        <a class="enq rv" href="https://wa.me/9197004955988?text=Hello%20GNP%2C%20I%27m%20interested%20in%20Punyagiri%20Township%20(Thatipudi).%20Please%20share%20details." target="_blank" rel="noopener">Enquire on WhatsApp</a>
-      </div>
-      <div class="col-i">
-        <figure class="rv" data-plx="0.05"><img src="assets/punyagiri-render.jpg" alt="Punyagiri Township — let nature be your neighbour"><figcaption>Launch brochure — Punyagiri Township</figcaption></figure>
-        <figure class="rv" data-plx="0.08"><img src="assets/punyagiri-layout.jpg" alt="Punyagiri Township layout plan"><figcaption>Approved layout plan</figcaption></figure>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== amenities ===== -->
-<section class="amen" id="amenities">
-  <div class="wrap">
-    <div class="eyebrow rv">Across the layouts</div>
-    <h2 class="big serif rv">What <em>approved</em> looks like.</h2>
-    <div class="grid">
-      <div class="cell rv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21h18M5 21V10l7-6 7 6v11"/></svg><div class="t">Grand entrance arch</div><div class="d">A gated threshold to every GNP community</div></div>
-      <div class="cell rv" data-d="50"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20L20 4M4 12l8 8M12 4l8 8"/></svg><div class="t">Blacktop roads</div><div class="d">33-ft and 40-ft cement-concrete and BT internal roads</div></div>
-      <div class="cell rv" data-d="100"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v18M5 8c2-2 12-2 14 0M7 13c1.5-1.5 8.5-1.5 10 0"/></svg><div class="t">Underground drainage</div><div class="d">UGD with dedicated STP, not open drains</div></div>
-      <div class="cell rv" data-d="150"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg><div class="t">Power &amp; street lights</div><div class="d">Open electricity with transformer, lines and LED lighting</div></div>
-      <div class="cell rv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22V8M12 8c-4 0-7-3-7-6 4 0 7 2 7 6zm0 0c4 0 7-3 7-6-4 0-7 2-7 6z"/></svg><div class="t">Avenue plantation</div><div class="d">Tree-lined avenues and landscaped parks</div></div>
-      <div class="cell rv" data-d="50"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg><div class="t">Water supply</div><div class="d">Piped water to every plot</div></div>
-      <div class="cell rv" data-d="100"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg><div class="t">Clubhouse &amp; pool</div><div class="d">Clubhouse with swimming pool at Airport City</div></div>
-      <div class="cell rv" data-d="150"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><div class="t">Sport &amp; play</div><div class="d">Jogging track, kids' play areas, box cricket, volleyball</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== trust ===== -->
-<section class="trust">
-  <div class="wrap">
-    <div class="eyebrow rv">On record</div>
-    <h2 class="big serif rv">Clear titles. <em>Clear terms.</em></h2>
-    <div class="cards">
-      <div class="tcard rv"><div class="t">100% Vaasthu &amp; clear title</div><div class="d">Every layout is VMRDA-approved and AP RERA-registered, with numbers printed on the brochures — verify before you buy.</div></div>
-      <div class="tcard rv" data-d="70"><div class="t">Bank loan assistance</div><div class="d">Loan support on approved layouts, with spot registration — the paperwork moves at your speed.</div></div>
-      <div class="tcard rv" data-d="140"><div class="t">One price book</div><div class="d">Final prices per square yard from the official circular — the same number for everyone who asks.</div></div>
-    </div>
-    <p class="fineprint rv">Extra charges per the official circular: north-facing, east-facing or any corner plot carries ₹200 per sq.yd over the listed final price. Prices shown are from the company price circular and brochure set; confirm the current circular with the GNP office before booking.</p>
-  </div>
-</section>
-
-<!-- ===== visit ===== -->
-<section class="visit" id="visit">
-  <div class="wrap">
-    <div class="eyebrow rv">Site visits every day</div>
-    <h2 class="big serif rv">See the land <em>before you sign.</em></h2>
-    <p class="addr">Edde Gruha Nirman Projects<br>Flat No. 101 &amp; 102, Block-7, Paras Paradise,<br>Old Dairy Farm, Visakhapatnam — 530 040<br><br>Phone: +91 97049 55988 · +91 91004 23577<br>Gruhanirmanprojects@gmail.com</p>
-    <div class="row">
-      <a class="cta gold" href="https://wa.me/9197004955988?text=Hello%20GNP%2C%20I%20want%20to%20book%20a%20site%20visit." target="_blank" rel="noopener">Book a site visit</a>
-      <a class="cta ghost" href="https://www.google.com/maps/search/?api=1&query=Paras%20Paradise%20Old%20Dairy%20Farm%20Visakhapatnam" target="_blank" rel="noopener">Open in Google Maps</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div>© 2026 Edde Gruha Nirman Projects · A Name You Can Trust</div>
-  <div>All imagery and footage: GNP project brochures, price circular and site films · Prices per the official circular</div>
-  <div>Digital experience by <a href="https://www.itprior.com" target="_blank" rel="noopener">ITPrior Innovations</a></div>
 </footer>
 
 <script>
-const $ = id => document.getElementById(id);
+gsap.registerPlugin(ScrollTrigger);
 
-/* ---------- veil ---------- */
-const films = [
-  {el: $('vA'), from: 0.00, to: 0.36},
-  {el: $('vB'), from: 0.34, to: 0.68},
-  {el: $('vC'), from: 0.66, to: 0.97},
+const PROJECTS = [
+  { id:'airport', n:1, name:'E Airport City', area:'Denkada, Vizag', price:'₹16,500', tags:['VMRDA 89/2020/1167','RERA P02270065681'], appr:'VMRDA 89/2020/1167 · RERA P02270065681', video:'assets/film-airport.mp4', x:80,  y:70,  w:150, h:80 },
+  { id:'hp3',     n:2, name:'Highway Pearl III', area:'Pusapatirega, Vizag', price:'₹17,000', tags:['NH-16 facing'], appr:'VMRDA-approved layout', video:'assets/film-site.mp4', x:280, y:40,  w:120, h:70 },
+  { id:'gc1',     n:3, name:'Manikandan Greencity I', area:'Pandalapaka, Vizag', price:'₹22,500', tags:['VMRDA LP 20/2025','RERA P03250175836'], appr:'VMRDA LP 20/2025 · RERA P03250175836', video:'assets/film-river.mp4', x:440, y:90,  w:140, h:80 },
+  { id:'gc2',     n:4, name:'Manikandan Greencity II', area:'Pandalapaka, Vizag', price:'₹22,500', tags:['Greencity phase II'], appr:'VMRDA-approved layout', video:'assets/film-river.mp4', x:610, y:60,  w:130, h:70 },
+  { id:'river',   n:5, name:'River Front @ Bhimili', area:'Chittivalasa, Bheemili', price:'₹31,500', tags:['River frontage'], appr:'VMRDA-approved layout', video:'assets/film-river.mp4', x:140, y:230, w:170, h:90 },
+  { id:'ananda',  n:6, name:'New Anandapuram', area:'Anandapuram, Vizag', price:'₹36,500', tags:['Premium enclave'], appr:'VMRDA-approved layout', video:'assets/film-site.mp4', x:400, y:250, w:140, h:80 },
+  { id:'punyagiri',n:7, name:'Punyagiri Township', area:'Thatipudi, Vizianagaram dist.', price:'₹12,500', tags:['VMRDA LP 47/2025/1167','RERA P02300066406'], appr:'VMRDA LP 47/2025/1167 · RERA P02300066406', video:'assets/film-site.mp4', x:600, y:270, w:140, h:80 },
 ];
-const beats = [$('b0'), $('b1'), $('b2'), $('b3')];
-const bwin = [[0.03,0.19],[0.20,0.33],[0.38,0.62],[0.70,0.90]];
-const track = $('track'), barfill = $('barfill'), bar = $('bar'), finale = $('finale');
+let current = 0;
 
-let loaded = 0, lifted = false;
-function lift(){
-  if (lifted) return; lifted = true;
-  const v = $('veil'); v.style.opacity = 0; setTimeout(() => v.remove(), 750);
-  start();
-}
-films.forEach(f => {
-  const ok = () => { loaded++; if (loaded >= films.length) lift(); };
-  f.el.addEventListener('canplaythrough', ok, {once:true});
-  f.el.addEventListener('error', ok, {once:true});
-  f.el.load();
+// nav + hero intro
+gsap.to('#nav', { opacity: 1, y: 0, duration: 1, delay: .4, ease: 'power2.out' });
+gsap.to('.fade-up', { opacity: 1, y: 0, duration: 1.2, stagger: .18, delay: .3, ease: 'power3.out' });
+document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => {
+  document.querySelector(b.dataset.goto)?.scrollIntoView({ behavior: 'smooth' });
+}));
+
+// scroll fly-through: scrub video time
+const flyV = document.getElementById('flyVideo');
+flyV.addEventListener('loadedmetadata', () => {
+  ScrollTrigger.create({
+    trigger: '#fly', start: 'top top', end: 'bottom bottom', scrub: .6,
+    onUpdate: st => { const d = flyV.duration || 24; flyV.currentTime = Math.min(d - .1, st.progress * d); }
+  });
 });
-setTimeout(lift, 6500);
+gsap.timeline({ scrollTrigger: { trigger: '#fly', start: 'top top', end: 'bottom bottom', scrub: true } })
+  .fromTo('#flyCap1', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .12 }, .05)
+  .to('#flyCap1', { opacity: 0, y: -30, duration: .12 }, .35)
+  .fromTo('#flyCap2', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .12 }, .6)
+  .to('#flyCap2', { opacity: 0, y: -30, duration: .12 }, .9);
 
-/* ---------- smooth scroll + rAF ---------- */
-let lenis;
-function start(){
-  try { lenis = new Lenis({lerp: 0.09, smoothWheel: true}); } catch(e){}
-  function raf(t){ if (lenis) lenis.raf(t); tick(); plx(); requestAnimationFrame(raf); }
-  requestAnimationFrame(raf);
+// picker map
+const plotsG = document.getElementById('plots');
+PROJECTS.forEach((p, i) => {
+  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  g.setAttribute('class', 'plot' + (i === 0 ? ' active' : ''));
+  g.innerHTML = `<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="6"></rect>
+    <text x="${p.x + 12}" y="${p.y + 24}">0${p.n}</text>
+    <text x="${p.x + 12}" y="${p.y + p.h - 12}" style="font-size:8.5px;opacity:.75">${p.name.toUpperCase().slice(0, 22)}</text>`;
+  g.addEventListener('click', () => selectProject(i, false));
+  g.addEventListener('mouseenter', () => selectProject(i, false));
+  plotsG.appendChild(g);
+});
+
+function selectProject(i, fly) {
+  current = i;
+  const p = PROJECTS[i];
+  document.querySelectorAll('.plot').forEach((el, j) => el.classList.toggle('active', j === i));
+  document.getElementById('ppKicker').textContent = 'LAYOUT 0' + p.n;
+  document.getElementById('ppName').textContent = p.name;
+  document.getElementById('ppArea').textContent = p.area;
+  document.getElementById('ppPrice').textContent = p.price;
+  document.getElementById('ppTags').innerHTML = p.tags.map(t => `<span class="chip">${t}</span>`).join('');
+  // stage
+  document.getElementById('stName').textContent = p.name;
+  document.getElementById('stArea').textContent = p.area;
+  document.getElementById('stPrice').innerHTML = p.price + '<span class="text-xs text-[rgba(233,228,216,.55)]"> /yd²</span>';
+  document.getElementById('stAppr').textContent = p.appr;
+  document.getElementById('stWa').href = 'https://wa.me/919704955988?text=' + encodeURIComponent(`Hi Gruha Nirman, I'm interested in ${p.name} (${p.area}). Please share plot availability.`);
+  const sv = document.getElementById('stageVideo');
+  if (!sv.src.endsWith(p.video)) { sv.src = p.video; sv.play().catch(()=>{}); }
+  if (fly) flyIntoStage();
 }
+document.getElementById('ppFly').addEventListener('click', () => flyIntoStage());
 
-function tick(){
-  const r = track.getBoundingClientRect();
-  const total = r.height - innerHeight;
-  const p = Math.min(Math.max(-r.top / total, 0), 1);
-  bar.classList.toggle('on', p > 0.005 && p < 0.995);
-  barfill.style.width = (p * 100) + '%';
-  for (const f of films){
-    const dur = f.el.duration || 20;
-    const sp = Math.min(Math.max((p - f.from) / (f.to - f.from), 0), 1);
-    const target = sp * Math.max(dur - 0.2, 0);
-    if (isFinite(target) && Math.abs(f.el.currentTime - target) > 0.06){
-      try { f.el.currentTime = target; } catch(e){}
-    }
-    let o = 0;
-    if (p >= f.from && p <= f.to) o = 1;
-    else if (p < f.from && p > f.from - 0.035) o = 1 - (f.from - p) / 0.035;
-    else if (p > f.to && p < f.to + 0.035) o = 1 - (p - f.to) / 0.035;
-    f.el.style.opacity = o.toFixed(3);
-  }
-  beats.forEach((b, i) => b.classList.toggle('on', p >= bwin[i][0] && p < bwin[i][1]));
-  finale.classList.toggle('on', p > 0.93);
+function flyIntoStage() {
+  document.getElementById('stage').scrollIntoView({ behavior: 'smooth' });
+  gsap.fromTo('#stageFrame', { scale: .72, borderRadius: '40px' }, { scale: 1, borderRadius: '0px', duration: 1.6, ease: 'power3.inOut', delay: .3 });
+  gsap.fromTo('#stageCard', { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 1, delay: 1.3, ease: 'power3.out' });
 }
+document.getElementById('backToMap').addEventListener('click', () => document.getElementById('picker').scrollIntoView({ behavior: 'smooth' }));
 
-/* ---------- reveal ---------- */
-const io = new IntersectionObserver(es => {
-  es.forEach(e => {
-    if (e.isIntersecting){
-      const d = +e.target.dataset.d || 0;
-      e.target.style.transitionDelay = d + 'ms';
-      e.target.classList.add('in');
-      io.unobserve(e.target);
-    }
-  });
-}, {threshold: 0.12, rootMargin: '0px 0px -6% 0px'});
-document.querySelectorAll('.rv').forEach(el => io.observe(el));
+// time of day
+document.querySelectorAll('.tod-btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.tod-btn').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  const v = document.getElementById('stageVideo');
+  v.className = 'stage-media absolute inset-0 w-full h-full ' + b.dataset.tod;
+}));
 
-/* ---------- counters ---------- */
-const cio = new IntersectionObserver(es => {
-  es.forEach(e => {
-    if (!e.isIntersecting) return;
-    const el = e.target, end = +el.dataset.count, t0 = performance.now();
-    (function step(t){
-      const k = Math.min((t - t0) / 1100, 1);
-      el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
-      if (k < 1) requestAnimationFrame(step);
-    })(t0);
-    cio.unobserve(el);
-  });
-}, {threshold: 0.4});
-document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
+// master plan modal
+const modal = document.getElementById('planModal');
+document.getElementById('openPlan').addEventListener('click', () => {
+  const p = PROJECTS[current];
+  document.getElementById('pmName').textContent = p.name;
+  const g = document.getElementById('pmPlots');
+  g.innerHTML = '';
+  let seed = p.n * 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const cols = [30, 140, 320, 480], rows = [40, 140, 240];
+  cols.forEach((x, ci) => rows.forEach((y, ri) => {
+    const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    const held = rnd() > .72;
+    r.setAttribute('x', x + 8); r.setAttribute('y', y + 8);
+    r.setAttribute('width', (ci === 3 ? 122 : 164)); r.setAttribute('height', ri === 2 ? 82 : 84);
+    r.setAttribute('rx', 3);
+    r.setAttribute('fill', held ? 'rgba(120,130,140,.35)' : 'rgba(216,179,106,.5)');
+    g.appendChild(r);
+  }));
+  modal.classList.remove('hidden'); modal.classList.add('flex');
+});
+document.getElementById('closePlan').addEventListener('click', () => { modal.classList.add('hidden'); modal.classList.remove('flex'); });
+modal.addEventListener('click', e => { if (e.target === modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); } });
 
-/* ---------- parallax ---------- */
-const plxEls = [...document.querySelectorAll('[data-plx]')];
-function plx(){
-  const vh = innerHeight;
-  for (const el of plxEls){
-    const r = el.getBoundingClientRect();
-    if (r.bottom < -200 || r.top > vh + 200) continue;
-    const sp = parseFloat(el.dataset.plx);
-    const off = (r.top + r.height / 2 - vh / 2) * -sp;
-    const img = el.querySelector('img') || el;
-    img.style.transform = `translateY(${off.toFixed(1)}px) scale(1.08)`;
-  }
-}
+// location list
+document.getElementById('locList').innerHTML = PROJECTS.map(p => `
+  <div class="py-5 flex items-baseline justify-between gap-4 hover:pl-3 transition-all cursor-pointer" onclick="selectProject(${p.n - 1}, true)">
+    <div><span class="text-[var(--gold)] text-xs tracking-[.2em] mr-4">0${p.n}</span><span class="serif text-2xl">${p.name}</span></div>
+    <div class="text-right text-xs text-[rgba(233,228,216,.55)]">${p.area}<br><span class="text-[var(--gold)]">${p.price}/yd²</span></div>
+  </div>`).join('');
+
+selectProject(0, false);
 </script>
 </body>
 </html>

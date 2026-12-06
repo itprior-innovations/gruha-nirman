@@ -44,23 +44,26 @@
 <nav id="nav" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 glass rounded-full px-6 md:px-8 py-3 flex items-center gap-5 md:gap-8 opacity-0">
   <button data-goto="#projects" class="pill-link hidden md:block">PROJECTS</button>
   <button data-goto="#picker" class="pill-link hidden md:block">LAYOUTS</button>
+  <button data-goto="#details" class="pill-link hidden md:block">DETAILS</button>
   <button data-goto="#location" class="pill-link hidden lg:block">LOCATION</button>
   <img src="assets/logo.png" alt="GNP" class="h-7 md:h-8 w-auto cursor-pointer" data-goto="#hero">
   <button data-goto="#visit" class="text-[11px] tracking-[.18em] font-semibold px-4 py-2 rounded-full bg-[var(--gold)] text-[#0b0e11] hover:bg-[#e8c886] transition-colors whitespace-nowrap">BOOK A SITE VISIT</button>
 </nav>
 
-<!-- 1 · HERO -->
-<section id="hero" class="relative h-screen w-full overflow-hidden">
-  <video class="absolute inset-0 w-full h-full" src="assets/film-flow.mp4" autoplay muted loop playsinline></video>
-  <div class="absolute inset-0 bg-gradient-to-b from-[#0b0e11cc] via-transparent to-[#0b0e11]"></div>
-  <div class="relative z-10 h-full flex flex-col items-center justify-center text-center px-6">
-    <img id="heroLogo" src="assets/logo.png" alt="Gruha Nirman Projects" class="w-44 md:w-64 fade-up">
-    <h1 id="heroTitle" class="serif text-4xl md:text-7xl mt-6 leading-tight fade-up">A name you can trust.</h1>
-    <p id="heroSub" class="mt-4 text-xs md:text-sm tracking-[.3em] text-[rgba(233,228,216,.65)] fade-up">VMRDA-APPROVED PLOTTED COMMUNITIES · VIZAG</p>
-  </div>
-  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-3">
-    <span class="text-[10px] tracking-[.35em] text-[rgba(233,228,216,.55)]">SCROLL TO FLY IN</span>
-    <div class="scroll-line"></div>
+<!-- 1 · HERO (scroll-scrubbed) -->
+<section id="hero" class="relative h-[220vh] w-full">
+  <div class="sticky top-0 h-screen w-full overflow-hidden">
+    <video id="heroVideo" class="absolute inset-0 w-full h-full" src="assets/film-flow.mp4" muted playsinline preload="auto"></video>
+    <div class="absolute inset-0 bg-gradient-to-b from-[#0b0e11cc] via-transparent to-[#0b0e11]"></div>
+    <div id="heroContent" class="relative z-10 h-full flex flex-col items-center justify-center text-center px-6">
+      <img id="heroLogo" src="assets/logo.png" alt="Gruha Nirman Projects" class="w-44 md:w-64 fade-up">
+      <h1 id="heroTitle" class="serif text-4xl md:text-7xl mt-6 leading-tight fade-up">A name you can trust.</h1>
+      <p id="heroSub" class="mt-4 text-xs md:text-sm tracking-[.3em] text-[rgba(233,228,216,.65)] fade-up">VMRDA-APPROVED PLOTTED COMMUNITIES · VIZAG</p>
+    </div>
+    <div id="heroScrollHint" class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-3">
+      <span class="text-[10px] tracking-[.35em] text-[rgba(233,228,216,.55)]">SCROLL TO FLY IN</span>
+      <div class="scroll-line"></div>
+    </div>
   </div>
 </section>
 
@@ -108,9 +111,10 @@
 </section>
 
 <!-- 4 · PROJECT STAGE (fly-in) -->
-<section id="stage" class="relative h-screen w-full overflow-hidden flex items-center justify-center">
-  <div id="stageFrame" class="relative w-full h-full overflow-hidden">
-    <video id="stageVideo" class="stage-media absolute inset-0 w-full h-full tod-day" src="assets/film-airport.mp4" muted loop autoplay playsinline></video>
+<section id="stage" class="relative h-[260vh] w-full">
+  <div id="stagePin" class="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
+  <div id="stageFrame" class="absolute inset-0 w-full h-full overflow-hidden">
+    <video id="stageVideo" class="stage-media absolute inset-0 w-full h-full tod-day" src="assets/film-airport.mp4" muted playsinline preload="auto"></video>
     <div class="absolute inset-0 bg-gradient-to-t from-[#0b0e11e6] via-transparent to-[#0b0e1180]"></div>
   </div>
   <!-- glass card -->
@@ -140,6 +144,7 @@
       </div>
     </div>
   </div>
+  </div>
 </section>
 
 <!-- 5 · MASTER PLAN MODAL -->
@@ -161,7 +166,78 @@
   </div>
 </div>
 
-<!-- 6 · LOCATION -->
+<!-- 6 · KNOW THE LAYOUT (specs, prices, EMI, FAQ — one section) -->
+<section id="details" class="relative py-24 px-6 md:px-16" style="background: linear-gradient(180deg,#0b0e11 0%, #0e1319 50%, #0b0e11 100%);">
+  <p class="text-[10px] tracking-[.35em] text-[var(--gold)] mb-3">THE DETAILS</p>
+  <h2 class="serif text-4xl md:text-6xl mb-12">Know every yard.</h2>
+
+  <div class="grid lg:grid-cols-2 gap-10 items-start mb-20">
+    <!-- spec sheet for the selected layout -->
+    <div class="glass rounded-2xl p-8">
+      <p class="text-[10px] tracking-[.3em] text-[var(--gold)]" id="dtKicker">LAYOUT 01 · SPEC SHEET</p>
+      <h3 class="serif text-3xl mt-2" id="dtName">E Airport City</h3>
+      <p class="text-sm text-[rgba(233,228,216,.6)] mt-1" id="dtArea">Denkada, Vizag</p>
+      <div class="h-px bg-white/10 my-6"></div>
+      <div class="grid grid-cols-2 gap-y-5 text-sm">
+        <div><p class="text-[9px] tracking-[.25em] text-[rgba(233,228,216,.5)]">PRICE</p><p class="mt-1 serif text-2xl text-[var(--gold)]"><span id="dtPrice">₹16,500</span><span class="text-xs text-[rgba(233,228,216,.55)]"> /yd²</span></p></div>
+        <div><p class="text-[9px] tracking-[.25em] text-[rgba(233,228,216,.5)]">STATUS</p><p class="mt-1 text-[13px]">Open plots available</p></div>
+        <div><p class="text-[9px] tracking-[.25em] text-[rgba(233,228,216,.5)]">FACING PREMIUM</p><p class="mt-1 text-[13px]">+₹200/yd² · north, east, corner</p></div>
+        <div><p class="text-[9px] tracking-[.25em] text-[rgba(233,228,216,.5)]">PLOT SIZES</p><p class="mt-1 text-[13px]">Per approved layout — shared on request</p></div>
+        <div class="col-span-2"><p class="text-[9px] tracking-[.25em] text-[rgba(233,228,216,.5)]">APPROVALS</p><p class="mt-1 text-[12px] leading-relaxed text-[rgba(233,228,216,.85)]" id="dtAppr"></p></div>
+      </div>
+      <div class="flex gap-3 mt-7">
+        <button id="dtPlan" class="flex-1 py-3 rounded-full border border-[rgba(216,179,106,.6)] text-[var(--gold)] text-[11px] tracking-[.18em] font-semibold hover:bg-[rgba(216,179,106,.12)] transition-colors">MASTER PLAN</button>
+        <a id="dtWa" href="#" target="_blank" rel="noopener" class="flex-1 py-3 rounded-full bg-[var(--gold)] text-[#0b0e11] text-[11px] tracking-[.18em] font-semibold text-center hover:bg-[#e8c886] transition-colors">ENQUIRE ↗</a>
+      </div>
+    </div>
+    <!-- all seven prices -->
+    <div>
+      <p class="text-[10px] tracking-[.3em] text-[rgba(233,228,216,.5)] mb-4">ALL SEVEN LAYOUTS · PRICE PER SQ. YD</p>
+      <div id="priceTable" class="divide-y divide-white/10 border-y border-white/10"></div>
+      <p class="text-[11px] text-[rgba(233,228,216,.45)] mt-3">+₹200/yd² for north, east &amp; corner plots. Confirm the current rate on enquiry.</p>
+    </div>
+  </div>
+
+  <!-- EMI estimator -->
+  <div class="grid lg:grid-cols-2 gap-10 items-start mb-20">
+    <div>
+      <p class="text-[10px] tracking-[.3em] text-[var(--gold)] mb-3">PLAN THE PAYMENT</p>
+      <h3 class="serif text-3xl md:text-4xl">Estimate your EMI.</h3>
+      <p class="text-sm text-[rgba(233,228,216,.6)] mt-3 max-w-md">Pick a layout, enter the plot size you have in mind, and see an indicative monthly EMI. This is a calculator, not an offer — financing and final pricing are confirmed on your site visit.</p>
+    </div>
+    <div class="glass rounded-2xl p-8">
+      <div class="grid grid-cols-2 gap-4 text-sm">
+        <label class="col-span-2 text-[11px] tracking-[.15em] text-[rgba(233,228,216,.6)]">LAYOUT
+          <select id="emiProj" class="mt-1 w-full bg-[#10151c] border border-white/10 rounded-lg px-3 py-2.5 text-[#e9e4d8]"></select>
+        </label>
+        <label class="text-[11px] tracking-[.15em] text-[rgba(233,228,216,.6)]">PLOT SIZE (YD²)
+          <input id="emiSize" type="number" value="200" min="50" class="mt-1 w-full bg-[#10151c] border border-white/10 rounded-lg px-3 py-2.5 text-[#e9e4d8]">
+        </label>
+        <label class="text-[11px] tracking-[.15em] text-[rgba(233,228,216,.6)]">DOWN PAYMENT %
+          <input id="emiDown" type="number" value="20" min="0" max="90" class="mt-1 w-full bg-[#10151c] border border-white/10 rounded-lg px-3 py-2.5 text-[#e9e4d8]">
+        </label>
+        <label class="text-[11px] tracking-[.15em] text-[rgba(233,228,216,.6)]">INTEREST % P.A.
+          <input id="emiRate" type="number" value="9" step="0.1" class="mt-1 w-full bg-[#10151c] border border-white/10 rounded-lg px-3 py-2.5 text-[#e9e4d8]">
+        </label>
+        <label class="text-[11px] tracking-[.15em] text-[rgba(233,228,216,.6)]">TENURE (YEARS)
+          <input id="emiYears" type="number" value="10" min="1" max="30" class="mt-1 w-full bg-[#10151c] border border-white/10 rounded-lg px-3 py-2.5 text-[#e9e4d8]">
+        </label>
+      </div>
+      <div class="h-px bg-white/10 my-6"></div>
+      <div class="flex items-end justify-between gap-4">
+        <div><p class="text-[9px] tracking-[.25em] text-[rgba(233,228,216,.5)]">INDICATIVE EMI</p><p id="emiOut" class="serif text-3xl text-[var(--gold)] mt-1">—</p></div>
+        <div class="text-right text-[11px] text-[rgba(233,228,216,.55)]"><p id="emiTotal"></p><p id="emiLoan"></p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <p class="text-[10px] tracking-[.3em] text-[var(--gold)] mb-3">QUESTIONS</p>
+  <h3 class="serif text-3xl md:text-4xl mb-8">Before you ask.</h3>
+  <div id="faqList" class="max-w-3xl divide-y divide-white/10 border-y border-white/10"></div>
+</section>
+
+<!-- 7 · LOCATION -->
 <section id="location" class="py-24 px-6 md:px-16">
   <p class="text-[10px] tracking-[.35em] text-[var(--gold)] mb-3">LOCATION</p>
   <h2 class="serif text-4xl md:text-6xl mb-10">Seven addresses.<br>One coastline.</h2>
@@ -211,12 +287,28 @@ document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click'
   document.querySelector(b.dataset.goto)?.scrollIntoView({ behavior: 'smooth' });
 }));
 
+// hero: scrub video time on scroll, fade content out
+const heroV = document.getElementById('heroVideo');
+heroV.addEventListener('loadedmetadata', () => {
+  ScrollTrigger.create({ trigger: '#hero', start: 'top top', end: 'bottom bottom', scrub: .5,
+    onUpdate: st => { const d = heroV.duration || 8; heroV.currentTime = Math.min(d - .1, st.progress * d); } });
+});
+gsap.timeline({ scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom bottom', scrub: true } })
+  .to('#heroContent', { opacity: 0, y: -60, duration: .3 }, .05)
+  .to('#heroScrollHint', { opacity: 0, duration: .12 }, .02);
+
+// stage: scrub video time on scroll (no autoplay)
+const stageV = document.getElementById('stageVideo');
+stageV.addEventListener('loadeddata', () => stageV.pause());
+ScrollTrigger.create({ trigger: '#stage', start: 'top top', end: 'bottom bottom', scrub: .6,
+  onUpdate: st => { const d = stageV.duration; if (d && !isNaN(d)) stageV.currentTime = Math.min(d - .1, st.progress * d); } });
+
 // scroll fly-through: scrub video time
 const flyV = document.getElementById('flyVideo');
 flyV.addEventListener('loadedmetadata', () => {
   ScrollTrigger.create({
     trigger: '#fly', start: 'top top', end: 'bottom bottom', scrub: .6,
-    onUpdate: st => { const d = flyV.duration || 24; flyV.currentTime = Math.min(d - .1, st.progress * d); }
+    onUpdate: st => { const d = flyV.duration || 24; flyV.currentTime = Math.min(d - .1, .4 + st.progress * (d - .9)); }
   });
 });
 gsap.timeline({ scrollTrigger: { trigger: '#fly', start: 'top top', end: 'bottom bottom', scrub: true } })
@@ -254,7 +346,14 @@ function selectProject(i, fly) {
   document.getElementById('stAppr').textContent = p.appr;
   document.getElementById('stWa').href = 'https://wa.me/919704955988?text=' + encodeURIComponent(`Hi Gruha Nirman, I'm interested in ${p.name} (${p.area}). Please share plot availability.`);
   const sv = document.getElementById('stageVideo');
-  if (!sv.src.endsWith(p.video)) { sv.src = p.video; sv.play().catch(()=>{}); }
+  if (!sv.src.endsWith(p.video)) { sv.src = p.video; sv.currentTime = 0; sv.pause(); }
+  // details spec sheet
+  document.getElementById('dtKicker').textContent = 'LAYOUT 0' + p.n + ' · SPEC SHEET';
+  document.getElementById('dtName').textContent = p.name;
+  document.getElementById('dtArea').textContent = p.area;
+  document.getElementById('dtPrice').textContent = p.price;
+  document.getElementById('dtAppr').textContent = p.appr;
+  document.getElementById('dtWa').href = document.getElementById('stWa').href;
   if (fly) flyIntoStage();
 }
 document.getElementById('ppFly').addEventListener('click', () => flyIntoStage());
@@ -276,6 +375,7 @@ document.querySelectorAll('.tod-btn').forEach(b => b.addEventListener('click', (
 
 // master plan modal
 const modal = document.getElementById('planModal');
+document.getElementById('dtPlan').addEventListener('click', () => document.getElementById('openPlan').click());
 document.getElementById('openPlan').addEventListener('click', () => {
   const p = PROJECTS[current];
   document.getElementById('pmName').textContent = p.name;
@@ -304,6 +404,58 @@ document.getElementById('locList').innerHTML = PROJECTS.map(p => `
     <div><span class="text-[var(--gold)] text-xs tracking-[.2em] mr-4">0${p.n}</span><span class="serif text-2xl">${p.name}</span></div>
     <div class="text-right text-xs text-[rgba(233,228,216,.55)]">${p.area}<br><span class="text-[var(--gold)]">${p.price}/yd²</span></div>
   </div>`).join('');
+
+// price table (all seven, real rate-card data)
+document.getElementById('priceTable').innerHTML = PROJECTS.map(p => `
+  <div class="py-4 flex items-baseline justify-between gap-4 hover:pl-2 transition-all cursor-pointer" onclick="selectProject(${p.n - 1}, true)">
+    <div><span class="text-[var(--gold)] text-xs tracking-[.2em] mr-3">0${p.n}</span><span class="serif text-xl">${p.name}</span><span class="block text-[11px] text-[rgba(233,228,216,.5)] mt-0.5 ml-8">${p.area}</span></div>
+    <div class="text-right whitespace-nowrap"><span class="serif text-xl text-[var(--gold)]">${p.price}</span><span class="text-[10px] text-[rgba(233,228,216,.5)]"> /yd²</span></div>
+  </div>`).join('');
+
+// EMI estimator (calculator tool, no loan data claimed)
+const emiProj = document.getElementById('emiProj');
+emiProj.innerHTML = PROJECTS.map((p, i) => `<option value="${i}">${p.name} — ${p.price}/yd²</option>`).join('');
+function calcEmi() {
+  const p = PROJECTS[+emiProj.value];
+  const rate = parseFloat(p.price.replace(/[₹,]/g, '')) || 0;
+  const size = parseFloat(document.getElementById('emiSize').value) || 0;
+  const down = Math.min(90, Math.max(0, parseFloat(document.getElementById('emiDown').value) || 0)) / 100;
+  const r = (parseFloat(document.getElementById('emiRate').value) || 0) / 1200;
+  const n = Math.max(1, parseInt(document.getElementById('emiYears').value) || 1) * 12;
+  const cost = rate * size, loan = cost * (1 - down);
+  const emi = r > 0 ? loan * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1) : loan / n;
+  const fmt = v => '₹' + Math.round(v).toLocaleString('en-IN');
+  document.getElementById('emiOut').textContent = fmt(emi) + ' /mo';
+  document.getElementById('emiTotal').textContent = 'Plot cost ≈ ' + fmt(cost);
+  document.getElementById('emiLoan').textContent = 'Loan ≈ ' + fmt(loan);
+}
+['emiProj', 'emiSize', 'emiDown', 'emiRate', 'emiYears'].forEach(id => document.getElementById(id).addEventListener('input', calcEmi));
+calcEmi();
+
+// FAQ (answers only from verified client data)
+const FAQS = [
+  { q: 'Are the layouts approved?', a: 'Yes. E Airport City (VMRDA 89/2020/1167, RERA P02270065681), Manikandan Greencity I (VMRDA LP 20/2025, RERA P03250175836) and Punyagiri Township (VMRDA LP 47/2025/1167, RERA P02300066406) carry their approval numbers on this site. Every layout we sell is VMRDA-approved; we show you the papers on your site visit.' },
+  { q: 'How is the price calculated?', a: 'Price is per square yard of plot area: rate × plot size. Current rates run from ₹12,500/yd² (Punyagiri Township, Thatipudi) to ₹36,500/yd² (New Anandapuram).' },
+  { q: 'What does +₹200 per sq. yd mean?', a: 'North-facing, east-facing and corner plots carry a premium of ₹200 per sq. yd over the base rate.' },
+  { q: 'Can I visit before deciding?', a: 'Yes. Message us on WhatsApp or call 97049 55988 and our team will walk you through the layout and the approval papers on site.' },
+  { q: 'Do you help with loans?', a: 'Use the EMI estimator above to plan your budget. Financing options are discussed one-to-one on your site visit or over WhatsApp.' },
+  { q: 'Where is your office?', a: 'Gruha Nirman Projects, Flat 101 & 102, Block-7, Paras Paradise, Old Dairy Farm, Visakhapatnam 530040. MD: D. Santosh.' },
+];
+document.getElementById('faqList').innerHTML = FAQS.map(f => `
+  <div class="faq-item py-5 cursor-pointer">
+    <div class="flex items-center justify-between gap-4">
+      <p class="serif text-xl">${f.q}</p>
+      <span class="faq-x text-[var(--gold)] text-2xl leading-none transition-transform duration-300">+</span>
+    </div>
+    <p class="faq-a text-sm text-[rgba(233,228,216,.65)] leading-relaxed mt-3 hidden">${f.a}</p>
+  </div>`).join('');
+document.querySelectorAll('.faq-item').forEach(el => el.addEventListener('click', () => {
+  const a = el.querySelector('.faq-a');
+  const open = !a.classList.contains('hidden');
+  document.querySelectorAll('.faq-a').forEach(x => x.classList.add('hidden'));
+  document.querySelectorAll('.faq-x').forEach(x => x.style.transform = '');
+  if (!open) { a.classList.remove('hidden'); el.querySelector('.faq-x').style.transform = 'rotate(45deg)'; }
+}));
 
 selectProject(0, false);
 </script>

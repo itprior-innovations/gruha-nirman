@@ -502,10 +502,17 @@ FrameSeq.prototype.load = function(){
   }
   if (this.loaded >= this.count) { this.ready = true; this.draw(this.frame); }
 };
+/* pointer drift: a small damped parallax keeps every canvas alive between scrolls (like the reference's camera drift) */
+const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
+window.addEventListener('pointermove', e => { ptr.tx = e.clientX / innerWidth - .5; ptr.ty = e.clientY / innerHeight - .5; }, { passive: true });
 FrameSeq.prototype.draw = function(f){
   f = Math.max(0, Math.min(this.count - 1, Math.round(f)));
   const im = this.imgs[f];
-  if (im && im.complete && im.naturalWidth) { this.ctx.drawImage(im, 0, 0, this.c.width, this.c.height); this.drew = true; this.frame = f; }
+  if (im && im.complete && im.naturalWidth) {
+    const z = 1.06, w = this.c.width * z, h = this.c.height * z;
+    const ox = (this.c.width - w) / 2 - ptr.x * 26, oy = (this.c.height - h) / 2 - ptr.y * 15;
+    this.ctx.drawImage(im, ox, oy, w, h); this.drew = true; this.frame = f;
+  }
 };
 FrameSeq.prototype.setProgress = function(p){ this.target = Math.max(0, p) * (this.count - 1); this.lastSet = performance.now(); };
 FrameSeq.prototype.tick = function(now){
@@ -517,6 +524,9 @@ FrameSeq.prototype.tick = function(now){
     const w = (Math.sin(this.phase) + 1) / 2;
     this.draw(this.target - 6 + 12 * w);
   }
+  else if (this.drew && (Math.abs(ptr.x - (this.px || 0)) > .004 || Math.abs(ptr.y - (this.py || 0)) > .004)) {
+    this.px = ptr.x; this.py = ptr.y; this.draw(this.frame);
+  }
 };
 const heroSeq = new FrameSeq(document.getElementById('heroCanvas'), 'flow');
 const pickerSeq = new FrameSeq(document.getElementById('pickerCanvas'), 'twilight');
@@ -527,7 +537,7 @@ ScrollTrigger.create({ trigger: '#layouts', start: 'top bottom', onEnter: () => 
 ScrollTrigger.create({ trigger: '#plots', start: 'top bottom', onEnter: () => detailSeq.load() });
 ScrollTrigger.create({ trigger: '#visit', start: 'top bottom', onEnter: () => visitSeq.load() });
 (function seqTick(){
-  const step = () => { const now = performance.now(); heroSeq.tick(now); pickerSeq.tick(now); detailSeq.tick(now); visitSeq.tick(now); requestAnimationFrame(step); };
+  const step = () => { const now = performance.now(); ptr.x += (ptr.tx - ptr.x) * .045; ptr.y += (ptr.ty - ptr.y) * .045; heroSeq.tick(now); pickerSeq.tick(now); detailSeq.tick(now); visitSeq.tick(now); requestAnimationFrame(step); };
   requestAnimationFrame(step);
 })();
 

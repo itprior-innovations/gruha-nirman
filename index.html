@@ -56,7 +56,7 @@
 
   #hero{height:320vh;position:relative}
   #heroSticky{position:sticky;top:0;height:100vh;overflow:hidden}
-  #heroVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  #heroCanvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   #heroSticky::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 40%,rgba(8,9,13,.55) 100%)}
   #heroContent{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:2;padding:0 20px}
   #heroContent h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(34px,6vw,72px);letter-spacing:.3em;text-transform:uppercase;margin:18px 0 6px;text-shadow:0 2px 40px rgba(0,0,0,.6)}
@@ -73,7 +73,7 @@
   #amenities{height:230vh}
   #visit{height:200vh}
   .stickywrap{position:sticky;top:0;height:100vh;overflow:hidden;perspective:1100px}
-  .stage video.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .25s linear}
+  .stage canvas.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .25s linear}
   .stage .scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,9,13,.72) 0%,rgba(8,9,13,.25) 45%,rgba(8,9,13,.05) 75%)}
 
   .panel{position:absolute;left:clamp(18px,4vw,56px);top:50%;transform:translateY(-50%);z-index:5;width:min(360px,86vw);perspective:600px;
@@ -153,7 +153,7 @@
   .acell p{font-size:11.5px;line-height:1.65;opacity:.7;font-weight:300}
 
   #visit .stickywrap{display:flex;align-items:center;justify-content:center;text-align:center}
-  #visit video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55) saturate(1.1)}
+  #visit canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55) saturate(1.1)}
     #visit .inner{position:relative;z-index:2;padding:0 22px}
   #visit h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(36px,5.4vw,64px);line-height:1.05;margin:14px 0 10px}
   #visit .vsub{font-size:12.5px;letter-spacing:.1em;opacity:.85;font-weight:300;margin-bottom:34px}
@@ -281,7 +281,7 @@
 
 <section id="hero">
   <div id="heroSticky">
-    <video id="heroVideo" src="assets/film-flow.mp4" muted playsinline preload="auto"></video>
+    <canvas id="heroCanvas" width="1280" height="720"></canvas>
     <div id="heroContent">
       <svg width="92" height="64" viewBox="0 0 92 64" fill="none" stroke="#ece7dd" stroke-width="1.4">
         <path d="M6 60 V28 C6 12 24 4 46 4 C68 4 86 12 86 28 V60"/>
@@ -309,7 +309,7 @@
 
 <section id="layouts" class="stage">
   <div class="stickywrap">
-  <video class="bg" id="pickerVideo" src="assets/film-twilight.mp4" muted playsinline preload="auto"></video>
+  <canvas class="bg" id="pickerCanvas" width="1280" height="720"></canvas>
   <div class="scrim"></div>
   <div class="panel">
     <h2>Pick your layout</h2>
@@ -336,7 +336,7 @@
 
 <section id="plots" class="stage">
   <div class="stickywrap">
-  <video class="bg" id="detailVideo" src="assets/film-airport.mp4" muted playsinline preload="auto"></video>
+  <canvas class="bg" id="detailCanvas" width="1280" height="720"></canvas>
   <div class="scrim"></div>
   <div class="panel">
     <span class="back-link" id="dtBack">← Back to the layouts</span>
@@ -431,7 +431,7 @@
 
 <section id="visit">
   <div class="stickywrap">
-  <video src="assets/film-site.mp4" muted playsinline preload="auto"></video>
+  <canvas id="visitCanvas" width="1280" height="720"></canvas>
   <div class="inner">
     <div class="mono-label" style="color:var(--gold)">Book a visit</div>
     <h2>Come walk<br>the ground.</h2>
@@ -469,9 +469,67 @@ const PROJECTS = [
 ];
 let current = 0;
 const NN = i => String(i + 1).padStart(2, '0');
-const pickerV = document.getElementById('pickerVideo');
-const visitV = document.querySelector('#visit video');
-function scrubVideo(v, p){ const d = v && v.duration; if (!d || !isFinite(d)) return; try { v.currentTime = Math.min(d - .05, Math.max(0, p) * d); } catch(e){} }
+/* frame-sequence engine: scroll scrubs extracted frames on canvas (Apple-style),
+   and at a stop the scene keeps breathing on a slow ping-pong loop around the anchor frame */
+const SEQ = { flow: 48, twilight: 48, airport: 48, site: 48, river: 48 };
+const seqAssets = {};
+function pad3(n){ return String(n).padStart(3, '0'); }
+function FrameSeq(canvas, name){
+  this.c = canvas; this.ctx = canvas.getContext('2d');
+  this.frame = 0; this.target = 0; this.lastSet = 0; this.phase = Math.random() * 6;
+  this.name = name; this.count = SEQ[name];
+  this.imgs = seqAssets[name] || (seqAssets[name] = new Array(this.count));
+  this.loaded = 0; this.ready = false; this.drew = false; this.loading = false;
+}
+FrameSeq.prototype.swap = function(name){
+  if (this.name === name) return;
+  this.name = name; this.count = SEQ[name];
+  this.imgs = seqAssets[name] || (seqAssets[name] = new Array(this.count));
+  this.loaded = 0; this.ready = false; this.drew = false; this.loading = false;
+  this.frame = 0; this.target = 0;
+  this.load();
+};
+FrameSeq.prototype.load = function(){
+  if (this.loading) return; this.loading = true;
+  for (let i = 0; i < this.count; i++){
+    let im = this.imgs[i];
+    if (!im) {
+      im = new Image();
+      im.src = 'frames/' + this.name + '/f' + pad3(i + 1) + '.jpg';
+      this.imgs[i] = im;
+      im.onload = () => { this.loaded++; if (!this.drew) this.draw(this.frame); if (this.loaded >= this.count) this.ready = true; };
+    } else if (im.complete && im.naturalWidth) { this.loaded++; }
+  }
+  if (this.loaded >= this.count) { this.ready = true; this.draw(this.frame); }
+};
+FrameSeq.prototype.draw = function(f){
+  f = Math.max(0, Math.min(this.count - 1, Math.round(f)));
+  const im = this.imgs[f];
+  if (im && im.complete && im.naturalWidth) { this.ctx.drawImage(im, 0, 0, this.c.width, this.c.height); this.drew = true; this.frame = f; }
+};
+FrameSeq.prototype.setProgress = function(p){ this.target = Math.max(0, p) * (this.count - 1); this.lastSet = performance.now(); };
+FrameSeq.prototype.tick = function(now){
+  if (this.pos === undefined) this.pos = this.frame;
+  const diff = this.target - this.pos;
+  if (Math.abs(diff) > .05) { this.pos += diff * .25; this.draw(this.pos); this.phase = 0; }
+  else if (now - this.lastSet > 800 && this.drew) {
+    this.phase += .010;
+    const w = (Math.sin(this.phase) + 1) / 2;
+    this.draw(this.target - 6 + 12 * w);
+  }
+};
+const heroSeq = new FrameSeq(document.getElementById('heroCanvas'), 'flow');
+const pickerSeq = new FrameSeq(document.getElementById('pickerCanvas'), 'twilight');
+const detailSeq = new FrameSeq(document.getElementById('detailCanvas'), 'airport');
+const visitSeq = new FrameSeq(document.getElementById('visitCanvas'), 'site');
+heroSeq.load();
+ScrollTrigger.create({ trigger: '#layouts', start: 'top bottom', onEnter: () => pickerSeq.load() });
+ScrollTrigger.create({ trigger: '#plots', start: 'top bottom', onEnter: () => detailSeq.load() });
+ScrollTrigger.create({ trigger: '#visit', start: 'top bottom', onEnter: () => visitSeq.load() });
+(function seqTick(){
+  const step = () => { const now = performance.now(); heroSeq.tick(now); pickerSeq.tick(now); detailSeq.tick(now); visitSeq.tick(now); requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+})();
 
 /* nav intro + burger */
 /* nav intro: full-width bar morphs to floating pill (like the reference) */
@@ -483,7 +541,6 @@ burger.addEventListener('click', () => { burger.classList.toggle('open'); menu.c
 menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { burger.classList.remove('open'); menu.classList.remove('open'); }));
 
 /* hero: scroll-scrubbed video (one continuous shot, like the reference) */
-const heroV = document.getElementById('heroVideo');
 const flipEl = document.getElementById('flip'), fd0 = document.getElementById('fd0'), fd1 = document.getElementById('fd1');
 const cap1 = document.getElementById('cap1'), cap2 = document.getElementById('cap2');
 let flipN = 1;
@@ -491,7 +548,7 @@ function capFade(p, a, b){ const w = (b - a) / 2, c = (a + b) / 2; return Math.m
 function bindHeroScrub(){
   ScrollTrigger.create({ trigger: '#hero', start: 'top top', end: 'bottom bottom', scrub: .5,
     onUpdate: st => {
-      const d = heroV.duration || 12; try { heroV.currentTime = Math.min(d - .05, st.progress * d); } catch(e){}
+      heroSeq.setProgress(st.progress);
       const p = st.progress;
       const n = Math.min(7, Math.max(1, Math.round(1 + p * 6)));
       if (n !== flipN) { flipN = n; fd0.textContent = '0'; fd1.textContent = String(n);
@@ -501,7 +558,7 @@ function bindHeroScrub(){
       cap2.style.opacity = capFade(p, .46, .66);
     } });
 }
-if (heroV.readyState >= 1) bindHeroScrub(); else heroV.addEventListener('loadedmetadata', bindHeroScrub);
+bindHeroScrub();
 gsap.timeline({ scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom bottom', scrub: true } })
   .to('#heroContent', { opacity: 0, y: -70, duration: .16 }, .03)
   .to('#heroHint', { opacity: 0, duration: .1 }, .02);
@@ -556,7 +613,7 @@ function doWipe(mid){
 }
 
 /* detail stage */
-const detailV = document.getElementById('detailVideo');
+const detailV = document.getElementById('detailCanvas');
 function openDetail(i){
   pickLayout(i);
   const p = PROJECTS[i];
@@ -565,7 +622,7 @@ function openDetail(i){
     document.getElementById('dtArea').textContent = p.area + ', a plotted community by Gruha Nirman Projects.';
     document.getElementById('dtPrice').textContent = p.price;
     document.getElementById('dtAppr').textContent = p.appr;
-    if (!detailV.src.endsWith(p.video)) { detailV.src = p.video; }
+    detailSeq.swap(p.video.split('film-')[1].split('.')[0]);
     document.getElementById('plots').scrollIntoView({ behavior: 'auto' });
   });
 }
@@ -716,15 +773,15 @@ ScrollTrigger.create({ trigger: '#layouts', start: 'top top', end: 'bottom botto
     const p = st.progress;
     const idx = Math.min(PROJECTS.length - 1, Math.floor(p * PROJECTS.length));
     if (idx !== current) pickLayout(idx);
-    scrubVideo(pickerV, p);
-    pickerV.style.filter = `brightness(${(1 - p * .35).toFixed(3)}) saturate(${(1 + p * .25).toFixed(3)})`;
+    pickerSeq.setProgress(p);
+    pickerSeq.c.style.filter = `brightness(${(1 - p * .35).toFixed(3)}) saturate(${(1 + p * .25).toFixed(3)})`;
     const wide = window.innerWidth > 820;
     document.querySelector('#layouts .panel').style.transform = (wide ? 'translateY(-50%) ' : '') + `rotateY(${((p - .5) * 5).toFixed(2)}deg)`;
     markersEl.style.transform = `translateY(${((p - .5) * -26).toFixed(1)}px)`;
   } });
 
 ScrollTrigger.create({ trigger: '#plots', start: 'top top', end: 'bottom bottom', scrub: .4,
-  onUpdate: st => { if (st.isActive || st.progress > 0) { applyTime(st.progress * 3); scrubVideo(detailV, st.progress); } } });
+  onUpdate: st => { if (st.isActive || st.progress > 0) { applyTime(st.progress * 3); detailSeq.setProgress(st.progress); } } });
 gsap.fromTo('#plots .panel', { rotateY: -14, x: -70, opacity: 0 }, { rotateY: 0, x: 0, opacity: 1, duration: .9, ease: 'power3.out',
   scrollTrigger: { trigger: '#plots', start: 'top 55%', toggleActions: 'play none none reverse' } });
 
@@ -732,9 +789,15 @@ gsap.fromTo('.acell', { opacity: 0, y: 70, rotateX: -10 }, { opacity: 1, y: 0, r
   scrollTrigger: { trigger: '#amenities', start: 'top top', end: 'bottom bottom', scrub: .4 } });
 
 ScrollTrigger.create({ trigger: '#visit', start: 'top top', end: 'bottom bottom', scrub: .4,
-  onUpdate: st => scrubVideo(visitV, st.progress) });
+  onUpdate: st => visitSeq.setProgress(st.progress) });
 gsap.fromTo('#visit .inner', { scale: .9, opacity: .25 }, { scale: 1, opacity: 1, ease: 'none',
   scrollTrigger: { trigger: '#visit', start: 'top top', end: 'bottom bottom', scrub: .4 } });
+
+/* pinned stages dissolve into each other instead of hard-cutting */
+['#layouts', '#plots', '#location', '#amenities', '#visit'].forEach(id => {
+  gsap.fromTo(id + ' .stickywrap', { opacity: .3, scale: 1.04 }, { opacity: 1, scale: 1, ease: 'none',
+    scrollTrigger: { trigger: id, start: 'top bottom', end: 'top 35%', scrub: .4 } });
+});
 
 /* location list */
 const locList = document.getElementById('locList');

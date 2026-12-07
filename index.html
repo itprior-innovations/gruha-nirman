@@ -459,19 +459,19 @@
 gsap.registerPlugin(ScrollTrigger);
 
 const PROJECTS = [
-  { id:'airport', n:1, name:'E Airport City', area:'Denkada, Vizag', price:'₹16,500', appr:'VMRDA 89/2020/1167 · RERA P02270065681', video:'assets/film-airport.mp4', mx:34, my:38 },
-  { id:'hp3', n:2, name:'Highway Pearl III', area:'Pusapatirega, Vizag', price:'₹17,000', appr:'VMRDA-approved layout', video:'assets/film-site.mp4', mx:56, my:30 },
-  { id:'gc1', n:3, name:'Manikandan Greencity I', area:'Pandalapaka, Vizag', price:'₹22,500', appr:'VMRDA LP 20/2025 · RERA P03250175836', video:'assets/film-river.mp4', mx:70, my:46 },
-  { id:'gc2', n:4, name:'Manikandan Greencity II', area:'Pandalapaka, Vizag', price:'₹22,500', appr:'VMRDA-approved layout', video:'assets/film-flow.mp4', mx:48, my:56 },
-  { id:'river', n:5, name:'River Front @ Bhimili', area:'Chittivalasa, Bheemili', price:'₹31,500', appr:'VMRDA-approved layout', video:'assets/film-river.mp4', mx:62, my:66 },
-  { id:'ananda', n:6, name:'New Anandapuram', area:'Anandapuram, Vizag', price:'₹36,500', appr:'VMRDA-approved layout', video:'assets/film-site.mp4', mx:78, my:60 },
-  { id:'punyagiri', n:7, name:'Punyagiri Township', area:'Thatipudi, Vizianagaram dist.', price:'₹12,500', appr:'VMRDA LP 47/2025/1167 · RERA P02300066406', video:'assets/film-flow.mp4', mx:40, my:72 },
+  { id:'airport', seq:'night', n:1, name:'E Airport City', area:'Denkada, Vizag', price:'₹16,500', appr:'VMRDA 89/2020/1167 · RERA P02270065681', video:'assets/film-airport.mp4', mx:34, my:38 },
+  { id:'hp3', seq:'visit2', n:2, name:'Highway Pearl III', area:'Pusapatirega, Vizag', price:'₹17,000', appr:'VMRDA-approved layout', video:'assets/film-site.mp4', mx:56, my:30 },
+  { id:'gc1', seq:'hero2', n:3, name:'Manikandan Greencity I', area:'Pandalapaka, Vizag', price:'₹22,500', appr:'VMRDA LP 20/2025 · RERA P03250175836', video:'assets/film-river.mp4', mx:70, my:46 },
+  { id:'gc2', seq:'picker2', n:4, name:'Manikandan Greencity II', area:'Pandalapaka, Vizag', price:'₹22,500', appr:'VMRDA-approved layout', video:'assets/film-flow.mp4', mx:48, my:56 },
+  { id:'river', seq:'hero2', n:5, name:'River Front @ Bhimili', area:'Chittivalasa, Bheemili', price:'₹31,500', appr:'VMRDA-approved layout', video:'assets/film-river.mp4', mx:62, my:66 },
+  { id:'ananda', seq:'visit2', n:6, name:'New Anandapuram', area:'Anandapuram, Vizag', price:'₹36,500', appr:'VMRDA-approved layout', video:'assets/film-site.mp4', mx:78, my:60 },
+  { id:'punyagiri', seq:'picker2', n:7, name:'Punyagiri Township', area:'Thatipudi, Vizianagaram dist.', price:'₹12,500', appr:'VMRDA LP 47/2025/1167 · RERA P02300066406', video:'assets/film-flow.mp4', mx:40, my:72 },
 ];
 let current = 0;
 const NN = i => String(i + 1).padStart(2, '0');
 /* frame-sequence engine: scroll scrubs extracted frames on canvas (Apple-style),
    and at a stop the scene keeps breathing on a slow ping-pong loop around the anchor frame */
-const SEQ = { flow: 48, twilight: 48, airport: 48, site: 48, river: 48 };
+const SEQ = { flow: 48, twilight: 48, airport: 48, site: 48, river: 48, hero2: 48, picker2: 48, night: 48, visit2: 48 };
 const seqAssets = {};
 function pad3(n){ return String(n).padStart(3, '0'); }
 function FrameSeq(canvas, name){
@@ -528,10 +528,10 @@ FrameSeq.prototype.tick = function(now){
     this.px = ptr.x; this.py = ptr.y; this.draw(this.frame);
   }
 };
-const heroSeq = new FrameSeq(document.getElementById('heroCanvas'), 'flow');
-const pickerSeq = new FrameSeq(document.getElementById('pickerCanvas'), 'twilight');
-const detailSeq = new FrameSeq(document.getElementById('detailCanvas'), 'airport');
-const visitSeq = new FrameSeq(document.getElementById('visitCanvas'), 'site');
+const heroSeq = new FrameSeq(document.getElementById('heroCanvas'), 'hero2');
+const pickerSeq = new FrameSeq(document.getElementById('pickerCanvas'), 'picker2');
+const detailSeq = new FrameSeq(document.getElementById('detailCanvas'), 'night');
+const visitSeq = new FrameSeq(document.getElementById('visitCanvas'), 'visit2');
 heroSeq.load();
 ScrollTrigger.create({ trigger: '#layouts', start: 'top bottom', onEnter: () => pickerSeq.load() });
 ScrollTrigger.create({ trigger: '#plots', start: 'top bottom', onEnter: () => detailSeq.load() });
@@ -632,7 +632,7 @@ function openDetail(i){
     document.getElementById('dtArea').textContent = p.area + ', a plotted community by Gruha Nirman Projects.';
     document.getElementById('dtPrice').textContent = p.price;
     document.getElementById('dtAppr').textContent = p.appr;
-    detailSeq.swap(p.video.split('film-')[1].split('.')[0]);
+    detailSeq.swap(p.seq || 'night');
     document.getElementById('plots').scrollIntoView({ behavior: 'auto' });
   });
 }
@@ -654,12 +654,17 @@ const TIME_NOTES = [
 function applyTime(t){
   t = Math.max(0, Math.min(3, t));
   slider.value = t;
-  const lerp = (a, b, u) => a + (b - a) * u;
-  let css;
-  if (t <= 1) { const u = t; css = `brightness(${lerp(1.18,1,u)}) saturate(${lerp(1.15,1.05,u)}) hue-rotate(${lerp(-12,0,u)}deg)`; }
-  else if (t <= 2) { const u = t - 1; css = `brightness(${lerp(1,.82,u)}) saturate(${lerp(1.05,1.25,u)}) hue-rotate(${lerp(0,-22,u)}deg) sepia(${lerp(0,.35,u)})`; }
-  else { const u = t - 2; css = `brightness(${lerp(.82,.5,u)}) saturate(${lerp(1.25,.9,u)}) hue-rotate(${lerp(-22,14,u)}deg) sepia(${lerp(.35,.1,u)}) contrast(${lerp(1,1.12,u)})`; }
-  detailV.style.filter = css;
+  if (t >= 1.5) {
+    /* dusk -> night: scrub the relight film itself (true relighting of the same scene) */
+    const u = (t - 1.5) / 1.5;
+    detailV.style.filter = 'none';
+    detailSeq.setProgress(.02 + .98 * u);
+  } else {
+    /* morning -> golden: hold the golden frame, brighten the grade */
+    const u = t / 1.5;
+    detailV.style.filter = `brightness(${(1.28 - .3 * u).toFixed(3)}) saturate(${(1.14 - .12 * u).toFixed(3)}) hue-rotate(${(-10 + 10 * u).toFixed(1)}deg)`;
+    detailSeq.setProgress(.02);
+  }
   timeNote.textContent = TIME_NOTES[t < .75 ? 0 : t < 1.5 ? 1 : t < 2.25 ? 2 : 3];
   bigTime.textContent = fmtTime(t);
 }
@@ -791,7 +796,7 @@ ScrollTrigger.create({ trigger: '#layouts', start: 'top top', end: 'bottom botto
   } });
 
 ScrollTrigger.create({ trigger: '#plots', start: 'top top', end: 'bottom bottom', scrub: .4,
-  onUpdate: st => { if (st.isActive || st.progress > 0) { applyTime(st.progress * 3); detailSeq.setProgress(st.progress); } } });
+  onUpdate: st => { if (st.isActive || st.progress > 0) { applyTime(st.progress * 3); } } });
 gsap.fromTo('#plots .panel', { rotateY: -14, x: -70, opacity: 0 }, { rotateY: 0, x: 0, opacity: 1, duration: .9, ease: 'power3.out',
   scrollTrigger: { trigger: '#plots', start: 'top 55%', toggleActions: 'play none none reverse' } });
 

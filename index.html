@@ -264,6 +264,26 @@
     #heroContent h1{letter-spacing:.18em}
   }
 </style>
+<style>
+.navlogo{height:30px;width:auto;border-radius:5px;margin-right:10px;vertical-align:middle}
+#nav .wordmark{display:inline-block;vertical-align:middle}
+.footlogo{height:44px;width:auto;border-radius:6px;margin-bottom:10px}
+#films{padding:14vh 6vw;background:#0d0f12}
+.filmswrap{max-width:1100px;margin:0 auto}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px;perspective:1100px}
+.fcard{position:relative;border-radius:12px;overflow:hidden;background:#000;transform-style:preserve-3d}
+.fcard.wide{grid-column:1/-1}
+.fcard video{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:16/9}
+.fcap{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;font:12px/1.4 inherit;letter-spacing:.08em;text-transform:uppercase;color:#e9e2d2;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+@media(max-width:640px){.fgrid{grid-template-columns:1fr}}
+.vform{margin-top:26px;max-width:340px;text-align:left}
+.vform input,.vform textarea{width:100%;box-sizing:border-box;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:8px;color:#f2ecdf;padding:10px 12px;font:inherit;margin-bottom:10px}
+.vform input:focus,.vform textarea:focus{outline:none;border-color:var(--gold)}
+.vform ::placeholder{color:rgba(242,236,223,.45)}
+.agrid{perspective:1100px}
+.acell{transform-style:preserve-3d}
+.statgrid{perspective:1100px}
+</style>
 </head>
 <body>
 
@@ -274,7 +294,7 @@
     <a href="#location">Location</a>
     <a href="#amenities">Amenities</a>
   </div>
-  <div class="wordmark">Gruha <span>Nirman</span></div>
+  <img class="navlogo" src="assets/logo.png" alt="Gruha Nirman logo"><div class="wordmark">Gruha <span>Nirman</span></div>
   <div class="right">
     <a class="btn-visit" href="#visit">Book a Visit</a>
     <button id="burger" aria-label="Menu"><i></i><i></i></button>
@@ -287,6 +307,7 @@
   <a href="#location">Location</a>
   <a href="#amenities">Amenities</a>
   <a href="#build">Built by us</a>
+  <a href="#films">Films</a>
   <a href="#visit">Book a Visit</a>
 </div>
 
@@ -297,6 +318,7 @@
   <a href="#location" data-sec="location"></a>
   <a href="#amenities" data-sec="amenities"></a>
   <a href="#build" data-sec="build"></a>
+  <a href="#films" data-sec="films"></a>
   <a href="#visit" data-sec="visit"></a>
 </div>
 
@@ -491,6 +513,21 @@
   </div>
 </section>
 
+<section id="films">
+  <div class="filmswrap">
+    <div class="mono-label" style="color:var(--gold)">Site films</div>
+    <h2>The ground, <em>on film</em></h2>
+    <p class="lead">Short films from the layouts and the corridor, in full HD. They play as they come into view.</p>
+    <div class="fgrid">
+      <div class="fcard wide"><video data-src="assets/film-airport.mp4" muted loop playsinline preload="none"></video><div class="fcap">E Airport City · Denkada</div></div>
+      <div class="fcard"><video data-src="assets/film-river.mp4" muted loop playsinline preload="none"></video><div class="fcap">River Front @ Bhimili</div></div>
+      <div class="fcard"><video data-src="assets/film-site.mp4" muted loop playsinline preload="none"></video><div class="fcap">Highway Pearl III · Pusapatirega</div></div>
+      <div class="fcard"><video data-src="assets/film-flow.mp4" muted loop playsinline preload="none"></video><div class="fcap">Manikandan Greencity · Pandalapaka</div></div>
+      <div class="fcard"><video data-src="assets/film-twilight.mp4" muted loop playsinline preload="none"></video><div class="fcap">Twilight over the NH-16 corridor</div></div>
+    </div>
+  </div>
+</section>
+
 <section id="visit">
   <div class="stickywrap">
   <canvas id="visitCanvas" width="1280" height="720"></canvas>
@@ -502,12 +539,23 @@
       <a class="vbtn" href="https://wa.me/919704955988?text=Hi%20Gruha%20Nirman%2C%20I%27d%20like%20to%20book%20a%20site%20visit.">WhatsApp us</a>
       <a class="vbtn ghost" href="tel:+919704955988">Call 97049 55988</a>
     </div>
+    <div class="vform">
+      <div class="mono-label" style="color:var(--gold);margin-bottom:10px">Or write to us</div>
+      <input id="cfName" type="text" placeholder="Your name" autocomplete="name">
+      <input id="cfPhone" type="tel" placeholder="Phone / WhatsApp" autocomplete="tel" inputmode="tel">
+      <textarea id="cfMsg" rows="3" placeholder="Which layout are you thinking about?"></textarea>
+      <div class="vbtns" style="margin-top:10px">
+        <a class="vbtn" id="cfSend" role="button">Send on WhatsApp</a>
+        <a class="vbtn ghost" id="cfMail" role="button">Email us</a>
+      </div>
+    </div>
   </div>
   </div>
 </section>
 
 <footer>
   <div>
+    <img class="footlogo" src="assets/logo.png" alt="Gruha Nirman logo">
     <p class="serif" style="font-size:18px;letter-spacing:.18em;text-transform:uppercase">Gruha Nirman Projects</p>
     <p>MD: D. Santosh · Flat 101 &amp; 102, Block-7, Paras Paradise,<br>Old Dairy Farm, Visakhapatnam 530040</p>
   </div>
@@ -676,7 +724,7 @@ gsap.timeline({ scrollTrigger: { trigger: '#hero', start: 'top top', end: 'botto
 /* left dots highlight */
 const dotMap = {};
 document.querySelectorAll('#dots a').forEach(a => dotMap[a.dataset.sec] = a);
-['hero','layouts','plots','location','amenities','build','visit'].forEach(id => {
+['hero','layouts','plots','location','amenities','build','films','visit'].forEach(id => {
   ScrollTrigger.create({ trigger: '#' + id, start: 'top 55%', end: 'bottom 55%',
     onToggle: s => { if (s.isActive) { document.querySelectorAll('#dots a').forEach(x => x.classList.remove('on')); dotMap[id].classList.add('on'); } } });
 });
@@ -960,6 +1008,42 @@ PROJECTS.forEach((p, i) => {
 });
 gsap.fromTo('.locrow', { opacity: 0, y: 90, rotateX: -14 }, { opacity: 1, y: 0, rotateX: 0, stagger: .12, ease: 'none',
   scrollTrigger: { trigger: '#location', start: 'top top', end: 'bottom bottom', scrub: .4 } });
+
+/* films: lazy-load and play in view */
+(function(){
+  const vids=[...document.querySelectorAll('.fcard video')];
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    const v=e.target;
+    if(e.isIntersecting){ if(!v.src){ v.src=v.dataset.src; } v.play().catch(()=>{}); }
+    else v.pause();
+  }),{rootMargin:'300px'});
+  vids.forEach(v=>io.observe(v));
+})();
+
+/* contact form: hand off to WhatsApp or email with the message prefilled */
+(function(){
+  const val=id=>document.getElementById(id).value.trim();
+  const body=()=>{ const n=val('cfName'),p=val('cfPhone'),m=val('cfMsg');
+    return 'Hi Gruha Nirman,'+(n?' I am '+n+'.':'')+(p?' My number: '+p+'.':'')+(m?' '+m:' I would like to book a site visit.'); };
+  document.getElementById('cfSend').addEventListener('click',()=>{
+    window.open('https://wa.me/919704955988?text='+encodeURIComponent(body()),'_blank','noopener'); });
+  document.getElementById('cfMail').addEventListener('click',()=>{
+    location.href='mailto:gruhanirmanprojects@gmail.com?subject='+encodeURIComponent('Site visit enquiry')+'&body='+encodeURIComponent(body()); });
+})();
+
+/* 3D scroll touches: amenity cells, stats and film cards rise out of the page */
+gsap.fromTo('.acell',{rotateX:22,y:44,opacity:0,transformOrigin:'50% 100%'},
+  {rotateX:0,y:0,opacity:1,duration:.9,stagger:.12,ease:'power3.out',
+   scrollTrigger:{trigger:'#amenities',start:'top 68%',once:true}});
+gsap.fromTo('.statgrid .stat',{rotateY:-18,z:-50,opacity:0,transformOrigin:'50% 50%'},
+  {rotateY:0,z:0,opacity:1,duration:.9,stagger:.1,ease:'power3.out',
+   scrollTrigger:{trigger:'#stats',start:'top 70%',once:true}});
+gsap.fromTo('.fcard',{rotateX:14,y:60,opacity:0,transformOrigin:'50% 100%'},
+  {rotateX:0,y:0,opacity:1,duration:1,stagger:.14,ease:'power3.out',
+   scrollTrigger:{trigger:'#films',start:'top 70%',once:true}});
+gsap.fromTo('#locList',{rotateX:8,transformOrigin:'50% 0%'},{rotateX:0,ease:'none',
+  scrollTrigger:{trigger:'#location',start:'top 60%',end:'bottom 80%',scrub:.5}});
+
 </script>
 </body>
 </html>

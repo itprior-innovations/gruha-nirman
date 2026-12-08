@@ -72,6 +72,14 @@
   #location{height:260vh}
   #amenities{height:230vh}
   #visit{height:200vh}
+  #build{height:220vh}
+  #build .stickywrap{display:flex;align-items:flex-end;justify-content:flex-start}
+  #build canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.8) saturate(1.05)}
+  #build .inner{position:relative;z-index:2;padding:0 26px 11vh;max-width:640px}
+  #build::after{content:'';position:absolute}
+  #build .stickywrap::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(10,10,12,.78),rgba(10,10,12,0) 55%)}
+  #build h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(34px,5vw,60px);line-height:1.05;margin:12px 0 10px}
+  #build p.bsub{font-size:13px;letter-spacing:.08em;opacity:.85;font-weight:300;line-height:1.6}
   #word{height:180vh;background:#0b0f18}
   #word .wordwrap{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;gap:18px}
   .bigword{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:min(38vw,54vh);line-height:.9;letter-spacing:.01em;text-transform:uppercase;
@@ -278,6 +286,7 @@
   <a href="#plots">Plots</a>
   <a href="#location">Location</a>
   <a href="#amenities">Amenities</a>
+  <a href="#build">Built by us</a>
   <a href="#visit">Book a Visit</a>
 </div>
 
@@ -287,6 +296,7 @@
   <a href="#plots" data-sec="plots"></a>
   <a href="#location" data-sec="location"></a>
   <a href="#amenities" data-sec="amenities"></a>
+  <a href="#build" data-sec="build"></a>
   <a href="#visit" data-sec="visit"></a>
 </div>
 
@@ -470,6 +480,17 @@
   </div>
 </section>
 
+<section id="build">
+  <div class="stickywrap">
+  <canvas id="buildCanvas" width="1280" height="720"></canvas>
+  <div class="inner">
+    <div class="mono-label" style="color:var(--gold)">Built by our team</div>
+    <h2>From first slab<br>to the skyline.</h2>
+    <p class="bsub">Gruha Nirman builds as well as plots. Watch a tower rise, floor by floor.</p>
+  </div>
+  </div>
+</section>
+
 <section id="visit">
   <div class="stickywrap">
   <canvas id="visitCanvas" width="1280" height="720"></canvas>
@@ -512,9 +533,9 @@ let current = 0;
 const NN = i => String(i + 1).padStart(2, '0');
 /* frame-sequence engine: scroll scrubs extracted frames on canvas (Apple-style),
    and at a stop the scene keeps breathing on a slow ping-pong loop around the anchor frame */
-const SEQ = { flow: 48, twilight: 48, airport: 48, site: 48, river: 48, hero2: 48, picker2: 48, night: 48, visit2: 48 };
+const SEQ = { flow: 48, twilight: 48, airport: 48, site: 48, river: 48, hero2: 48, picker2: 48, night: 48, visit2: 48, build2: 48 };
 /* portrait-native masters exist for these sequences (9:16 phone footage); others fall back to landscape frames */
-const P_SEQ = { hero2: true, picker2: true, night: true, visit2: true };
+const P_SEQ = { hero2: true, picker2: true, night: true, visit2: true, build2: true };
 const PQ = window.matchMedia('(max-width: 840px) and (orientation: portrait)');
 const seqAssets = {};
 function pad3(n){ return String(n).padStart(3, '0'); }
@@ -592,14 +613,16 @@ const heroSeq = new FrameSeq(document.getElementById('heroCanvas'), 'hero2');
 const pickerSeq = new FrameSeq(document.getElementById('pickerCanvas'), 'picker2');
 const detailSeq = new FrameSeq(document.getElementById('detailCanvas'), 'night');
 const visitSeq = new FrameSeq(document.getElementById('visitCanvas'), 'visit2');
+const buildSeq = new FrameSeq(document.getElementById('buildCanvas'), 'build2');
 heroSeq.load();
-PQ.addEventListener('change', () => { heroSeq.reloadForAspect(); pickerSeq.reloadForAspect(); detailSeq.reloadForAspect(); visitSeq.reloadForAspect(); });
-window.addEventListener('resize', () => { heroSeq.fitCanvas(); pickerSeq.fitCanvas(); detailSeq.fitCanvas(); visitSeq.fitCanvas(); heroSeq.draw(heroSeq.frame); pickerSeq.draw(pickerSeq.frame); detailSeq.draw(detailSeq.frame); visitSeq.draw(visitSeq.frame); });
+PQ.addEventListener('change', () => { heroSeq.reloadForAspect(); pickerSeq.reloadForAspect(); detailSeq.reloadForAspect(); visitSeq.reloadForAspect(); buildSeq.reloadForAspect(); });
+window.addEventListener('resize', () => { heroSeq.fitCanvas(); pickerSeq.fitCanvas(); detailSeq.fitCanvas(); visitSeq.fitCanvas(); buildSeq.fitCanvas(); heroSeq.draw(heroSeq.frame); pickerSeq.draw(pickerSeq.frame); detailSeq.draw(detailSeq.frame); visitSeq.draw(visitSeq.frame); buildSeq.draw(buildSeq.frame); });
 ScrollTrigger.create({ trigger: '#layouts', start: 'top bottom', onEnter: () => pickerSeq.load() });
 ScrollTrigger.create({ trigger: '#plots', start: 'top bottom', onEnter: () => detailSeq.load() });
 ScrollTrigger.create({ trigger: '#visit', start: 'top bottom', onEnter: () => visitSeq.load() });
+ScrollTrigger.create({ trigger: '#build', start: 'top bottom', onEnter: () => buildSeq.load() });
 (function seqTick(){
-  const step = () => { const now = performance.now(); ptr.x += (ptr.tx - ptr.x) * .045; ptr.y += (ptr.ty - ptr.y) * .045; heroSeq.tick(now); pickerSeq.tick(now); detailSeq.tick(now); visitSeq.tick(now); requestAnimationFrame(step); };
+  const step = () => { const now = performance.now(); ptr.x += (ptr.tx - ptr.x) * .045; ptr.y += (ptr.ty - ptr.y) * .045; heroSeq.tick(now); pickerSeq.tick(now); detailSeq.tick(now); visitSeq.tick(now); buildSeq.tick(now); requestAnimationFrame(step); };
   requestAnimationFrame(step);
 })();
 
@@ -653,7 +676,7 @@ gsap.timeline({ scrollTrigger: { trigger: '#hero', start: 'top top', end: 'botto
 /* left dots highlight */
 const dotMap = {};
 document.querySelectorAll('#dots a').forEach(a => dotMap[a.dataset.sec] = a);
-['hero','layouts','plots','location','amenities','visit'].forEach(id => {
+['hero','layouts','plots','location','amenities','build','visit'].forEach(id => {
   ScrollTrigger.create({ trigger: '#' + id, start: 'top 55%', end: 'bottom 55%',
     onToggle: s => { if (s.isActive) { document.querySelectorAll('#dots a').forEach(x => x.classList.remove('on')); dotMap[id].classList.add('on'); } } });
 });
@@ -913,13 +936,15 @@ gsap.fromTo('#plots .panel', { rotateY: -14, x: -70, opacity: 0 }, { rotateY: 0,
 gsap.fromTo('.acell', { opacity: 0, y: 70, rotateX: -10 }, { opacity: 1, y: 0, rotateX: 0, stagger: .1, ease: 'none',
   scrollTrigger: { trigger: '#amenities', start: 'top top', end: 'bottom bottom', scrub: .4 } });
 
+ScrollTrigger.create({ trigger: '#build', start: 'top top', end: 'bottom bottom', scrub: .4,
+  onUpdate: st => buildSeq.setProgress(st.progress) });
 ScrollTrigger.create({ trigger: '#visit', start: 'top top', end: 'bottom bottom', scrub: .4,
   onUpdate: st => visitSeq.setProgress(st.progress) });
 gsap.fromTo('#visit .inner', { scale: .9, opacity: .25 }, { scale: 1, opacity: 1, ease: 'none',
   scrollTrigger: { trigger: '#visit', start: 'top top', end: 'bottom bottom', scrub: .4 } });
 
 /* pinned stages dissolve into each other instead of hard-cutting */
-['#layouts', '#plots', '#location', '#amenities', '#visit'].forEach(id => {
+['#layouts', '#plots', '#location', '#amenities', '#build', '#visit'].forEach(id => {
   gsap.fromTo(id + ' .stickywrap', { opacity: .3, scale: 1.04 }, { opacity: 1, scale: 1, ease: 'none',
     scrollTrigger: { trigger: id, start: 'top bottom', end: 'top 35%', scrub: .4 } });
 });

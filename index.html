@@ -506,7 +506,7 @@ const NN = i => String(i + 1).padStart(2, '0');
    and at a stop the scene keeps breathing on a slow ping-pong loop around the anchor frame */
 const SEQ = { flow: 48, twilight: 48, airport: 48, site: 48, river: 48, hero2: 48, picker2: 48, night: 48, visit2: 48 };
 /* portrait-native masters exist for these sequences (9:16 phone footage); others fall back to landscape frames */
-const P_SEQ = { hero2: true };
+const P_SEQ = { hero2: true, picker2: true };
 const PQ = window.matchMedia('(max-width: 840px) and (orientation: portrait)');
 const seqAssets = {};
 function pad3(n){ return String(n).padStart(3, '0'); }

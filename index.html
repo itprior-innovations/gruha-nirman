@@ -213,6 +213,9 @@
 
   #sound{position:fixed;left:18px;bottom:52px;z-index:80;font-size:9px;letter-spacing:.16em;text-transform:uppercase;background:rgba(12,14,19,.6);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--bone);cursor:pointer;font-family:inherit;transition:.3s}
   #sound:hover{border-color:var(--gold);color:var(--gold)}
+  #autoscroll{position:fixed;left:18px;bottom:96px;z-index:80;width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:rgba(12,14,19,.6);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;color:var(--bone);cursor:pointer;transition:.3s;padding:0}
+  #autoscroll:hover{border-color:var(--gold);color:var(--gold)}
+  #autoscroll.on{border-color:var(--gold);color:var(--gold)}
 
   #sheet{position:fixed;inset:0;z-index:96;background:#0b0f18;display:none;overflow:auto}
   #sheet.open{display:block}
@@ -237,6 +240,7 @@
     .plancard{transform:rotate(-.8deg)}
     #flip{top:auto;bottom:24vh;transform:none}
     #sound{left:auto;right:18px;bottom:16px}
+    #autoscroll{left:auto;right:18px;bottom:62px}
     .hcap{bottom:20vh;max-width:76vw}
     #skipLink{bottom:auto;top:88px}
     #nav .links{display:none}
@@ -289,6 +293,10 @@
 <div id="credit">AI-generated visual concepts · Approvals listed per layout · Music: Airport Lounge, Kevin MacLeod, CC BY 4.0</div>
 <audio id="bgm" src="assets/music.mp3" loop preload="auto"></audio>
 <button id="sound">Sound · Off</button>
+<button id="autoscroll" aria-label="Auto scroll" title="Auto scroll">
+  <svg id="asPlay" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>
+  <svg id="asPause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg>
+</button>
 <div id="wipe"></div>
 
 <section id="hero">
@@ -850,6 +858,39 @@ soundBtn.addEventListener('click', () => {
   if (bgm.paused) { bgm.volume = 0; bgm.play().then(() => gsap.to(bgm, { volume: .55, duration: 1.2 })).catch(() => {}); soundBtn.textContent = 'Sound · On'; }
   else { gsap.to(bgm, { volume: 0, duration: .6, onComplete: () => bgm.pause() }); soundBtn.textContent = 'Sound · Off'; }
 });
+
+// Auto-scroll: slow steady scroll; tap again or any wheel/touch/key stops it.
+const asBtn = document.getElementById('autoscroll');
+const asPlay = document.getElementById('asPlay'), asPause = document.getElementById('asPause');
+let asOn = false, asId = 0, asPrevBehavior = '';
+function asStop() {
+  if (!asOn) return;
+  asOn = false;
+  cancelAnimationFrame(asId);
+  document.documentElement.style.scrollBehavior = asPrevBehavior;
+  asPlay.style.display = ''; asPause.style.display = 'none';
+  asBtn.classList.remove('on');
+}
+function asStep() {
+  if (!asOn) return;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  if (window.scrollY >= max - 2) { asStop(); return; }
+  window.scrollTo(0, window.scrollY + 0.7);
+  asId = requestAnimationFrame(asStep);
+}
+asBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  if (asOn) { asStop(); return; }
+  asOn = true;
+  asPrevBehavior = document.documentElement.style.scrollBehavior;
+  document.documentElement.style.scrollBehavior = 'auto';
+  asPlay.style.display = 'none'; asPause.style.display = '';
+  asBtn.classList.add('on');
+  asId = requestAnimationFrame(asStep);
+});
+window.addEventListener('wheel', asStop, { passive: true });
+window.addEventListener('touchstart', (e) => { if (!asBtn.contains(e.target)) asStop(); }, { passive: true });
+window.addEventListener('keydown', asStop);
 
 /* every section is a pinned stage: scroll drives frames, camera and light */
 ScrollTrigger.create({ trigger: '#layouts', start: 'top top', end: 'bottom bottom', scrub: .4,

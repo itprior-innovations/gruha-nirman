@@ -505,30 +505,47 @@ const NN = i => String(i + 1).padStart(2, '0');
 /* frame-sequence engine: scroll scrubs extracted frames on canvas (Apple-style),
    and at a stop the scene keeps breathing on a slow ping-pong loop around the anchor frame */
 const SEQ = { flow: 48, twilight: 48, airport: 48, site: 48, river: 48, hero2: 48, picker2: 48, night: 48, visit2: 48 };
+/* portrait-native masters exist for these sequences (9:16 phone footage); others fall back to landscape frames */
+const P_SEQ = { hero2: true };
+const PQ = window.matchMedia('(max-width: 840px) and (orientation: portrait)');
 const seqAssets = {};
 function pad3(n){ return String(n).padStart(3, '0'); }
 function FrameSeq(canvas, name){
   this.c = canvas; this.ctx = canvas.getContext('2d');
   this.frame = 0; this.target = 0; this.lastSet = 0; this.phase = Math.random() * 6;
   this.name = name; this.count = SEQ[name];
-  this.imgs = seqAssets[name] || (seqAssets[name] = new Array(this.count));
+  this.imgs = seqAssets[this.assetKey()] || (seqAssets[this.assetKey()] = new Array(this.count));
   this.loaded = 0; this.ready = false; this.drew = false; this.loading = false;
 }
+FrameSeq.prototype.assetKey = function(){ return ((PQ.matches && P_SEQ[this.name]) ? 'p:' : 'l:') + this.name; };
+FrameSeq.prototype.assetDir = function(){ return (PQ.matches && P_SEQ[this.name]) ? 'frames-p' : 'frames'; };
 FrameSeq.prototype.swap = function(name){
   if (this.name === name) return;
   this.name = name; this.count = SEQ[name];
-  this.imgs = seqAssets[name] || (seqAssets[name] = new Array(this.count));
+  this.imgs = seqAssets[this.assetKey()] || (seqAssets[this.assetKey()] = new Array(this.count));
   this.loaded = 0; this.ready = false; this.drew = false; this.loading = false;
   this.frame = 0; this.target = 0;
   this.load();
 };
+FrameSeq.prototype.reloadForAspect = function(){
+  this.imgs = seqAssets[this.assetKey()] || (seqAssets[this.assetKey()] = new Array(this.count));
+  this.loaded = 0; this.ready = false; this.drew = false; this.loading = false;
+  this.load();
+};
+FrameSeq.prototype.fitCanvas = function(){
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const r = this.c.getBoundingClientRect();
+  const w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
+  if (w > 0 && h > 0 && (this.c.width !== w || this.c.height !== h)) { this.c.width = w; this.c.height = h; }
+};
 FrameSeq.prototype.load = function(){
   if (this.loading) return; this.loading = true;
+  const dir = this.assetDir();
   for (let i = 0; i < this.count; i++){
     let im = this.imgs[i];
     if (!im) {
       im = new Image();
-      im.src = 'frames/' + this.name + '/f' + pad3(i + 1) + '.jpg';
+      im.src = dir + '/' + this.name + '/f' + pad3(i + 1) + '.jpg';
       this.imgs[i] = im;
       im.onload = () => { this.loaded++; if (!this.drew) this.draw(this.frame); if (this.loaded >= this.count) this.ready = true; };
     } else if (im.complete && im.naturalWidth) { this.loaded++; }
@@ -542,8 +559,10 @@ FrameSeq.prototype.draw = function(f){
   f = Math.max(0, Math.min(this.count - 1, Math.round(f)));
   const im = this.imgs[f];
   if (im && im.complete && im.naturalWidth) {
-    const z = 1.06, w = this.c.width * z, h = this.c.height * z;
-    const ox = (this.c.width - w) / 2 - ptr.x * 26, oy = (this.c.height - h) / 2 - ptr.y * 15;
+    this.fitCanvas();
+    const cw = this.c.width, ch = this.c.height, iw = im.naturalWidth, ih = im.naturalHeight;
+    const z = 1.06, s = Math.max(cw / iw, ch / ih) * z, w = iw * s, h = ih * s;
+    const ox = (cw - w) / 2 - ptr.x * 26, oy = (ch - h) / 2 - ptr.y * 15;
     this.ctx.drawImage(im, ox, oy, w, h); this.drew = true; this.frame = f;
   }
 };
@@ -566,6 +585,8 @@ const pickerSeq = new FrameSeq(document.getElementById('pickerCanvas'), 'picker2
 const detailSeq = new FrameSeq(document.getElementById('detailCanvas'), 'night');
 const visitSeq = new FrameSeq(document.getElementById('visitCanvas'), 'visit2');
 heroSeq.load();
+PQ.addEventListener('change', () => { heroSeq.reloadForAspect(); pickerSeq.reloadForAspect(); detailSeq.reloadForAspect(); visitSeq.reloadForAspect(); });
+window.addEventListener('resize', () => { heroSeq.fitCanvas(); pickerSeq.fitCanvas(); detailSeq.fitCanvas(); visitSeq.fitCanvas(); heroSeq.draw(heroSeq.frame); pickerSeq.draw(pickerSeq.frame); detailSeq.draw(detailSeq.frame); visitSeq.draw(visitSeq.frame); });
 ScrollTrigger.create({ trigger: '#layouts', start: 'top bottom', onEnter: () => pickerSeq.load() });
 ScrollTrigger.create({ trigger: '#plots', start: 'top bottom', onEnter: () => detailSeq.load() });
 ScrollTrigger.create({ trigger: '#visit', start: 'top bottom', onEnter: () => visitSeq.load() });

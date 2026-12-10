@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gruha Nirman Projects, Plotted Communities, Visakhapatnam</title>
 <meta name="description" content="VMRDA-approved, RERA-registered plotted layouts across Visakhapatnam and Vizianagaram. From ₹12,500 a square yard.">
-<link rel="icon" href="assets/logo.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c0e13'/%3E%3Cpath d='M6 25V14l10-7 10 7v11' fill='none' stroke='%23c8a45c' stroke-width='2.6' stroke-linejoin='round'/%3E%3Cpath d='M13 25v-6h6v6' fill='none' stroke='%23c8a45c' stroke-width='2.2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Space+Grotesk:wght@300;400;500&display=swap" media="print" onload="this.media='all'">
@@ -95,7 +95,9 @@
   #word{height:180vh;background:#0b0f18}
   #word .wordwrap{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;gap:18px}
   .bigword{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:min(38vw,54vh);line-height:.9;letter-spacing:.01em;text-transform:uppercase;
-    background:url(frames/hero2/f030.jpg) center 40%/120% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+    background:url(frames/hero2/f030.webp) center 40%/120% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+  /* the WebP twin of that frame, and the portrait one on a phone: neither size pulls the 108 KB JPEG */
+  @media (max-width:840px) and (orientation:portrait){.bigword{background-image:url(frames-p/hero2/f030.webp)}}
   .wordeyebrow{color:var(--gold);letter-spacing:.4em}
   .wordsub{opacity:.55;letter-spacing:.3em}
   #stats{height:170vh;background:#0b0f18}

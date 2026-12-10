@@ -115,10 +115,15 @@
   .back-link{display:inline-block;font-size:10px;letter-spacing:.22em;text-transform:uppercase;opacity:.7;margin-bottom:14px;cursor:pointer;color:var(--bone)}
   .back-link:hover{opacity:1;color:var(--gold)}
 
-  .marker{position:absolute;z-index:4;transform:translate(-50%,-50%);cursor:pointer;background:none;border:none;padding:14px}
+  #markers{position:absolute;inset:0;pointer-events:none;z-index:6}
+  .marker{position:absolute;z-index:4;transform:translate(-50%,-50%);cursor:pointer;background:none;border:none;padding:14px;pointer-events:auto}
+  /* the label sits under the dash but must not widen the button's hit box: on a phone the boxes would
+     overlap each other and the panel's buttons, so the label is out of flow and the tap pad is fixed */
+  .marker::after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:48px}
   .marker i{display:block;width:22px;height:3px;border-radius:2px;background:var(--gold);box-shadow:0 0 12px rgba(200,164,92,.9);transition:.3s;margin:0 auto}
-  .marker em{display:block;font-style:normal;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--bone);
-    opacity:0;transition:.3s;margin-top:7px;background:rgba(12,14,19,.7);padding:4px 8px;border-radius:6px;white-space:nowrap}
+  .marker em{position:absolute;left:50%;top:calc(100% - 7px);transform:translateX(-50%);display:block;font-style:normal;
+    font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--bone);pointer-events:none;
+    opacity:0;transition:.3s;background:rgba(12,14,19,.7);padding:4px 8px;border-radius:6px;white-space:nowrap}
   .marker:hover i,.marker.on i{width:34px;background:#fff}
   .marker:hover em{opacity:1}
 
@@ -356,6 +361,7 @@
 #visit .vform .vbtns{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px;justify-content:stretch}
 #visit .vform .vbtn{width:100%;text-align:center;padding:13px 10px;font-size:10px;letter-spacing:.14em;white-space:nowrap;min-width:0}
 #visit .vform .vbtn.ghost{border-color:rgba(236,231,221,.34)}
+@media (max-width:430px){#visit .vform .vbtn{padding:12px 5px;font-size:9px;letter-spacing:.04em}}
 
 /* footer: one grid, same right edge as the nav */
 footer{display:grid;grid-template-columns:1fr auto;align-items:start;gap:36px;width:min(1160px,94vw);margin:0 auto;padding:48px 0;border-top:1px solid var(--line)}
@@ -383,7 +389,7 @@ footer .fright a:hover{color:var(--gold)}
   #visit .stickywrap{position:relative;height:auto!important;overflow:visible;align-items:flex-start;justify-content:flex-start;padding:100px 18px 56px}
   #visit canvas{position:absolute;inset:0;height:100%}
   #visit .vform{max-width:none}
-  footer{grid-template-columns:1fr;gap:20px;padding:36px 18px;width:100%}
+  footer{grid-template-columns:1fr;gap:20px;padding:36px 18px 104px;width:100%}
   footer .fright{text-align:left}
 }
 
@@ -706,6 +712,30 @@ const PQ = window.matchMedia('(max-width: 840px) and (orientation: portrait)');
 /* Frames arrive as WebP (about half the bytes of the old JPEGs at the same 720x1280), and the
    scrub snaps to the nearest frame already in hand, so the picture is never soft, only coarser
    between frames until the rest land. */
+let hasScrolled = false;
+(function(){
+  const mark = () => { hasScrolled = true; };
+  addEventListener('scroll', mark, { passive: true, once: true });
+  addEventListener('wheel', mark, { passive: true, once: true });
+  addEventListener('touchmove', mark, { passive: true, once: true });
+  addEventListener('keydown', mark, { once: true });
+})();
+const fillQueue = [];
+function armFill(fn){
+  if (hasScrolled) { fn(); return; }
+  fillQueue.push(fn);
+  if (fillQueue.length > 1) return;
+  const go = () => {
+    hasScrolled = true;
+    removeEventListener('scroll', go); removeEventListener('wheel', go);
+    removeEventListener('touchmove', go); removeEventListener('keydown', go);
+    fillQueue.splice(0).forEach(f => f());
+  };
+  addEventListener('scroll', go, { passive: true });
+  addEventListener('wheel', go, { passive: true });
+  addEventListener('touchmove', go, { passive: true });
+  addEventListener('keydown', go);
+}
 const NET = navigator.connection || {};
 const WEAK = !!NET.saveData || /(^|-)2g$/.test(NET.effectiveType || '');
 function frameStride(){ return WEAK ? 4 : (NET.effectiveType === '3g' ? 3 : 2); }
@@ -761,7 +791,7 @@ FrameSeq.prototype.load = function(){
   const fill = [];
   for (let i = 1; i < n; i++) if (i % stride) fill.push(i);
   this.want = n;
-  setTimeout(() => { this.queue = fill; this.fetchQueued(); }, 500);
+  armFill(() => { this.queue = fill; this.fetchQueued(); });
 };
 /* pointer drift: a small damped parallax keeps every canvas alive between scrolls (like the reference's camera drift) */
 const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
@@ -1130,13 +1160,27 @@ gsap.fromTo('.acell', { opacity: 0, y: 70, rotateX: -10 }, { opacity: 1, y: 0, r
 
 ScrollTrigger.create({ trigger: '#build', start: 'top top', end: 'bottom bottom', scrub: .4,
   onUpdate: st => buildSeq.setProgress(st.progress) });
-ScrollTrigger.create({ trigger: '#visit', start: 'top top', end: 'bottom bottom', scrub: .4,
-  onUpdate: st => visitSeq.setProgress(st.progress) });
-gsap.fromTo('#visit .inner', { scale: .9, opacity: .25 }, { scale: 1, opacity: 1, ease: 'none',
-  scrollTrigger: { trigger: '#visit', start: 'top top', end: 'bottom bottom', scrub: .4 } });
+/* Visit reveal. On phones #visit is auto-height with no 200vh of scroll room, so a top-top/bottom-bottom
+   trigger collapses to start == end: progress sat at 0 through the whole entry and the text stayed at 25%
+   opacity. Below 821px the same reveal now plays once on entry, so it always finishes. */
+const visitMM = gsap.matchMedia();
+visitMM.add('(min-width: 821px)', () => {
+  ScrollTrigger.create({ trigger: '#visit', start: 'top top', end: 'bottom bottom', scrub: .4,
+    onUpdate: st => visitSeq.setProgress(st.progress) });
+  gsap.fromTo('#visit .inner', { scale: .9, opacity: .25 }, { scale: 1, opacity: 1, ease: 'none',
+    scrollTrigger: { trigger: '#visit', start: 'top top', end: 'bottom bottom', scrub: .4 } });
+  gsap.fromTo('#visit .stickywrap', { opacity: .3, scale: 1.04 }, { opacity: 1, scale: 1, ease: 'none',
+    scrollTrigger: { trigger: '#visit', start: 'top bottom', end: 'top 35%', scrub: .4 } });
+});
+visitMM.add('(max-width: 820px)', () => {
+  gsap.fromTo('#visit .inner', { scale: .9, opacity: .25 }, { scale: 1, opacity: 1, duration: .55, ease: 'power2.out',
+    scrollTrigger: { trigger: '#visit', start: 'top 90%', once: true } });
+  gsap.fromTo('#visit .stickywrap', { opacity: .3, scale: 1.04 }, { opacity: 1, scale: 1, duration: .55, ease: 'power2.out',
+    scrollTrigger: { trigger: '#visit', start: 'top 98%', once: true } });
+});
 
 /* pinned stages dissolve into each other instead of hard-cutting */
-['#layouts', '#plots', '#location', '#amenities', '#build', '#visit'].forEach(id => {
+['#layouts', '#plots', '#location', '#amenities', '#build'].forEach(id => {
   gsap.fromTo(id + ' .stickywrap', { opacity: .3, scale: 1.04 }, { opacity: 1, scale: 1, ease: 'none',
     scrollTrigger: { trigger: id, start: 'top bottom', end: 'top 35%', scrub: .4 } });
 });

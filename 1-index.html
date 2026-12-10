@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gruha Nirman Projects, Plotted Communities, Visakhapatnam</title>
+<meta name="description" content="VMRDA-approved, RERA-registered plotted layouts across Visakhapatnam and Vizianagaram. From ₹12,500 a square yard.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Space+Grotesk:wght@300;400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Space+Grotesk:wght@300;400;500&display=swap"></noscript>
+<link rel="preload" as="image" href="frames-p/hero2/f001.webp" media="(max-width: 840px) and (orientation: portrait)">
+<link rel="preload" as="image" href="frames/hero2/f001.webp" media="(min-width: 841px), (orientation: landscape)">
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<style>
+  :root{
+    --ink:#0c0e13; --bone:#ece7dd; --gold:#c8a45c; --gold-dim:rgba(200,164,92,.55);
+    --glass:rgba(14,16,22,.58); --line:rgba(236,231,221,.16);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:var(--bone);font-family:'Space Grotesk',sans-serif;overflow-x:hidden}
+  ::selection{background:var(--gold);color:var(--ink)}
+  .serif{font-family:'Cormorant Garamond',serif}
+  .mono-label{font-size:10px;letter-spacing:.22em;text-transform:uppercase;opacity:.72}
+
+  #nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:90;width:min(1160px,94vw);
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    background:rgba(12,14,19,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border:1px solid var(--line);border-radius:999px;padding:10px 18px;opacity:0}
+  #nav .links{display:flex;gap:22px}
+  #nav .links a{color:var(--bone);text-decoration:none;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;opacity:.75;transition:opacity .25s}
+  #nav .links a:hover{opacity:1;color:var(--gold)}
+  #nav .wordmark{font-family:'Cormorant Garamond',serif;font-size:19px;letter-spacing:.32em;text-transform:uppercase;font-weight:400;white-space:nowrap}
+  #nav .wordmark span{color:var(--gold)}
+  #nav .right{display:flex;align-items:center;gap:10px}
+  .btn-visit{border:1px solid var(--gold-dim);border-radius:999px;padding:8px 18px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--bone);text-decoration:none;transition:.3s;white-space:nowrap;background:transparent;cursor:pointer;font-family:inherit}
+  .btn-visit:hover{background:var(--gold);color:var(--ink)}
+  #burger{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--bone);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+  #burger i{display:block;width:14px;height:1px;background:var(--bone);transition:.3s}
+  #burger.open i:nth-child(1){transform:translateY(2.5px) rotate(45deg)}
+  #burger.open i:nth-child(2){transform:translateY(-2.5px) rotate(-45deg)}
+
+  #menu{position:fixed;inset:0;z-index:85;background:rgba(10,11,16,.96);backdrop-filter:blur(10px);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;
+    opacity:0;pointer-events:none;transition:opacity .35s}
+  #menu.open{opacity:1;pointer-events:auto}
+  #menu a{font-family:'Cormorant Garamond',serif;font-size:34px;color:var(--bone);text-decoration:none;letter-spacing:.06em}
+  #menu a:hover{color:var(--gold)}
+
+  #dots{position:fixed;left:22px;top:50%;transform:translateY(-50%);z-index:80;display:flex;flex-direction:column;gap:14px}
+  #dots a{width:6px;height:6px;border-radius:50%;background:rgba(236,231,221,.28);display:block;transition:.3s}
+  #dots a.on{background:var(--gold);box-shadow:0 0 0 4px rgba(200,164,92,.18)}
+  #dots a:hover{background:var(--gold)}
+
+  #credit{position:fixed;left:18px;bottom:16px;z-index:80;font-size:9px;letter-spacing:.16em;text-transform:uppercase;
+    background:rgba(12,14,19,.6);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;padding:8px 14px;opacity:.85;max-width:78vw}
+
+  #hero{height:320vh;position:relative}
+  #heroSticky{position:sticky;top:0;height:100vh;overflow:hidden}
+  #heroCanvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:transparent}
+  #heroPoster{position:absolute;inset:0;display:block;z-index:0;pointer-events:none;background:#0c0e13 url(data:image/jpeg;base64,/9j//gAQTGF2YzYyLjI4LjEwMwD/2wBDAAgYGBwYHCEhISEhISckJygoKCcnJycoKCgrKyszMzMrKysoKCsrMDAzMzc5NzQ0MzQ5OTw8PEhIRUVUVFdnZ3z/xABwAAADAQADAQAAAAAAAAAAAAAEBQMCAAcBBgEBAAMBAQAAAAAAAAAAAAAABAIFAQMGEAADAAEDAwIHAQAAAAAAAAABAgARAyEEEjFhkYFCE9FxoVJDUREBAQADAQEBAAAAAAAAAAAAAAEREgJRA0H/wAARCAAkAEADASIAAhEAAxEA/9oADAMBAAIRAxEAPwDvQLcKytdbHcVm1tthVM7mP3Jety8Ky5kh21yM7St+QwG6H8fWlPpU9FWSSslw8pj/ADf0kj83HdWHtLnd8GvE9WKQBWCPNXzAHmJ59JW3Qus9dmpqOf1x4Pa8ZSTn5pviF1ekYFtdRye+15/Fj0GY+46wg3PV7yJuWGOMDbxRPSRiCCItsTrZ5JY4xTbDDBUUGOIE6kyC0sfSUf7j7wBXTHw59Z2XzLyBNlV1g9Ti51EGwLB7wFgKVzX6jApE2JskmVtMDLmu0caByagNCoJIj//Z) center/cover no-repeat}
+  @media (max-width:840px) and (orientation:portrait){#heroPoster{background-image:url(data:image/jpeg;base64,/9j//gAQTGF2YzYyLjI4LjEwMwD/2wBDAAgYGBwYHCEhISEhISckJygoKCcnJycoKCgrKyszMzMrKysoKCsrMDAzMzc5NzQ0MzQ5OTw8PEhIRUVUVFdnZ3z/xABuAAABBQEBAAAAAAAAAAAAAAADAgAEBwUBBgEBAQEBAAAAAAAAAAAAAAAAAwIBABAAAQMCBAQHAQEAAAAAAAAAAQACESExUQMTEkEUYaEEcdGBkSJS8fARAQEBAQEAAAAAAAAAAAAAAAASESEB/8AAEQgAQAAkAwEiAAIRAAMRAP/aAAwDAQACEQMRAD8A9OAjwkBSQmoElAIwCaKjokuwuwlSnKilY8WMxShmKueYOKJzBxS4zVk6iJqKuNd2KY8QYujwtLI1E9RV1zDk+YcpltMxjG5gDhPkeKUfDOmQ4N6Hh8LO1iwfWlTGCmcxaa8OysPiFtcQIcJtQn+IJy8xtXCR5qc3NAn67RwtgsJ7gaiTPVZrcdL60oh7koEDh2St3TsuQC6sVFzRZ8OaTcLSmkYn/UQ26kw2o4H0wVOGblmkmDWJ6jC6JFmgVxN+1AmIbcnrHrc+yS52za6xwAj5UEGLGto5xnySYy/0UJ/ipNGj3QOaP5au4h//2Q==)}}
+  #heroSticky::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 40%,rgba(8,9,13,.55) 100%)}
+  #heroContent{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:2;padding:0 20px}
+  #heroContent h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(34px,6vw,72px);letter-spacing:.3em;text-transform:uppercase;margin:18px 0 6px;text-shadow:0 2px 40px rgba(0,0,0,.6)}
+  #heroContent .sub{font-family:'Cormorant Garamond',serif;font-size:clamp(13px,1.6vw,19px);letter-spacing:.42em;text-transform:uppercase;color:var(--gold)}
+  #heroContent .tag{margin-top:26px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;letter-spacing:.06em;opacity:.85;font-weight:300}
+  #heroHint{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;opacity:.7}
+  #heroHint::after{content:'';width:1px;height:44px;background:linear-gradient(var(--gold),transparent);animation:drip 2s infinite}
+  @keyframes drip{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  .stage{position:relative;overflow:visible}
+  #layouts{height:360vh}
+  #plots{height:320vh}
+  #location{height:260vh}
+  #amenities{height:230vh}
+  #visit{height:200vh}
+  #build{height:220vh}
+  #build .stickywrap{display:flex;align-items:flex-end;justify-content:flex-start}
+  #build canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.8) saturate(1.05)}
+  #build .inner{position:relative;z-index:2;padding:0 26px 11vh;max-width:640px}
+  #build::after{content:'';position:absolute}
+  #build .stickywrap::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(10,10,12,.78),rgba(10,10,12,0) 55%)}
+  #build h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(34px,5vw,60px);line-height:1.05;margin:12px 0 10px}
+  #build p.bsub{font-size:13px;letter-spacing:.08em;opacity:.85;font-weight:300;line-height:1.6}
+  #word{height:180vh;background:#0b0f18}
+  #word .wordwrap{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;gap:18px}
+  .bigword{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:min(38vw,54vh);line-height:.9;letter-spacing:.01em;text-transform:uppercase;
+    background:url(frames/hero2/f030.jpg) center 40%/120% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+  .wordeyebrow{color:var(--gold);letter-spacing:.4em}
+  .wordsub{opacity:.55;letter-spacing:.3em}
+  #stats{height:170vh;background:#0b0f18}
+  .statswrap{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:0 20px}
+  .statgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(24px,5vw,72px);margin-top:46px}
+  .stat{min-width:150px}
+  .statn{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(44px,7vw,88px);line-height:1;color:var(--bone)}
+  .statl{margin-top:10px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;opacity:.6;max-width:200px}
+  .stickywrap{position:sticky;top:0;height:100vh;overflow:hidden;perspective:1100px}
+  .stage canvas.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .25s linear}
+  .stage .scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,9,13,.72) 0%,rgba(8,9,13,.25) 45%,rgba(8,9,13,.05) 75%)}
+
+  .panel{position:absolute;left:clamp(18px,4vw,56px);top:50%;transform:translateY(-50%);z-index:5;width:min(360px,86vw);perspective:600px;
+    background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    border:1px solid var(--line);border-radius:18px;padding:26px 26px 24px}
+  .panel .kicker{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+  .panel h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(26px,3vw,38px);line-height:1.05;margin-bottom:6px}
+  .panel .sub2{font-size:12.5px;opacity:.8;font-weight:300;margin-bottom:18px;line-height:1.5}
+  .panel .stat{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:300;margin-bottom:2px}
+  .panel .stat small{font-size:12px;font-family:'Space Grotesk';letter-spacing:.1em;opacity:.7}
+  .panel .approvals{font-size:10px;letter-spacing:.1em;line-height:1.7;opacity:.65;text-transform:uppercase;margin:14px 0 18px;border-top:1px solid var(--line);padding-top:14px}
+  .panel .open-link{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-size:11px;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;background:none;border:none;font-family:inherit;padding:0;transition:gap .3s}
+  .panel .open-link:hover{gap:12px}
+  .back-link{display:inline-block;font-size:10px;letter-spacing:.22em;text-transform:uppercase;opacity:.7;margin-bottom:14px;cursor:pointer;color:var(--bone)}
+  .back-link:hover{opacity:1;color:var(--gold)}
+
+  #markers{position:absolute;inset:0;pointer-events:none;z-index:6}
+  .marker{position:absolute;z-index:4;transform:translate(-50%,-50%);cursor:pointer;background:none;border:none;padding:14px;pointer-events:auto}
+  /* the label sits under the dash but must not widen the button's hit box: on a phone the boxes would
+     overlap each other and the panel's buttons, so the label is out of flow and the tap pad is fixed */
+  .marker::after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:48px}
+  .marker i{display:block;width:22px;height:3px;border-radius:2px;background:var(--gold);box-shadow:0 0 12px rgba(200,164,92,.9);transition:.3s;margin:0 auto}
+  .marker em{position:absolute;left:50%;top:calc(100% - 7px);transform:translateX(-50%);display:block;font-style:normal;
+    font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--bone);pointer-events:none;
+    opacity:0;transition:.3s;background:rgba(12,14,19,.7);padding:4px 8px;border-radius:6px;white-space:nowrap}
+  .marker:hover i,.marker.on i{width:34px;background:#fff}
+  .marker:hover em{opacity:1}
+
+  .pill-continue{position:absolute;right:clamp(18px,4vw,56px);bottom:34px;z-index:5;
+    background:rgba(12,14,19,.6);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px;
+    padding:11px 20px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--bone);cursor:pointer;transition:.3s;font-family:inherit}
+  .pill-continue:hover{border-color:var(--gold);color:var(--gold)}
+
+  .panel-nav{display:flex;gap:10px;margin-top:20px}
+  .panel-nav button{flex:1;background:transparent;border:1px solid var(--line);border-radius:10px;color:var(--bone);padding:9px 0;font-size:10px;letter-spacing:.18em;cursor:pointer;transition:.3s;font-family:inherit;text-transform:uppercase}
+  .panel-nav button:hover{border-color:var(--gold);color:var(--gold)}
+
+  .timeblock{margin:16px 0 4px;border-top:1px solid var(--line);padding-top:16px}
+  .timeblock .tl{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+  .timeblock input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:3px;border-radius:2px;
+    background:linear-gradient(90deg,#f7d9a0 0%,#e8eef6 32%,#e0935c 66%,#22304e 100%);outline:none;cursor:pointer}
+  .timeblock input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:var(--bone);border:2px solid var(--ink);box-shadow:0 0 10px rgba(0,0,0,.5)}
+  .timeblock input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--bone);border:2px solid var(--ink)}
+  .timeblock .ticks{display:flex;justify-content:space-between;font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;opacity:.6;margin-top:8px}
+  .timeblock .note{font-size:14px;line-height:1.6;opacity:.75;font-weight:300;margin-top:12px;font-style:italic;font-family:'Cormorant Garamond',serif}
+
+  #planOverlay{position:fixed;inset:0;z-index:95;background:#0d1420;display:none;overflow:auto}
+  #planOverlay.open{display:block}
+  #planOverlay .wrap{max-width:1160px;margin:0 auto;padding:110px 24px 60px;display:grid;grid-template-columns:340px 1fr;gap:44px}
+  #planOverlay h3{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:32px;margin:10px 0 4px}
+  #planOverlay .plist{margin-top:22px;border-top:1px solid var(--line)}
+  #planOverlay .prow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:13px 4px;border-bottom:1px solid var(--line);cursor:pointer;transition:.25s}
+  #planOverlay .prow:hover{background:rgba(200,164,92,.07);padding-left:10px}
+  #planOverlay .prow .pn{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+  #planOverlay .prow .pp{font-size:11px;color:var(--gold);white-space:nowrap}
+  #planOverlay .prow .pa{display:block;font-size:9px;letter-spacing:.12em;opacity:.55;margin-top:3px;text-transform:uppercase}
+  #planOverlay .carry{margin-top:20px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+  #planOverlay .schematic{background:#0a1020;border:1px solid rgba(120,160,220,.18);border-radius:14px;padding:18px;min-height:60vh;display:flex;flex-direction:column}
+  #planOverlay .schematic .cap{font-size:9px;letter-spacing:.2em;text-transform:uppercase;opacity:.55;margin-top:12px;text-align:center}
+  #planClose{position:fixed;top:26px;right:30px;z-index:96;background:rgba(12,14,19,.7);border:1px solid var(--line);color:var(--bone);border-radius:999px;padding:10px 20px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;font-family:inherit}
+  #planClose:hover{border-color:var(--gold);color:var(--gold)}
+
+  #location .stickywrap{padding:110px 24px;max-width:1160px;margin:0 auto}
+  #location .head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:10px;flex-wrap:wrap}
+  #location h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(34px,4.6vw,58px);line-height:1.04}
+  #location h2 em{color:var(--gold);font-style:italic}
+  .locrow{display:grid;grid-template-columns:60px 1fr auto;gap:18px;align-items:baseline;padding:20px 4px;border-bottom:1px solid var(--line);transition:.25s;cursor:pointer}
+  .locrow:hover{background:rgba(200,164,92,.06);padding-left:12px}
+  .locrow .no{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--gold)}
+  .locrow .ln{font-family:'Cormorant Garamond',serif;font-size:clamp(20px,2.4vw,28px);font-weight:300}
+  .locrow .la{font-size:11px;letter-spacing:.1em;opacity:.65;text-transform:uppercase;margin-top:3px}
+  .locrow .lp{font-size:13px;color:var(--gold);white-space:nowrap;text-align:right}
+  .locrow .lp small{display:block;font-size:9px;opacity:.6;letter-spacing:.1em;margin-top:3px}
+
+  #amenities .stickywrap{padding:30px 24px;max-width:1160px;margin:0 auto}
+  #amenities h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(30px,4vw,48px);margin-bottom:8px}
+  #amenities .lead{font-size:13px;opacity:.75;font-weight:300;max-width:520px;margin-bottom:44px}
+  .agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+  .acell{background:var(--ink);padding:30px 26px}
+  .acell .an{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--gold);font-weight:300}
+  .acell h4{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:19px;margin:12px 0 8px}
+  .acell p{font-size:11.5px;line-height:1.65;opacity:.7;font-weight:300}
+
+  #visit .stickywrap{display:flex;align-items:center;justify-content:center;text-align:center}
+  #visit canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55) saturate(1.1)}
+    #visit .inner{position:relative;z-index:2;padding:0 22px}
+  #visit h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(36px,5.4vw,64px);line-height:1.05;margin:14px 0 10px}
+  #visit .vsub{font-size:12.5px;letter-spacing:.1em;opacity:.85;font-weight:300;margin-bottom:34px}
+  #visit .vbtns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .vbtn{border:1px solid var(--gold);border-radius:999px;padding:14px 30px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);background:var(--gold);text-decoration:none;transition:.3s}
+  .vbtn.ghost{background:transparent;color:var(--bone);border-color:var(--line)}
+  .vbtn:hover{transform:translateY(-2px)}
+
+  footer{border-top:1px solid var(--line);padding:44px 24px;display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap;font-size:11px;letter-spacing:.06em;opacity:.75;max-width:1160px;margin:0 auto}
+  footer p{line-height:1.8}
+
+  /* ---- v6: reel-matched chrome ---- */
+  #nav{transition:top .7s cubic-bezier(.65,0,.35,1),width .7s cubic-bezier(.65,0,.35,1),border-radius .7s,background .7s,padding .7s,opacity .8s}
+  #nav.bar{top:0;width:100vw;border-radius:0;border-left:none;border-right:none;border-top:none;background:rgba(12,14,19,.35);padding:16px 4vw}
+
+  #skipLink{position:absolute;bottom:34px;right:clamp(18px,4vw,56px);z-index:3;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--bone);opacity:.75;text-decoration:none;cursor:pointer;transition:.3s;background:none;border:none;font-family:inherit}
+  #skipLink:hover{opacity:1;color:var(--gold)}
+
+  .hcap{position:absolute;left:clamp(18px,4vw,56px);bottom:13vh;z-index:2;max-width:400px;opacity:0;pointer-events:none}
+  .hcap .hk{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+  .hcap .hl{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(24px,3vw,36px);line-height:1.15;text-shadow:0 2px 30px rgba(0,0,0,.6)}
+
+  #flip{position:absolute;right:clamp(18px,3vw,40px);top:50%;transform:translateY(-50%);z-index:3;display:flex;gap:6px;opacity:0}
+  .fdig{background:rgba(8,10,14,.88);border:1px solid var(--line);border-radius:7px;min-width:42px;padding:10px 0;text-align:center;font-size:26px;font-weight:300;position:relative}
+  .fdig::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(236,231,221,.14)}
+
+  #pkTip{position:absolute;z-index:4;pointer-events:none;background:rgba(10,12,17,.82);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;transform:translate(-50%,-140%);transition:left .3s,top .3s}
+  #pkTip b{color:var(--gold);font-weight:400}
+
+  .panel .div{border:none;border-top:1px solid var(--line);margin:14px 0}
+  .panel .bignum{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:52px;line-height:1;margin:2px 0 8px}
+  .panel .ital{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;opacity:.8;margin:8px 0 14px}
+  .panel .foot{font-size:12px;font-style:italic;opacity:.55;margin-top:14px;font-family:'Cormorant Garamond',serif}
+  .bigtime{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:42px;line-height:1;margin-bottom:12px}
+  .sliderrow{display:flex;align-items:center;gap:12px}
+  .sliderrow input{flex:1}
+  .nightlab{font-size:9px;letter-spacing:.22em;text-transform:uppercase;opacity:.55}
+  .sunset{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-top:12px}
+  .btn-light{display:inline-block;background:var(--bone);color:var(--ink);border:none;border-radius:999px;padding:11px 22px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;font-family:inherit;text-decoration:none;transition:.3s}
+  .btn-light:hover{background:var(--gold)}
+  .btn-outline{display:inline-block;background:transparent;color:var(--bone);border:1px solid var(--line);border-radius:999px;padding:11px 22px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;font-family:inherit;text-decoration:none;transition:.3s;margin-left:10px}
+  .btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+
+  #wipe{position:fixed;top:-10%;bottom:-10%;left:0;width:130%;z-index:200;pointer-events:none;background:linear-gradient(100deg,#0c0e13 55%,#182135 100%);transform:translateX(-115%) skewX(-7deg)}
+
+  #sound{position:fixed;left:18px;bottom:52px;z-index:80;font-size:9px;letter-spacing:.16em;text-transform:uppercase;background:rgba(12,14,19,.6);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--bone);cursor:pointer;font-family:inherit;transition:.3s}
+  #sound:hover{border-color:var(--gold);color:var(--gold)}
+  #autoscroll{position:fixed;left:18px;bottom:96px;z-index:80;width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:rgba(12,14,19,.6);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;color:var(--bone);cursor:pointer;transition:.3s;padding:0}
+  #autoscroll:hover{border-color:var(--gold);color:var(--gold)}
+  #autoscroll.on{border-color:var(--gold);color:var(--gold)}
+
+  #sheet{position:fixed;inset:0;z-index:96;background:#0b0f18;display:none;overflow:auto}
+  #sheet.open{display:block}
+  #sheet .wrap{max-width:1160px;margin:0 auto;padding:110px 24px 70px;display:grid;grid-template-columns:minmax(300px,400px) 1fr;gap:54px;align-items:center}
+  #sheet h3{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(30px,3.4vw,44px);margin:8px 0 6px}
+  #sheet .spec{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.65;margin-bottom:24px}
+  #sheet .bignum{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:44px;margin:4px 0 2px}
+  #sheet .unit{font-size:11px;opacity:.6;letter-spacing:.1em;margin-bottom:20px}
+  #sheet .note2{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;opacity:.8;margin:18px 0 24px;line-height:1.5}
+  #sheet .rera{font-size:8.5px;letter-spacing:.08em;opacity:.5;margin-top:22px;line-height:1.7;text-transform:uppercase}
+  .plancard{background:#f2eee6;color:#182032;border-radius:8px;transform:rotate(-1.6deg);box-shadow:0 40px 90px rgba(0,0,0,.55);padding:34px 34px 22px;transition:transform 9s ease}
+  .plancard .legend{display:flex;justify-content:space-between;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#5a6478;margin-bottom:16px}
+  .plancard svg{width:100%;height:auto;display:block}
+  .plancard .swatches{display:flex;gap:8px;margin-top:16px;justify-content:flex-end}
+  .plancard .swatches i{width:16px;height:16px;border-radius:3px;display:block}
+
+  #planOverlay .prow .chk{display:inline-block;width:11px;height:11px;border:1px solid var(--gold-dim);border-radius:3px;margin-right:12px;vertical-align:1px}
+  #planOverlay .back-link{margin-bottom:6px}
+
+  @media (max-width:820px){
+    #sheet .wrap{grid-template-columns:1fr;padding-top:90px}
+    .plancard{transform:rotate(-.8deg)}
+    #flip{top:auto;bottom:24vh;transform:none}
+    #sound{left:auto;right:18px;bottom:16px}
+    #autoscroll{left:auto;right:18px;bottom:62px}
+    .hcap{bottom:20vh;max-width:76vw}
+    #skipLink{bottom:auto;top:88px}
+    #nav .links{display:none}
+    #dots{display:none}
+    .panel{top:auto;bottom:88px;transform:none;width:calc(100vw - 36px)}
+    .pill-continue{bottom:auto;top:86px;right:18px}
+    .stickywrap{height:100svh}
+    #location .stickywrap{padding:76px 18px}
+    #amenities .stickywrap{padding:24px 18px}
+    #planOverlay .wrap{grid-template-columns:1fr;padding-top:90px}
+    .locrow{grid-template-columns:44px 1fr;gap:10px}
+    .locrow .lp{grid-column:2;text-align:left}
+    #heroContent h1{letter-spacing:.18em}
+  }
+</style>
+<style>
+.navlogo{height:30px;width:auto;border-radius:5px;margin-right:10px;vertical-align:middle}
+#nav .wordmark{display:inline-block;vertical-align:middle}
+.footlogo{height:44px;width:auto;border-radius:6px;margin-bottom:10px}
+#films{padding:14vh 6vw;background:#0d0f12}
+.filmswrap{max-width:1100px;margin:0 auto}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px;perspective:1100px}
+.fcard{position:relative;border-radius:12px;overflow:hidden;background:#000;transform-style:preserve-3d}
+.fcard.wide{grid-column:1/-1}
+.fcard video{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:16/9;background:#000}
+.fcard{cursor:pointer}
+.fcard::before{content:'Play';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;font:11px/1 inherit;letter-spacing:.24em;text-transform:uppercase;color:#f2ecdf;background:rgba(10,12,16,.62);border:1px solid rgba(236,231,221,.45);border-radius:999px;padding:11px 20px;pointer-events:none;transition:opacity .35s}
+.fcard.playing::before{opacity:0}
+@media (hover:hover) and (pointer:fine){.fcard::before{display:none}}
+.fcap{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;font:12px/1.4 inherit;letter-spacing:.08em;text-transform:uppercase;color:#e9e2d2;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+@media(max-width:640px){.fgrid{grid-template-columns:1fr}}
+.vform{margin-top:26px;max-width:340px;text-align:left}
+.vform input,.vform textarea{width:100%;box-sizing:border-box;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:8px;color:#f2ecdf;padding:10px 12px;font:inherit;margin-bottom:10px}
+.vform input:focus,.vform textarea:focus{outline:none;border-color:var(--gold)}
+.vform ::placeholder{color:rgba(242,236,223,.45)}
+.agrid{perspective:1100px}
+.acell{transform-style:preserve-3d}
+.statgrid{perspective:1100px}
+</style>
+<style>
+/* ===== v13: layout walkthrough, build stages, button row, chrome fixes ===== */
+.panel .btnrow{display:flex;align-items:stretch;gap:10px;margin-top:4px}
+.panel .btnrow .btn-light,.panel .btnrow .btn-outline{flex:1 1 0;min-width:0;margin:0;display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:11px 6px;font-size:9.5px;letter-spacing:.13em;white-space:nowrap}
+
+#plots .panel{max-height:calc(100svh - 108px);overflow:auto;scrollbar-width:none}
+#plots .panel::-webkit-scrollbar{display:none}
+#walk{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.wtop{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.wtop #wLight{color:var(--bone);opacity:.45;letter-spacing:.14em}
+#wHead{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:400;line-height:1.14;margin:9px 0 6px}
+#wText{font-size:12.5px;line-height:1.62;font-weight:300;opacity:.86;min-height:104px}
+.wrail{display:flex;gap:5px;margin:14px 0 12px}
+.wrail button{flex:1 1 0;min-width:0;height:3px;border:none;border-radius:2px;background:rgba(236,231,221,.2);cursor:pointer;padding:0;transition:.3s}
+.wrail button.done{background:rgba(200,164,92,.5)}
+.wrail button.on{background:var(--gold)}
+.wbtns{display:flex;align-items:center;gap:8px}
+.wbtns button{background:transparent;border:1px solid var(--line);border-radius:999px;color:var(--bone);font-family:inherit;font-size:9px;letter-spacing:.18em;text-transform:uppercase;padding:8px 12px;cursor:pointer;transition:.3s}
+.wbtns button:hover{border-color:var(--gold);color:var(--gold)}
+.wbtns #wAll{margin-left:auto;color:var(--gold);border-color:var(--gold-dim)}
+.wlight{display:flex;align-items:center;gap:10px;margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.wlight span{font-size:9px;letter-spacing:.2em;text-transform:uppercase;opacity:.55;white-space:nowrap;line-height:1}
+.wlight input{flex:1}
+.wlight input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:3px;border-radius:2px;background:linear-gradient(90deg,#f7d9a0 0%,#e8eef6 32%,#e0935c 66%,#22304e 100%);outline:none;cursor:pointer}
+.wlight input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:var(--bone);border:2px solid var(--ink)}
+.wlight input[type=range]::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:var(--bone);border:2px solid var(--ink)}
+#pkArea{margin-bottom:6px!important}
+#pkWhy{font-size:12px;line-height:1.55;font-weight:300;opacity:.82;margin:0 0 12px}
+#pkWhy b{color:var(--gold);font-weight:400;display:block;margin-top:4px}
+
+/* the sheet becomes the full explanation */
+#sheet .points{margin:16px 0 2px;border-top:1px solid var(--line)}
+#sheet .pt{display:grid;grid-template-columns:24px 1fr;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);cursor:pointer;transition:.25s}
+#sheet .pt:hover{background:rgba(200,164,92,.06)}
+#sheet .pt .pn2{font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--gold);opacity:.75;padding-top:1px}
+#sheet .pt .ph{font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.9}
+#sheet .pt .pb{font-size:12px;line-height:1.55;font-weight:300;opacity:.6;margin-top:4px;max-height:0;overflow:hidden;transition:max-height .35s,opacity .35s}
+#sheet .pt.on{background:rgba(200,164,92,.08)}
+#sheet .pt.on .pb{max-height:260px;opacity:.85}
+#sheet .pt.on .ph{color:var(--gold)}
+
+/* build stage: sharpened film + floor-by-floor talk */
+#build canvas{filter:brightness(.84) saturate(1.06) contrast(1.05) url(#gnSharpen)}
+#build .inner{max-width:680px;padding:0 26px 9vh 56px}
+#build .stickywrap::before{background:linear-gradient(0deg,rgba(9,10,14,.88),rgba(9,10,14,.3) 60%,rgba(9,10,14,0) 82%)!important}
+#bstage{margin-top:20px;max-width:520px;border-left:1px solid var(--gold-dim);padding-left:16px}
+#bstage .bn{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+#bstage .bh{font-family:'Cormorant Garamond',serif;font-size:23px;line-height:1.14;margin:7px 0 6px;font-weight:400}
+#bstage .bt{font-size:12.5px;line-height:1.6;font-weight:300;opacity:.9}
+#bstage .bm{font-size:11.5px;line-height:1.58;margin-top:9px;opacity:.8;font-style:italic;font-family:'Cormorant Garamond',serif}
+#brail{display:flex;gap:5px;margin-top:16px;max-width:520px}
+#brail i{flex:1;height:2px;background:rgba(236,231,221,.22);border-radius:2px;transition:.3s}
+#brail i.on{background:var(--gold)}
+#bnote{margin-top:12px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.5;max-width:520px;line-height:1.7}
+
+/* contact form: its own surface, readable labels, two buttons side by side */
+#visit .vform{max-width:420px;background:rgba(9,11,16,.82);border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+#visit .vform .flabel{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--bone);opacity:.85;margin-bottom:12px}
+#visit .vform input,#visit .vform textarea{background:rgba(255,255,255,.1);border:1px solid rgba(236,231,221,.34);color:#f4efe6;font-size:14px;padding:12px 13px}
+#visit .vform input::placeholder,#visit .vform textarea::placeholder{color:rgba(244,239,230,.62);opacity:1}
+#visit .vform .vbtns{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px;justify-content:stretch}
+#visit .vform .vbtn{width:100%;text-align:center;padding:13px 10px;font-size:10px;letter-spacing:.14em;white-space:nowrap;min-width:0}
+#visit .vform .vbtn.ghost{border-color:rgba(236,231,221,.34)}
+@media (max-width:430px){#visit .vform .vbtn{padding:12px 5px;font-size:9px;letter-spacing:.04em}}
+
+/* footer: one grid, same right edge as the nav */
+footer{display:grid;grid-template-columns:1fr auto;align-items:start;gap:36px;width:min(1160px,94vw);margin:0 auto;padding:48px 0;border-top:1px solid var(--line)}
+footer .fleft{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+footer .fname{font-family:'Cormorant Garamond',serif;font-size:18px;letter-spacing:.18em;text-transform:uppercase;margin:10px 0 4px}
+footer .fright{text-align:right;font-size:11px;line-height:1.9;letter-spacing:.06em}
+footer .fright a{color:var(--bone);text-decoration:none}
+footer .fright a:hover{color:var(--gold)}
+
+/* heading clearance under the fixed nav */
+#amenities .stickywrap{padding-top:112px}
+#visit .stickywrap{padding-top:104px}
+@media (max-width:820px){
+  #plots .panel{max-height:calc(100svh - 150px);padding:20px 18px 18px;bottom:78px}
+  #walk{margin-top:10px;padding-top:10px}
+  #wHead{font-size:19px}
+  #wText{font-size:12px;min-height:92px}
+  .wbtns button{padding:8px 10px;font-size:8.5px}
+  #bstage{margin-top:14px;padding-left:12px;max-width:none}
+  #bstage .bh{font-size:20px}
+  #bstage .bt{font-size:12px}
+  #build .inner{padding:0 18px 8vh 18px}
+  #amenities .stickywrap{padding:100px 18px 24px}
+  #visit{height:auto!important}
+  #visit .stickywrap{position:relative;height:auto!important;overflow:visible;align-items:flex-start;justify-content:flex-start;padding:100px 18px 56px}
+  #visit canvas{position:absolute;inset:0;height:100%}
+  #visit .vform{max-width:none}
+  /* the panel covers the whole stage on a phone, so the plan markers would sit on the card's own text:
+     Prev / Next are the way through layouts here, the markers stay on desktop where they sit on the plan */
+  #markers{display:none}
+  footer{grid-template-columns:1fr;gap:20px;padding:36px 18px 104px;width:100%}
+  footer .fright{text-align:left}
+}
+
+.panel .stat small{display:block;font-size:11px;letter-spacing:.1em;opacity:.62;margin-top:3px;line-height:1.5}
+@media (max-width:820px){
+  #plots .panel{bottom:96px}
+  #nav .wordmark{font-size:15px;letter-spacing:.2em}
+  #nav .btn-visit{display:none}
+  .navlogo{height:24px}
+  #bstage{padding-bottom:6px}
+  #bnote{padding-bottom:18px}
+}
+
+/* ---- the sheet's old approvals line: the eight points already state the approval in point 8 ---- */
+#shRera{display:none!important}
+
+</style>
+<style>
+/* ===== v14: poster frame, reduced motion, counter clearance, contrast, idle canvases ===== */
+
+/* 1. the hero poster paints before the frame sequence does: the real first frame
+      (20 KB landscape, 40 KB portrait, already preloaded in the head), not a blur */
+#heroPoster img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* 2. hero text has to survive the bright frames. A soft scrim under the wordmark and a brighter
+      gold for the kicker, no change to type size. */
+#heroContent::before{content:'';position:absolute;left:50%;top:50%;width:min(1400px,140vw);height:min(820px,112vh);
+  transform:translate(-50%,-50%);z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(6,7,11,.62) 0%,rgba(6,7,11,.42) 30%,rgba(6,7,11,.14) 58%,rgba(6,7,11,0) 78%)}
+#heroContent h1{text-shadow:0 2px 40px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.5)}
+#heroContent .sub{color:#e6c88d;text-shadow:0 0 22px rgba(0,0,0,.95),0 1px 4px rgba(0,0,0,.85)}
+#heroContent .tag{opacity:1;text-shadow:0 0 24px rgba(0,0,0,.95),0 1px 4px rgba(0,0,0,.85)}
+
+/* 3. the small print on the cards */
+.panel .approvals{opacity:.85}
+.panel .foot{opacity:.7}
+
+/* 4. the frame counter keeps clear of the caption on a phone: it sits up under the skip link,
+      where nothing else is, instead of at 24vh with the caption block at 20vh */
+@media (max-width:820px){
+  #flip{top:118px;bottom:auto;right:18px;left:auto;transform:none}
+}
+@media (max-width:820px) and (max-height:720px){
+  #flip{top:104px}
+}
+
+/* 5. prefers-reduced-motion: no keyframe motion at all */
+@media (prefers-reduced-motion: reduce){
+  #heroHint::after{animation:none;opacity:.45;transform:scaleY(.6)}
+  #nav,.plancard,.pill-continue,.btn-light,.btn-outline{transition:none!important}
+  html{scroll-behavior:auto}
+}
+
+/* 6. and a still page: the pinned stages become ordinary blocks, nothing scrubs */
+html.reduced{scroll-behavior:auto}
+html.reduced #nav{opacity:1}
+html.reduced #hero{height:auto}
+html.reduced #heroSticky{position:relative;height:auto;min-height:100svh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;padding:112px 0 64px}
+html.reduced #heroContent{position:relative;inset:auto;padding:0 20px}
+html.reduced #heroHint,html.reduced #flip{display:none}
+html.reduced .hcap{position:relative;left:auto;bottom:auto;margin:26px auto 0;max-width:min(560px,86vw);
+  text-align:center;opacity:1;padding:0 20px}
+html.reduced .hcap .hl{font-size:clamp(17px,2.3vw,23px);text-shadow:0 1px 14px rgba(0,0,0,.8)}
+html.reduced .hcap .hk{margin-bottom:6px}
+html.reduced #word{height:auto}
+html.reduced #word .wordwrap{position:relative;height:auto;padding:15vh 0}
+html.reduced .bigword{background-position:50% 46%}
+html.reduced #stats{height:auto}
+html.reduced #stats .statswrap{position:relative;height:auto;padding:14vh 20px}
+html.reduced .stage{height:auto!important}
+html.reduced .stage .stickywrap{position:relative;height:auto;min-height:0;overflow:visible;perspective:none;
+  padding:104px 24px 64px;display:block}
+html.reduced .stage .panel{position:relative;left:auto;top:auto;bottom:auto;transform:none!important;
+  margin:0 auto;max-height:none;overflow:visible;width:min(520px,92vw)}
+html.reduced #plots .panel{max-height:none;overflow:visible;bottom:auto}
+html.reduced .stage .pill-continue{position:relative;right:auto;left:auto;top:auto;bottom:auto;display:inline-block;margin:22px 0 0}
+html.reduced #build .stickywrap{display:flex;align-items:flex-end;min-height:100svh;padding:104px 24px 56px}
+html.reduced #build .inner{padding:22px 20px 26px;max-width:660px;border:1px solid var(--line);border-radius:16px;
+  background:linear-gradient(0deg,rgba(9,10,14,.94),rgba(9,10,14,.86))}
+html.reduced #visit .stickywrap{display:block;text-align:center;padding:104px 18px 64px}
+html.reduced #markers{display:none}
+html.reduced .bstageitem{margin-top:22px;border-left:1px solid var(--gold-dim);padding-left:16px}
+html.reduced .bstageitem:first-child{margin-top:16px}
+html.reduced .bstageitem .bn{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+html.reduced .bstageitem .bh{font-family:'Cormorant Garamond',serif;font-size:21px;line-height:1.14;margin:6px 0 5px;font-weight:400}
+html.reduced .bstageitem .bt{font-size:12.5px;line-height:1.6;font-weight:300;opacity:.9}
+html.reduced .bstageitem .bm{font-size:11.5px;line-height:1.58;margin-top:8px;opacity:.8;font-style:italic;font-family:'Cormorant Garamond',serif}
+</style>
+</head>
+<body>
+
+<nav id="nav" class="bar">
+  <div class="links">
+    <a href="#layouts">The Layouts</a>
+    <a href="#plots">Plots</a>
+    <a href="#location">Location</a>
+    <a href="#amenities">Amenities</a>
+  </div>
+  <img class="navlogo" src="assets/logo.png" alt="Gruha Nirman logo" width="70" height="30" fetchpriority="high"><div class="wordmark">Gruha <span>Nirman</span></div>
+  <div class="right">
+    <a class="btn-visit" href="#visit">Book a Visit</a>
+    <button id="burger" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</nav>
+
+<div id="menu">
+  <a href="#layouts">The Layouts</a>
+  <a href="#plots">Plots</a>
+  <a href="#location">Location</a>
+  <a href="#amenities">Amenities</a>
+  <a href="#build">Built by us</a>
+  <a href="#films">Films</a>
+  <a href="#visit">Book a Visit</a>
+</div>
+
+<div id="dots">
+  <a href="#hero" data-sec="hero" class="on"></a>
+  <a href="#layouts" data-sec="layouts"></a>
+  <a href="#plots" data-sec="plots"></a>
+  <a href="#location" data-sec="location"></a>
+  <a href="#amenities" data-sec="amenities"></a>
+  <a href="#build" data-sec="build"></a>
+  <a href="#films" data-sec="films"></a>
+  <a href="#visit" data-sec="visit"></a>
+</div>
+
+<div id="credit">AI-generated visual concepts · Approvals listed per layout</div>
+<audio id="bgm" src="assets/music.mp3" loop preload="none"></audio>
+<button id="sound">Sound · Off</button>
+<button id="autoscroll" aria-label="Auto scroll" title="Auto scroll">
+  <svg id="asPlay" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>
+  <svg id="asPause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg>
+</button>
+<div id="wipe"></div>
+
+<section id="hero">
+  <div id="heroSticky">
+    <picture id="heroPoster" aria-hidden="true">
+      <source media="(max-width:840px) and (orientation:portrait)" srcset="frames-p/hero2/f001.webp">
+      <img src="frames/hero2/f001.webp" alt="" width="720" height="1280" fetchpriority="high" decoding="async">
+    </picture>
+    <canvas id="heroCanvas" width="1280" height="720"></canvas>
+    <div id="heroContent">
+      <svg width="92" height="64" viewBox="0 0 92 64" fill="none" stroke="#ece7dd" stroke-width="1.4">
+        <path d="M6 60 V28 C6 12 24 4 46 4 C68 4 86 12 86 28 V60"/>
+        <path d="M18 60 V32 C18 21 30 14 46 14 C62 14 74 21 74 32 V60"/>
+        <path d="M32 60 V40 C32 33 38 28 46 28 C54 28 60 33 60 40 V60"/>
+        <line x1="2" y1="60" x2="90" y2="60"/>
+      </svg>
+      <h1>Gruha Nirman</h1>
+      <div class="sub">Projects</div>
+      <p class="tag">Seven plotted communities across Visakhapatnam &amp; Vizianagaram, from ₹12,500 a square yard.</p>
+    </div>
+    <div id="heroHint">Scroll</div>
+    <button id="skipLink">Skip to the layouts &rarr;</button>
+    <div class="hcap" id="cap1">
+      <div class="hk">The Corridor</div>
+      <div class="hl">Seven plotted communities along NH-16, from the city to the foothills.</div>
+    </div>
+    <div class="hcap" id="cap2">
+      <div class="hk">The Ground</div>
+      <div class="hl">Every layout VMRDA-approved, every plot walked with you before you decide.</div>
+    </div>
+    <div id="flip"><div class="fdig" id="fd0">0</div><div class="fdig" id="fd1">1</div></div>
+  </div>
+</section>
+
+<section id="word">
+  <div class="wordwrap">
+    <div class="wordeyebrow mono-label">Gruha Nirman · Visakhapatnam</div>
+    <div class="bigword">HOME</div>
+    <div class="wordsub mono-label">the word every layout is built around</div>
+  </div>
+</section>
+
+<section id="layouts" class="stage">
+  <div class="stickywrap">
+  <canvas class="bg" id="pickerCanvas" width="1280" height="720"></canvas>
+  <div class="scrim"></div>
+  <div class="panel">
+    <h2>Pick your layout</h2>
+    <div class="kicker">Choose a layout to see its plots</div>
+    <hr class="div">
+    <div class="mono-label">Layout</div>
+    <div class="bignum" id="pkNum">01</div>
+    <div class="sub2" id="pkArea" style="margin-bottom:6px">E Airport City · Denkada, Vizag</div>
+    <div class="mono-label" id="pkAvail" style="opacity:.85">7 of 7 layouts open</div>
+    <div class="ital">From <span id="pkPrice">₹16,500</span> per sq yd</div>
+    <button class="open-link" id="pkOpen">Open Layout 01 →</button>
+    <div class="approvals" id="pkAppr">VMRDA 89/2020/1167 · RERA P02270065681</div>
+    <div class="foot">Availability is indicative, call to confirm a plot.</div>
+    <div class="panel-nav">
+      <button id="pkPrev">← Prev</button>
+      <button id="pkNext">Next →</button>
+    </div>
+  </div>
+  <div id="pkTip"><b id="pkTipN">LAYOUT 01</b> →</div>
+  <div id="markers"></div>
+  <button class="pill-continue" id="pkContinue">Continue without picking →</button>
+  </div>
+</section>
+
+<section id="plots" class="stage">
+  <div class="stickywrap">
+  <canvas class="bg" id="detailCanvas" width="1280" height="720"></canvas>
+  <div class="scrim"></div>
+  <div class="panel">
+    <span class="back-link" id="dtBack">← Back to the layouts</span>
+    <h2 id="dtName">E Airport City</h2>
+    <div class="ital" id="dtArea" style="margin-top:2px">Denkada, Vizag, a plotted community by Gruha Nirman Projects.</div>
+    <div class="timeblock">
+      <div class="tl">Your evening, before you buy</div>
+      <div class="bigtime" id="bigTime">5:28 pm</div>
+      <div class="sliderrow">
+        <input type="range" id="timeSlider" min="0" max="3" step="0.01" value="1">
+        <span class="nightlab">Night</span>
+      </div>
+      <div class="sunset">Sunset today 5:28 PM</div>
+      <div class="note" id="timeNote">Midday light over the layout, drag to see the same ground at dusk and after dark.</div>
+    </div>
+    <div class="stat" style="margin-top:14px"><span id="dtPrice">₹16,500</span> <small>/ sq yd · +₹200 north, east &amp; corner</small></div>
+    <div class="approvals" id="dtAppr">VMRDA 89/2020/1167 · RERA P02270065681</div>
+    <div style="margin-top:6px">
+      <button class="btn-light" id="dtAll">The seven layouts</button>
+      <button class="btn-outline" id="dtVisit">Book a visit</button>
+    </div>
+  </div>
+  <button class="pill-continue" id="dtContinue">On to location ↓</button>
+  </div>
+</section>
+
+<div id="planOverlay">
+  <button id="planClose">Close ✕</button>
+  <div class="wrap">
+    <div>
+      <span class="back-link" id="planBack">← Back to the layouts</span>
+      <h3>All seven layouts</h3>
+      <div class="mono-label" style="opacity:.7">Approved plotted communities across Vizag &amp; Vizianagaram</div>
+      <div class="mono-label" style="color:var(--gold);margin-top:14px">7 layouts · from ₹12,500 / sq yd</div>
+      <div class="plist" id="planList"></div>
+      <div class="mono-label" style="font-style:italic;text-transform:none;letter-spacing:.04em;opacity:.55;margin-top:16px">Availability is indicative, call to confirm a plot.</div>
+      <div class="carry">Open a layout to carry on</div>
+    </div>
+    <div class="schematic">
+      <svg id="planSvg" viewBox="0 0 800 520" width="100%" style="flex:1" preserveAspectRatio="xMidYMid meet"></svg>
+      <div class="cap">Indicative arrangement, not to scale, the registered layout plan governs</div>
+    </div>
+  </div>
+</div>
+
+<div id="sheet">
+  <div class="wrap">
+    <div>
+      <span class="back-link" id="shBack">← Back to layout 01</span>
+      <h3 id="shName">E Airport City</h3>
+      <div class="spec" id="shSpec">Plots · Denkada, Vizag · Layout 01</div>
+      <div class="mono-label" style="color:var(--gold)">Price</div>
+      <div class="bignum" id="shPrice">₹16,500</div>
+      <div class="unit">per sq yd · +₹200 north, east &amp; corner facing</div>
+      <div class="mono-label" style="color:var(--gold)">Approvals</div>
+      <div class="unit" id="shAppr" style="margin-bottom:0">VMRDA 89/2020/1167 · RERA P02270065681</div>
+      <p class="note2" id="shNote">Every plot in this layout is walked with you before you decide, documents in hand.</p>
+      <a class="btn-light" id="shVisit" href="https://wa.me/919704955988?text=Hi%20Gruha%20Nirman%2C%20I%27d%20like%20to%20book%20a%20site%20visit." target="_blank" rel="noopener">Book a visit</a>
+      <button class="btn-outline" id="shPlan">Download the plan</button>
+      <div class="rera" id="shRera">Approvals: VMRDA 89/2020/1167 · RERA P02270065681. Plot premiums per the current price schedule.</div>
+    </div>
+    <div class="plancard" id="planCard">
+      <div class="legend"><span>Gruha Nirman</span><span id="shLegend">Layout 01 · ₹16,500 / sq yd</span></div>
+      <svg id="sheetSvg" viewBox="0 0 760 480"></svg>
+      <div class="swatches"><i style="background:#9aa3ad"></i><i style="background:#5a7ca8"></i><i style="background:#c8a45c"></i></div>
+    </div>
+  </div>
+</div>
+
+<section id="location">
+  <div class="stickywrap">
+  <div class="head">
+    <h2>Seven communities,<br><em>one coastline</em></h2>
+    <div class="mono-label" style="max-width:280px;line-height:1.9">Visakhapatnam city to the Vizianagaram foothills, every layout on or off the NH-16 corridor</div>
+  </div>
+  <div id="locList"></div>
+  </div>
+</section>
+
+<section id="amenities">
+  <div class="stickywrap">
+  <h2>What every layout carries</h2>
+  <p class="lead">What we can put in writing is what you see here, approval numbers, registration, and the plot premiums, per the current price schedule.</p>
+  <div class="agrid">
+    <div class="acell"><div class="an">01</div><h4>VMRDA-approved layouts</h4><p>Every community is an approved plotted layout, approval numbers are printed on each layout's page and quoted on request.</p></div>
+    <div class="acell"><div class="an">02</div><h4>RERA-registered</h4><p>E Airport City (P02270065681), Manikandan Greencity I (P03250175836) and Punyagiri Township (P02300066406) carry live RERA registrations.</p></div>
+    <div class="acell"><div class="an">03</div><h4>North, east &amp; corner plots</h4><p>Vastu-preferred north- and east-facing plots and corner plots are available across layouts at +₹200 per square yard.</p></div>
+    <div class="acell"><div class="an">04</div><h4>Guided site visits</h4><p>Call 97049 55988 or write to gruhanirmanprojects@gmail.com, we walk every layout with you before you decide.</p></div>
+  </div>
+  </div>
+</section>
+
+<section id="stats">
+  <div class="stickywrap statswrap">
+    <div class="mono-label" style="color:var(--gold)">Gruha Nirman in numbers</div>
+    <h2>Building the coast,<br><em>plot by plot</em></h2>
+    <div class="statgrid">
+      <div class="stat"><div class="statn" data-n="7" data-pad="2">00</div><div class="statl">approved layouts</div></div>
+      <div class="stat"><div class="statn" data-n="6" data-pad="2">00</div><div class="statl">locations across Vizag &amp; Vizianagaram</div></div>
+      <div class="stat"><div class="statn" data-n="3" data-pad="2">00</div><div class="statl">live RERA registrations</div></div>
+      <div class="stat"><div class="statn" data-n="12500" data-pre="₹" data-pad="0">₹0</div><div class="statl">starting price per sq yd</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="build">
+  <div class="stickywrap">
+  <canvas id="buildCanvas" width="1280" height="720"></canvas>
+  <div class="inner">
+    <div class="mono-label" style="color:var(--gold)">Built by our team</div>
+    <h2>From first slab<br>to the skyline.</h2>
+    <p class="bsub">Gruha Nirman builds as well as plots. Watch a tower rise, floor by floor.</p>
+  </div>
+  </div>
+</section>
+
+<section id="films">
+  <div class="filmswrap">
+    <div class="mono-label" style="color:var(--gold)">Site films</div>
+    <h2>The ground, <em>on film</em></h2>
+    <p class="lead">Short films from the layouts and the corridor, in full HD. Hover a card on a computer, tap it on a phone.</p>
+    <div class="fgrid">
+      <div class="fcard wide"><video disableRemotePlayback data-src="assets/film-airport.mp4" data-hls="hls/film-airport/master.m3u8" data-poster="frames/airport/f001.jpg" muted loop playsinline preload="none"></video><div class="fcap">E Airport City · Denkada</div></div>
+      <div class="fcard"><video disableRemotePlayback data-src="assets/film-river.mp4" data-hls="hls/film-river/master.m3u8" data-poster="frames/river/f001.jpg" muted loop playsinline preload="none"></video><div class="fcap">River Front @ Bhimili</div></div>
+      <div class="fcard"><video disableRemotePlayback data-src="assets/film-site.mp4" data-hls="hls/film-site/master.m3u8" data-poster="frames/site/f001.jpg" muted loop playsinline preload="none"></video><div class="fcap">Highway Pearl III · Pusapatirega</div></div>
+      <div class="fcard"><video disableRemotePlayback data-src="assets/film-flow.mp4" data-hls="hls/film-flow/master.m3u8" data-poster="frames/flow/f001.jpg" muted loop playsinline preload="none"></video><div class="fcap">Manikandan Greencity · Pandalapaka</div></div>
+      <div class="fcard"><video disableRemotePlayback data-src="assets/film-twilight.mp4" data-hls="hls/film-twilight/master.m3u8" data-poster="frames/twilight/f001.jpg" muted loop playsinline preload="none"></video><div class="fcap">Twilight over the NH-16 corridor</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="stickywrap">
+  <canvas id="visitCanvas" width="1280" height="720"></canvas>
+  <div class="inner">
+    <div class="mono-label" style="color:var(--gold)">Book a visit</div>
+    <h2>Come walk<br>the ground.</h2>
+    <p class="vsub">Flat 101 &amp; 102, Block-7, Paras Paradise, Old Dairy Farm, Visakhapatnam 530040</p>
+    <div class="vbtns">
+      <a class="vbtn" href="https://wa.me/919704955988?text=Hi%20Gruha%20Nirman%2C%20I%27d%20like%20to%20book%20a%20site%20visit.">WhatsApp us</a>
+      <a class="vbtn ghost" href="tel:+919704955988">Call 97049 55988</a>
+    </div>
+    <div class="vform">
+      <div class="mono-label" style="color:var(--gold);margin-bottom:10px">Or write to us</div>
+      <input id="cfName" type="text" placeholder="Your name" autocomplete="name">
+      <input id="cfPhone" type="tel" placeholder="Phone / WhatsApp" autocomplete="tel" inputmode="tel">
+      <textarea id="cfMsg" rows="3" placeholder="Which layout are you thinking about?"></textarea>
+      <div class="vbtns" style="margin-top:10px">
+        <a class="vbtn" id="cfSend" role="button">Send on WhatsApp</a>
+        <a class="vbtn ghost" id="cfMail" role="button">Email us</a>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <img class="footlogo" src="assets/logo.png" alt="Gruha Nirman logo" width="102" height="44" loading="lazy" decoding="async">
+    <p class="serif" style="font-size:18px;letter-spacing:.18em;text-transform:uppercase">Gruha Nirman Projects</p>
+    <p>MD: D. Santosh · Flat 101 &amp; 102, Block-7, Paras Paradise,<br>Old Dairy Farm, Visakhapatnam 530040</p>
+  </div>
+  <div style="text-align:right">
+    <p>97049 55988 · gruhanirmanprojects@gmail.com</p>
+    <p>All visuals are AI-generated concepts · Approvals per layout above</p>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+gsap.registerPlugin(ScrollTrigger);
+
+/* prefers-reduced-motion: the visitor gets a still, complete page. Every scrub, drift and entrance
+   animation is skipped, the pinned stages become ordinary blocks (html.reduced in the stylesheet)
+   and no canvas redraws unless the visitor moves something themselves. */
+const RM = window.matchMedia('(prefers-reduced-motion: reduce)');
+const REDUCE = RM.matches;
+if (REDUCE) document.documentElement.classList.add('reduced');
+
+const PROJECTS = [
+  { id:'airport', seq:'night', n:1, name:'E Airport City', area:'Denkada, Vizag', price:'₹16,500', appr:'VMRDA 89/2020/1167 · RERA P02270065681', video:'assets/film-airport.mp4', mx:34, my:38 },
+  { id:'hp3', seq:'visit2', n:2, name:'Highway Pearl III', area:'Pusapatirega, Vizag', price:'₹17,000', appr:'VMRDA-approved layout', video:'assets/film-site.mp4', mx:56, my:30 },
+  { id:'gc1', seq:'hero2', n:3, name:'Manikandan Greencity I', area:'Pandalapaka, Vizag', price:'₹22,500', appr:'VMRDA LP 20/2025 · RERA P03250175836', video:'assets/film-river.mp4', mx:70, my:46 },
+  { id:'gc2', seq:'picker2', n:4, name:'Manikandan Greencity II', area:'Pandalapaka, Vizag', price:'₹22,500', appr:'VMRDA-approved layout', video:'assets/film-flow.mp4', mx:48, my:56 },
+  { id:'river', seq:'hero2', n:5, name:'River Front @ Bhimili', area:'Chittivalasa, Bheemili', price:'₹31,500', appr:'VMRDA-approved layout', video:'assets/film-river.mp4', mx:62, my:66 },
+  { id:'ananda', seq:'visit2', n:6, name:'New Anandapuram', area:'Anandapuram, Vizag', price:'₹36,500', appr:'VMRDA-approved layout', video:'assets/film-site.mp4', mx:78, my:60 },
+  { id:'punyagiri', seq:'picker2', n:7, name:'Punyagiri Township', area:'Thatipudi, Vizianagaram dist.', price:'₹12,500', appr:'VMRDA LP 47/2025/1167 · RERA P02300066406', video:'assets/film-flow.mp4', mx:40, my:72 },
+];
+let current = 0;
+const NN = i => String(i + 1).padStart(2, '0');
+/* frame-sequence engine: scroll scrubs extracted frames on canvas (Apple-style),
+   and at a stop the scene keeps breathing on a slow ping-pong loop around the anchor frame */
+const SEQ = { flow: 48, twilight: 48, airport: 48, site: 48, river: 48, hero2: 48, picker2: 48, night: 48, visit2: 48, build2: 48 };
+/* portrait-native masters exist for these sequences (9:16 phone footage); others fall back to landscape frames */
+const P_SEQ = { hero2: true, picker2: true, night: true, visit2: true, build2: true };
+const PQ = window.matchMedia('(max-width: 840px) and (orientation: portrait)');
+/* Frames arrive as WebP (about half the bytes of the old JPEGs at the same 720x1280), and the
+   scrub snaps to the nearest frame already in hand, so the picture is never soft, only coarser
+   between frames until the rest land. */
+let hasScrolled = false;
+(function(){
+  const mark = () => { hasScrolled = true; };
+  addEventListener('scroll', mark, { passive: true, once: true });
+  addEventListener('wheel', mark, { passive: true, once: true });
+  addEventListener('touchmove', mark, { passive: true, once: true });
+  addEventListener('keydown', mark, { once: true });
+})();
+const fillQueue = [];
+function armFill(fn){
+  if (hasScrolled) { fn(); return; }
+  fillQueue.push(fn);
+  if (fillQueue.length > 1) return;
+  const go = () => {
+    hasScrolled = true;
+    removeEventListener('scroll', go); removeEventListener('wheel', go);
+    removeEventListener('touchmove', go); removeEventListener('keydown', go);
+    fillQueue.splice(0).forEach(f => f());
+  };
+  addEventListener('scroll', go, { passive: true });
+  addEventListener('wheel', go, { passive: true });
+  addEventListener('touchmove', go, { passive: true });
+  addEventListener('keydown', go);
+}
+const NET = navigator.connection || {};
+const WEAK = !!NET.saveData || /(^|-)2g$/.test(NET.effectiveType || '');
+function frameStride(){ return WEAK ? 4 : (NET.effectiveType === '3g' ? 3 : 2); }
+function pad3(n){ return String(n).padStart(3, '0'); }
+function FrameSeq(canvas, name){
+  this.c = canvas; this.ctx = canvas.getContext('2d');
+  this.frame = 0; this.target = 0; this.lastSet = 0; this.phase = Math.random() * 6;
+  this.name = name; this.count = SEQ[name]; this.stride = 2;
+  this.imgs = {}; this.loaded = 0; this.want = 0; this.queue = [];
+  this.ready = false; this.drew = false; this.loading = false;
+}
+FrameSeq.prototype.assetKey = function(){ return ((PQ.matches && P_SEQ[this.name]) ? 'p:' : 'l:') + this.name; };
+FrameSeq.prototype.assetDir = function(){ return (PQ.matches && P_SEQ[this.name]) ? 'frames-p' : 'frames'; };
+FrameSeq.prototype.reset = function(){
+  this.imgs = {}; this.loaded = 0; this.queue = []; this.ready = false; this.drew = false;
+  this.loading = false; this.frame = 0; this.target = 0; this.pos = undefined;
+};
+FrameSeq.prototype.swap = function(name){
+  if (this.name === name) return;
+  this.name = name; this.count = SEQ[name];
+  this.reset(); this.load();
+};
+FrameSeq.prototype.reloadForAspect = function(){ this.reset(); this.load(); };
+FrameSeq.prototype.fitCanvas = function(){
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const r = this.c.getBoundingClientRect();
+  const w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
+  if (w > 0 && h > 0 && (this.c.width !== w || this.c.height !== h)) { this.c.width = w; this.c.height = h; }
+};
+FrameSeq.prototype.fetchQueued = function(){
+  const dir = this.assetDir();
+  while (this.queue.length) {
+    const i = this.queue.shift();
+    if (this.imgs[i]) continue;
+    const im = new Image(); im.decoding = 'async';
+    let tries = 0;
+    const url = ext => dir + '/' + this.name + '/f' + pad3(i + 1) + ext;
+    im.onload = () => { this.loaded++; if (i === 0 || !this.drew) this.draw(this.frame); if (this.loaded >= this.want) this.ready = true; };
+    im.onerror = () => { if (tries++ === 0) { im.src = url('.jpg'); } else { this.loaded++; } };
+    im.src = url('.webp');
+    this.imgs[i] = im;
+  }
+};
+FrameSeq.prototype.load = function(){
+  if (this.loading) return; this.loading = true;
+  const n = this.count, stride = this.stride = frameStride();
+  const coarse = [0];
+  for (let i = stride; i < n; i += stride) coarse.push(i);
+  this.want = coarse.length;
+  this.queue = coarse.slice();
+  this.fetchQueued();
+  if (WEAK) return;
+  const fill = [];
+  for (let i = 1; i < n; i++) if (i % stride) fill.push(i);
+  this.want = n;
+  armFill(() => { this.queue = fill; this.fetchQueued(); });
+};
+/* pointer drift: a small damped parallax keeps every canvas alive between scrolls (like the reference's camera drift) */
+const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
+if (!REDUCE) window.addEventListener('pointermove', e => { ptr.tx = e.clientX / innerWidth - .5; ptr.ty = e.clientY / innerHeight - .5; wake(); }, { passive: true });
+FrameSeq.prototype.nearest = function(idx){
+  const last = this.count - 1;
+  const ok = k => { const im = this.imgs[k]; return im && im.complete && im.naturalWidth; };
+  for (let d = 0; d <= last; d++) {
+    if (idx - d >= 0 && ok(idx - d)) return idx - d;
+    if (idx + d <= last && ok(idx + d)) return idx + d;
+  }
+  return -1;
+};
+FrameSeq.prototype.draw = function(f){
+  f = Math.max(0, Math.min(this.count - 1, Math.round(f)));
+  const k = this.nearest(f);
+  if (k >= 0) {
+    const im = this.imgs[k];
+    this.fitCanvas();
+    const cw = this.c.width, ch = this.c.height, iw = im.naturalWidth, ih = im.naturalHeight;
+    const z = 1.06, s = Math.max(cw / iw, ch / ih) * z, w = iw * s, h = ih * s;
+    const ox = (cw - w) / 2 - ptr.x * 26, oy = (ch - h) / 2 - ptr.y * 15;
+    this.ctx.drawImage(im, ox, oy, w, h); this.drew = true; this.frame = f;
+  }
+};
+FrameSeq.prototype.setProgress = function(p){ this.target = Math.max(0, p) * (this.count - 1); wake(); };
+/* draws only what changed, and only while the canvas is on screen. Returns true while it still has
+   ground to cover, so the shared loop knows whether it has any work left. */
+FrameSeq.prototype.tick = function(){
+  if (!this.visible) { this.pos = this.target; return false; }
+  if (this.pos === undefined) this.pos = this.frame;
+  const diff = this.target - this.pos;
+  if (Math.abs(diff) > .05) { this.pos += diff * .25; this.draw(this.pos); return true; }
+  if (this.drew && !REDUCE && (Math.abs(ptr.x - (this.px || 0)) > .004 || Math.abs(ptr.y - (this.py || 0)) > .004)) {
+    this.px = ptr.x; this.py = ptr.y; this.draw(this.frame);
+  }
+  return false;
+};
+const heroSeq = new FrameSeq(document.getElementById('heroCanvas'), 'hero2');
+const pickerSeq = new FrameSeq(document.getElementById('pickerCanvas'), 'picker2');
+const detailSeq = new FrameSeq(document.getElementById('detailCanvas'), 'night');
+const visitSeq = new FrameSeq(document.getElementById('visitCanvas'), 'visit2');
+const buildSeq = new FrameSeq(document.getElementById('buildCanvas'), 'build2');
+heroSeq.load();
+PQ.addEventListener('change', () => { heroSeq.reloadForAspect(); pickerSeq.reloadForAspect(); detailSeq.reloadForAspect(); visitSeq.reloadForAspect(); buildSeq.reloadForAspect(); });
+window.addEventListener('resize', () => { heroSeq.fitCanvas(); pickerSeq.fitCanvas(); detailSeq.fitCanvas(); visitSeq.fitCanvas(); buildSeq.fitCanvas(); heroSeq.draw(heroSeq.frame); pickerSeq.draw(pickerSeq.frame); detailSeq.draw(detailSeq.frame); visitSeq.draw(visitSeq.frame); buildSeq.draw(buildSeq.frame); });
+ScrollTrigger.create({ trigger: '#layouts', start: 'top bottom', onEnter: () => pickerSeq.load() });
+ScrollTrigger.create({ trigger: '#plots', start: 'top bottom', onEnter: () => detailSeq.load() });
+ScrollTrigger.create({ trigger: '#visit', start: 'top bottom', onEnter: () => visitSeq.load() });
+ScrollTrigger.create({ trigger: '#build', start: 'top bottom', onEnter: () => buildSeq.load() });
+/* One shared loop, and it stops. Nothing runs at rest: no rAF, no canvas draw, no long task.
+   A canvas that is off screen is not ticked at all, and the hero no longer breathes on its own. */
+const SEQS = [heroSeq, pickerSeq, detailSeq, visitSeq, buildSeq];
+var rafId = 0;
+function wake(){ if (!rafId) rafId = requestAnimationFrame(stepFrame); }
+function stepFrame(){
+  rafId = 0;
+  let work = false;
+  if (!REDUCE) {
+    ptr.x += (ptr.tx - ptr.x) * .045; ptr.y += (ptr.ty - ptr.y) * .045;
+    if (Math.abs(ptr.tx - ptr.x) > .002 || Math.abs(ptr.ty - ptr.y) > .002) work = true;
+  }
+  SEQS.forEach(s => { if (s.tick()) work = true; });
+  if (work) wake();
+}
+const seqIO = new IntersectionObserver(es => {
+  es.forEach(e => { const s = e.target.__seq; if (s) s.visible = e.isIntersecting; });
+  wake();
+}, { rootMargin: '200px 0px' });
+SEQS.forEach(s => { s.visible = true; s.c.__seq = s; seqIO.observe(s.c); });
+wake();
+
+/* nav intro + burger */
+/* nav intro: full-width bar morphs to floating pill (like the reference) */
+const navEl = document.getElementById('nav');
+if (REDUCE) { navEl.style.opacity = 1; navEl.classList.remove('bar'); }
+else { gsap.to('#nav', { opacity: 1, duration: .8, delay: .3 }); setTimeout(() => navEl.classList.remove('bar'), 950); }
+const burger = document.getElementById('burger'), menu = document.getElementById('menu');
+burger.addEventListener('click', () => { burger.classList.toggle('open'); menu.classList.toggle('open'); });
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { burger.classList.remove('open'); menu.classList.remove('open'); }));
+
+/* hero: scroll-scrubbed video (one continuous shot, like the reference) */
+const flipEl = document.getElementById('flip'), fd0 = document.getElementById('fd0'), fd1 = document.getElementById('fd1');
+const cap1 = document.getElementById('cap1'), cap2 = document.getElementById('cap2');
+let flipN = 1;
+function capFade(p, a, b){ const w = (b - a) / 2, c = (a + b) / 2; return Math.max(0, 1 - Math.abs(p - c) / w); }
+function bindHeroScrub(){
+  ScrollTrigger.create({ trigger: '#hero', start: 'top top', end: 'bottom bottom', scrub: .5,
+    onUpdate: st => {
+      heroSeq.setProgress(st.progress);
+      const p = st.progress;
+      const n = Math.min(7, Math.max(1, Math.round(1 + p * 6)));
+      if (n !== flipN) { flipN = n; fd0.textContent = '0'; fd1.textContent = String(n);
+        gsap.fromTo(fd1, { rotateX: -88 }, { rotateX: 0, duration: .34, ease: 'power2.out' }); }
+      flipEl.style.opacity = (p > .04 && p < .94) ? 1 : 0;
+      cap1.style.opacity = capFade(p, .16, .36);
+      cap2.style.opacity = capFade(p, .46, .66);
+    } });
+}
+if (!REDUCE) bindHeroScrub();
+
+/* giant masked word: the hero film plays inside the letters, scrubbed (reference: learn-websites reel) */
+if (!REDUCE) {
+gsap.fromTo('.bigword', { backgroundPosition: '50% 12%', scale: .94 }, { backgroundPosition: '50% 88%', scale: 1.06, ease: 'none',
+  scrollTrigger: { trigger: '#word', start: 'top bottom', end: 'bottom top', scrub: .4 } });
+gsap.fromTo('.wordeyebrow, .wordsub', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .8, stagger: .1,
+  scrollTrigger: { trigger: '#word', start: 'top 45%', toggleActions: 'play none none reverse' } });
+}
+
+/* stats count-up */
+document.querySelectorAll('.statn').forEach(el => {
+  const n = parseInt(el.dataset.n, 10), pad = parseInt(el.dataset.pad || '0', 10), pre = el.dataset.pre || '';
+  const fmt = v => pre + (pad ? String(Math.round(v)).padStart(pad, '0') : Math.round(v).toLocaleString('en-IN'));
+  if (REDUCE) { el.textContent = fmt(n); return; }
+  const o = { v: 0 };
+  ScrollTrigger.create({ trigger: el, start: 'top 80%', once: true,
+    onEnter: () => gsap.to(o, { v: n, duration: 1.6, ease: 'power2.out', onUpdate: () => { el.textContent = fmt(o.v); } }) });
+});
+if (!REDUCE) {
+gsap.timeline({ scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom bottom', scrub: true } })
+  .to('#heroContent', { opacity: 0, y: -70, duration: .09 }, .01)
+  .to('#heroHint', { opacity: 0, duration: .1 }, .02);
+}
+
+/* left dots highlight */
+const dotMap = {};
+document.querySelectorAll('#dots a').forEach(a => dotMap[a.dataset.sec] = a);
+['hero','layouts','plots','location','amenities','build','films','visit'].forEach(id => {
+  ScrollTrigger.create({ trigger: '#' + id, start: 'top 55%', end: 'bottom 55%',
+    onToggle: s => { if (s.isActive) { document.querySelectorAll('#dots a').forEach(x => x.classList.remove('on')); dotMap[id].classList.add('on'); } } });
+});
+
+/* markers on the picker stage */
+const markersEl = document.getElementById('markers');
+PROJECTS.forEach((p, i) => {
+  const b = document.createElement('button');
+  b.className = 'marker' + (i === 0 ? ' on' : '');
+  b.style.left = p.mx + '%'; b.style.top = p.my + '%';
+  b.innerHTML = '<i></i><em>' + NN(i) + ' · ' + p.name + '</em>';
+  b.addEventListener('mouseenter', () => pickLayout(i));
+  b.addEventListener('click', () => { pickLayout(i); openDetail(i); });
+  markersEl.appendChild(b);
+});
+
+function pickLayout(i){
+  const prevNum = document.getElementById('pkNum').textContent;
+  current = i;
+  const p = PROJECTS[i];
+  document.querySelectorAll('.marker').forEach((el, j) => el.classList.toggle('on', j === i));
+  document.getElementById('pkNum').textContent = NN(i);
+  document.getElementById('pkArea').textContent = p.name + ' · ' + p.area;
+  document.getElementById('pkPrice').textContent = p.price;
+  document.getElementById('pkAppr').textContent = p.appr;
+  document.getElementById('pkOpen').textContent = 'Open Layout ' + NN(i) + ' →';
+  document.getElementById('pkTipN').textContent = 'LAYOUT ' + NN(i);
+  const tip = document.getElementById('pkTip');
+  tip.style.left = p.mx + '%'; tip.style.top = p.my + '%';
+  if (NN(i) !== prevNum) gsap.fromTo('#pkNum', { rotateX: -85 }, { rotateX: 0, duration: .4, ease: 'power2.out' });
+}
+document.getElementById('pkPrev').addEventListener('click', () => pickLayout((current + PROJECTS.length - 1) % PROJECTS.length));
+document.getElementById('pkNext').addEventListener('click', () => pickLayout((current + 1) % PROJECTS.length));
+document.getElementById('pkOpen').addEventListener('click', () => openDetail(current));
+document.getElementById('pkContinue').addEventListener('click', () => document.getElementById('plots').scrollIntoView({ behavior: 'smooth' }));
+
+/* diagonal wipe transition, like the reference's scene changes */
+function doWipe(mid){
+  if (REDUCE) { if (mid) mid(); return; }
+  const w = document.getElementById('wipe');
+  gsap.timeline()
+    .fromTo(w, { x: '-115%' }, { x: '0%', duration: .45, ease: 'power3.in' })
+    .add(() => mid && mid())
+    .to(w, { x: '115%', duration: .55, ease: 'power3.out' });
+}
+
+/* detail stage */
+const detailV = document.getElementById('detailCanvas');
+function openDetail(i){
+  pickLayout(i);
+  const p = PROJECTS[i];
+  doWipe(() => {
+    document.getElementById('dtName').textContent = p.name;
+    document.getElementById('dtArea').textContent = p.area + ', a plotted community by Gruha Nirman Projects.';
+    document.getElementById('dtPrice').textContent = p.price;
+    document.getElementById('dtAppr').textContent = p.appr;
+    detailSeq.swap(p.seq || 'night');
+    document.getElementById('plots').scrollIntoView({ behavior: 'auto' });
+  });
+}
+document.getElementById('dtBack').addEventListener('click', () => document.getElementById('layouts').scrollIntoView({ behavior: 'smooth' }));
+document.getElementById('dtVisit').addEventListener('click', () => document.getElementById('visit').scrollIntoView({ behavior: 'smooth' }));
+document.getElementById('dtAll').addEventListener('click', openPlan);
+document.getElementById('dtContinue').addEventListener('click', () => document.getElementById('location').scrollIntoView({ behavior: 'smooth' }));
+
+/* time-of-day slider: morning → noon → dusk → night */
+const slider = document.getElementById('timeSlider'), timeNote = document.getElementById('timeNote');
+const bigTime = document.getElementById('bigTime');
+function fmtTime(t){ const mins = 943 + t * 105; let h = Math.floor(mins / 60), m = Math.round(mins % 60); if (m === 60) { h++; m = 0; } const hh = ((h - 1) % 12) + 1; return hh + ':' + String(m).padStart(2, '0') + (h >= 12 ? ' pm' : ' am'); }
+const TIME_NOTES = [
+  'Early sun across the plots, the air still cool off the fields.',
+  'Midday light over the layout, drag to see the same ground at dusk and after dark.',
+  'Dusk settles on the community, streetlights on, the sky going amber.',
+  'Night over the layout, quiet lanes under a deep blue sky.'
+];
+function applyTime(t){
+  t = Math.max(0, Math.min(3, t));
+  slider.value = t;
+  if (t >= 1.5) {
+    /* dusk -> night: scrub the relight film itself (true relighting of the same scene) */
+    const u = (t - 1.5) / 1.5;
+    detailV.style.filter = 'none';
+    detailSeq.setProgress(.02 + .98 * u);
+  } else {
+    /* morning -> golden: hold the golden frame, brighten the grade */
+    const u = t / 1.5;
+    detailV.style.filter = `brightness(${(1.28 - .3 * u).toFixed(3)}) saturate(${(1.14 - .12 * u).toFixed(3)}) hue-rotate(${(-10 + 10 * u).toFixed(1)}deg)`;
+    detailSeq.setProgress(.02);
+  }
+  timeNote.textContent = TIME_NOTES[t < .75 ? 0 : t < 1.5 ? 1 : t < 2.25 ? 2 : 3];
+  bigTime.textContent = fmtTime(t);
+}
+slider.addEventListener('input', () => applyTime(parseFloat(slider.value)));
+
+/* all-layouts overlay: list + indicative schematic */
+const overlay = document.getElementById('planOverlay');
+const planList = document.getElementById('planList');
+PROJECTS.forEach((p, i) => {
+  const r = document.createElement('div');
+  r.className = 'prow';
+  r.dataset.i = i;
+  r.innerHTML = '<div><span class="chk"></span><span class="pn">' + NN(i) + ' · ' + p.name + '</span><span class="pa">' + p.area + ' · ' + p.appr + '</span></div><span class="pp">' + p.price + ' / sq yd</span>';
+  r.addEventListener('click', () => { closePlan(); openSheet(i); });
+  planList.appendChild(r);
+});
+(function drawSchematic(){
+  const svg = document.getElementById('planSvg');
+  const NS = 'http://www.w3.org/2000/svg';
+  const road = (x1,y1,x2,y2,w) => { const l = document.createElementNS(NS,'line'); l.setAttribute('x1',x1); l.setAttribute('y1',y1); l.setAttribute('x2',x2); l.setAttribute('y2',y2); l.setAttribute('stroke','#2c4a72'); l.setAttribute('stroke-width',w); l.setAttribute('stroke-linecap','round'); svg.appendChild(l); };
+  road(60,400,740,400,26); road(60,180,740,180,20); road(200,60,200,470,18); road(430,60,430,470,18); road(640,60,640,470,18);
+  PROJECTS.forEach((p, i) => {
+    const col = i % 3, row = Math.floor(i / 3);
+    const x = 90 + col * 230, y = 70 + row * 150;
+    const g = document.createElementNS(NS, 'g');
+    g.style.cursor = 'pointer';
+    g.dataset.i = i;
+    g.innerHTML = '<rect x="' + x + '" y="' + y + '" width="150" height="96" rx="4" fill="rgba(70,120,180,.14)" stroke="#7fa3cc" stroke-width="1.2"/>'
+      + '<text x="' + (x + 12) + '" y="' + (y + 26) + '" fill="#c8a45c" font-size="13" font-family="Cormorant Garamond,serif">' + NN(i) + '</text>'
+      + '<text x="' + (x + 12) + '" y="' + (y + 46) + '" fill="#ece7dd" font-size="10.5" font-family="Space Grotesk,sans-serif" letter-spacing="1">' + p.name.toUpperCase().slice(0, 20) + '</text>'
+      + '<text x="' + (x + 12) + '" y="' + (y + 64) + '" fill="#9db4cf" font-size="9" font-family="Space Grotesk,sans-serif">' + p.price + ' / SQ YD</text>';
+    g.addEventListener('click', () => { closePlan(); openSheet(i); });
+    svg.appendChild(g);
+  });
+})();
+/* row <-> schematic hover linking, like the reference's floor-plan overlay */
+(function linkHover(){
+  const rows = planList.querySelectorAll('.prow');
+  const groups = document.getElementById('planSvg').querySelectorAll('g');
+  const hi = (i, on) => { const rect = groups[i] && groups[i].querySelector('rect'); if (!rect) return;
+    rect.setAttribute('fill', on ? 'rgba(200,164,92,.3)' : 'rgba(70,120,180,.14)');
+    rect.setAttribute('stroke', on ? '#c8a45c' : '#7fa3cc'); };
+  rows.forEach(r => {
+    r.addEventListener('mouseenter', () => hi(+r.dataset.i, true));
+    r.addEventListener('mouseleave', () => hi(+r.dataset.i, false));
+  });
+  groups.forEach(g => {
+    g.addEventListener('mouseenter', () => hi(+g.dataset.i, true));
+    g.addEventListener('mouseleave', () => hi(+g.dataset.i, false));
+  });
+})();
+function openPlan(){ overlay.classList.add('open'); document.body.style.overflow = 'hidden'; }
+function closePlan(){ overlay.classList.remove('open'); document.body.style.overflow = ''; }
+document.getElementById('planClose').addEventListener('click', closePlan);
+
+/* skip link + overlay back */
+document.getElementById('skipLink').addEventListener('click', () => document.getElementById('layouts').scrollIntoView({ behavior: 'smooth' }));
+document.getElementById('planBack').addEventListener('click', closePlan);
+
+/* layout sheet: the reference's home-detail page, adapted to a GNP layout */
+const sheet = document.getElementById('sheet');
+const sheetSvg = document.getElementById('sheetSvg');
+function drawSheet(i){
+  const NS = 'http://www.w3.org/2000/svg';
+  sheetSvg.innerHTML = '';
+  const el = (t, at, txt) => { const e = document.createElementNS(NS, t); for (const k in at) e.setAttribute(k, at[k]); if (txt) e.textContent = txt; sheetSvg.appendChild(e); return e; };
+  el('rect', { x: 8, y: 8, width: 744, height: 464, fill: 'none', stroke: '#182032', 'stroke-width': 1.4 });
+  el('line', { x1: 30, y1: 330, x2: 730, y2: 330, stroke: '#182032', 'stroke-width': 14 });
+  el('line', { x1: 250, y1: 40, x2: 250, y2: 452, stroke: '#182032', 'stroke-width': 10 });
+  el('line', { x1: 480, y1: 40, x2: 480, y2: 452, stroke: '#182032', 'stroke-width': 10 });
+  let n = 1;
+  for (let r = 0; r < 2; r++) for (let c = 0; c < 8; c++){
+    if (c === 2 || c === 5) continue;
+    const x = 42 + c * 86, y = r === 0 ? 60 : 352;
+    el('rect', { x, y, width: 78, height: r === 0 ? 250 : 92, fill: 'rgba(90,124,168,.10)', stroke: '#182032', 'stroke-width': 1 });
+    el('text', { x: x + 8, y: y + 22, 'font-size': 11, fill: '#182032', 'font-family': 'Space Grotesk,sans-serif' }, String(n++).padStart(2, '0'));
+  }
+  el('text', { x: 380, y: 352, 'font-size': 9, fill: '#5a6478', 'text-anchor': 'middle', 'letter-spacing': 2 }, "30'-0\" WIDE ROAD");
+  el('circle', { cx: 706, cy: 36, r: 14, fill: 'none', stroke: '#182032', 'stroke-width': 1.2 });
+  el('line', { x1: 706, y1: 46, x2: 706, y2: 28, stroke: '#182032', 'stroke-width': 1.6 });
+  el('text', { x: 706, y: 24, 'font-size': 10, fill: '#182032', 'text-anchor': 'middle' }, 'N');
+  el('text', { x: 30, y: 456, 'font-size': 9, fill: '#5a6478', 'letter-spacing': 2 }, 'INDICATIVE PLOT PLAN · NOT TO SCALE · THE REGISTERED LAYOUT PLAN GOVERNS');
+}
+function openSheet(i){
+  pickLayout(i);
+  const p = PROJECTS[i];
+  document.getElementById('shName').textContent = p.name;
+  document.getElementById('shSpec').textContent = 'Plots · ' + p.area + ' · Layout ' + NN(i);
+  document.getElementById('shPrice').textContent = p.price;
+  document.getElementById('shAppr').textContent = p.appr;
+  document.getElementById('shLegend').textContent = 'Layout ' + NN(i) + ' · ' + p.price + ' / sq yd';
+  document.getElementById('shBack').textContent = '← Back to layout ' + NN(i);
+  document.getElementById('shRera').textContent = 'Approvals: ' + p.appr + '. Plot premiums per the current price schedule.';
+  document.getElementById('shNote').textContent = 'Every plot in ' + p.name + ' is walked with you before you decide, documents in hand.';
+  drawSheet(i);
+  doWipe(() => { sheet.classList.add('open'); document.body.style.overflow = 'hidden'; });
+  if (!REDUCE) gsap.fromTo('#planCard', { rotate: -2.4, scale: .985 }, { rotate: -1.4, scale: 1.01, duration: 7, ease: 'sine.inOut', delay: .6 });
+}
+function closeSheet(){ sheet.classList.remove('open'); document.body.style.overflow = ''; }
+document.getElementById('shBack').addEventListener('click', () => doWipe(closeSheet));
+document.getElementById('shPlan').addEventListener('click', () => {
+  const svg = sheetSvg.outerHTML.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ');
+  const blob = new Blob([svg], { type: 'image/svg+xml' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'gruha-nirman-layout-' + NN(current) + '.svg';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+});
+
+/* background music: royalty-free lounge, muted until the visitor opts in */
+const bgm = document.getElementById('bgm'), soundBtn = document.getElementById('sound');
+soundBtn.addEventListener('click', () => {
+  if (bgm.paused) { bgm.volume = 0; bgm.play().then(() => gsap.to(bgm, { volume: .55, duration: 1.2 })).catch(() => {}); soundBtn.textContent = 'Sound · On'; }
+  else { gsap.to(bgm, { volume: 0, duration: .6, onComplete: () => bgm.pause() }); soundBtn.textContent = 'Sound · Off'; }
+});
+
+// Auto-scroll: slow steady scroll; tap again or any wheel/touch/key stops it.
+const asBtn = document.getElementById('autoscroll');
+const asPlay = document.getElementById('asPlay'), asPause = document.getElementById('asPause');
+let asOn = false, asId = 0, asPrevBehavior = '';
+function asStop() {
+  if (!asOn) return;
+  asOn = false;
+  cancelAnimationFrame(asId);
+  document.documentElement.style.scrollBehavior = asPrevBehavior;
+  asPlay.style.display = ''; asPause.style.display = 'none';
+  asBtn.classList.remove('on');
+}
+function asStep() {
+  if (!asOn) return;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  if (window.scrollY >= max - 2) { asStop(); return; }
+  window.scrollTo(0, window.scrollY + 0.7);
+  asId = requestAnimationFrame(asStep);
+}
+asBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  if (asOn) { asStop(); return; }
+  asOn = true;
+  asPrevBehavior = document.documentElement.style.scrollBehavior;
+  document.documentElement.style.scrollBehavior = 'auto';
+  asPlay.style.display = 'none'; asPause.style.display = '';
+  asBtn.classList.add('on');
+  asId = requestAnimationFrame(asStep);
+});
+window.addEventListener('wheel', asStop, { passive: true });
+window.addEventListener('touchstart', (e) => { if (!asBtn.contains(e.target)) asStop(); }, { passive: true });
+window.addEventListener('keydown', asStop);
+
+/* every section is a pinned stage: scroll drives frames, camera and light */
+if (!REDUCE) {
+ScrollTrigger.create({ trigger: '#layouts', start: 'top top', end: 'bottom bottom', scrub: .4,
+  onUpdate: st => {
+    const p = st.progress;
+    const idx = Math.min(PROJECTS.length - 1, Math.floor(p * PROJECTS.length));
+    if (idx !== current) pickLayout(idx);
+    pickerSeq.setProgress(p);
+    pickerSeq.c.style.filter = `brightness(${(1 - p * .35).toFixed(3)}) saturate(${(1 + p * .25).toFixed(3)})`;
+    const wide = window.innerWidth > 820;
+    document.querySelector('#layouts .panel').style.transform = (wide ? 'translateY(-50%) ' : '') + `rotateY(${((p - .5) * 5).toFixed(2)}deg)`;
+    markersEl.style.transform = `translateY(${((p - .5) * -26).toFixed(1)}px)`;
+  } });
+
+ScrollTrigger.create({ trigger: '#plots', start: 'top top', end: 'bottom bottom', scrub: .4,
+  onUpdate: st => { if (st.isActive || st.progress > 0) { applyTime(st.progress * 3); } } });
+gsap.fromTo('#plots .panel', { rotateY: -14, x: -70, opacity: 0 }, { rotateY: 0, x: 0, opacity: 1, duration: .9, ease: 'power3.out',
+  scrollTrigger: { trigger: '#plots', start: 'top 55%', toggleActions: 'play none none reverse' } });
+
+gsap.fromTo('.acell', { opacity: 0, y: 70, rotateX: -10 }, { opacity: 1, y: 0, rotateX: 0, stagger: .1, ease: 'none',
+  scrollTrigger: { trigger: '#amenities', start: 'top top', end: 'bottom bottom', scrub: .4 } });
+
+ScrollTrigger.create({ trigger: '#build', start: 'top top', end: 'bottom bottom', scrub: .4,
+  onUpdate: st => buildSeq.setProgress(st.progress) });
+}
+/* Visit reveal. On phones #visit is auto-height with no 200vh of scroll room, so a top-top/bottom-bottom
+   trigger collapses to start == end: progress sat at 0 through the whole entry and the text stayed at 25%
+   opacity. Below 821px the same reveal now plays once on entry, so it always finishes. */
+const visitMM = gsap.matchMedia();
+if (!REDUCE) visitMM.add('(min-width: 821px)', () => {
+  ScrollTrigger.create({ trigger: '#visit', start: 'top top', end: 'bottom bottom', scrub: .4,
+    onUpdate: st => visitSeq.setProgress(st.progress) });
+  gsap.fromTo('#visit .inner', { scale: .9, opacity: .25 }, { scale: 1, opacity: 1, ease: 'none',
+    scrollTrigger: { trigger: '#visit', start: 'top top', end: 'bottom bottom', scrub: .4 } });
+  gsap.fromTo('#visit .stickywrap', { opacity: .3, scale: 1.04 }, { opacity: 1, scale: 1, ease: 'none',
+    scrollTrigger: { trigger: '#visit', start: 'top bottom', end: 'top 35%', scrub: .4 } });
+});
+if (!REDUCE) visitMM.add('(max-width: 820px)', () => {
+  gsap.fromTo('#visit .inner', { scale: .9, opacity: .25 }, { scale: 1, opacity: 1, duration: .55, ease: 'power2.out',
+    scrollTrigger: { trigger: '#visit', start: 'top 90%', once: true } });
+  gsap.fromTo('#visit .stickywrap', { opacity: .3, scale: 1.04 }, { opacity: 1, scale: 1, duration: .55, ease: 'power2.out',
+    scrollTrigger: { trigger: '#visit', start: 'top 98%', once: true } });
+});
+
+/* pinned stages dissolve into each other instead of hard-cutting */
+if (!REDUCE) ['#layouts', '#plots', '#location', '#amenities', '#build'].forEach(id => {
+  gsap.fromTo(id + ' .stickywrap', { opacity: .3, scale: 1.04 }, { opacity: 1, scale: 1, ease: 'none',
+    scrollTrigger: { trigger: id, start: 'top bottom', end: 'top 35%', scrub: .4 } });
+});
+
+/* location list */
+const locList = document.getElementById('locList');
+PROJECTS.forEach((p, i) => {
+  const r = document.createElement('div');
+  r.className = 'locrow';
+  r.innerHTML = '<span class="no">' + NN(i) + '</span><div><div class="ln">' + p.name + '</div><div class="la">' + p.area + ' · ' + p.appr + '</div></div><div class="lp">' + p.price + ' / sq yd<small>+₹200 N · E · corner</small></div>';
+  r.addEventListener('click', () => openDetail(i));
+  locList.appendChild(r);
+});
+if (!REDUCE) gsap.fromTo('.locrow', { opacity: 0, y: 90, rotateX: -14 }, { opacity: 1, y: 0, rotateX: 0, stagger: .12, ease: 'none',
+  scrollTrigger: { trigger: '#location', start: 'top top', end: 'bottom bottom', scrub: .4 } });
+
+/* films: lazy-load and play in view */
+(function(){
+  const cards=[...document.querySelectorAll('.fcard')];
+  const canHover=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const HLS_LIB='https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';
+  let libP=null, active=null, hoverT=0;
+  function lib(){
+    if(!libP) libP=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=HLS_LIB; s.onload=res; s.onerror=rej; document.head.appendChild(s); });
+    return libP;
+  }
+  /* the still comes in as the section approaches; nothing else is fetched until hover or tap */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    const v=e.target.querySelector('video');
+    if(e.isIntersecting && v && v.dataset.poster && !v.poster) v.poster=v.dataset.poster;
+  }),{rootMargin:'200px'});
+
+  function mount(v,master){
+    const h=new Hls({ startLevel:0, maxBufferLength:4, maxMaxBufferLength:8, enableWorker:true });
+    v._hls=h;
+    h.on(Hls.Events.ERROR,(e,data)=>{ if(data.fatal){ h.destroy(); v._hls=null; v.src=v.dataset.src; v.play().catch(()=>{}); } });
+    h.loadSource(master); h.attachMedia(v);
+    h.on(Hls.Events.MANIFEST_PARSED,()=>v.play().catch(()=>{}));
+  }
+  function play(v,master){
+    if(v.canPlayType('application/vnd.apple.mpegurl')){ v.src=master; v.play().catch(()=>{}); return; }
+    if(window.Hls && window.Hls.isSupported()){ mount(v,master); return; }
+    lib().then(()=>{ if(window.Hls && window.Hls.isSupported()) mount(v,master); else { v.src=v.dataset.src; v.play().catch(()=>{}); } })
+         .catch(()=>{ v.src=v.dataset.src; v.play().catch(()=>{}); });
+  }
+  function stop(v,card){
+    if(!v) return;
+    card.classList.remove('playing');
+    if(v._hls){ v._hls.destroy(); v._hls=null; }
+    v.pause(); v.removeAttribute('src'); v.load();
+  }
+  function start(v,card){
+    if(active && active.v!==v) stop(active.v,active.card);
+    active={v,card}; card.classList.add('playing');
+    if(v.dataset.hls) play(v,v.dataset.hls);
+    else { v.src=v.dataset.src; v.play().catch(()=>{}); }
+  }
+
+  cards.forEach(card=>{
+    const v=card.querySelector('video');
+    if(!v) return;
+    io.observe(card);
+    card.addEventListener('click',()=>{
+      if(canHover) return;
+      if(v.paused) start(v,card); else { stop(v,card); active=null; }
+    });
+    if(canHover){
+      let hovered=false;
+      card.addEventListener('mouseenter',()=>{
+        hovered=true; clearTimeout(hoverT);
+        hoverT=setTimeout(()=>{ if(hovered) start(v,card); },350);
+      });
+      card.addEventListener('mouseleave',()=>{
+        hovered=false; clearTimeout(hoverT);
+        if(active && active.v===v){ stop(v,card); active=null; }
+      });
+    }
+  });
+})();
+
+/* contact form: hand off to WhatsApp or email with the message prefilled */
+(function(){
+  const val=id=>document.getElementById(id).value.trim();
+  const body=()=>{ const n=val('cfName'),p=val('cfPhone'),m=val('cfMsg');
+    return 'Hi Gruha Nirman,'+(n?' I am '+n+'.':'')+(p?' My number: '+p+'.':'')+(m?' '+m:' I would like to book a site visit.'); };
+  document.getElementById('cfSend').addEventListener('click',()=>{
+    window.open('https://wa.me/919704955988?text='+encodeURIComponent(body()),'_blank','noopener'); });
+  document.getElementById('cfMail').addEventListener('click',()=>{
+    location.href='mailto:gruhanirmanprojects@gmail.com?subject='+encodeURIComponent('Site visit enquiry')+'&body='+encodeURIComponent(body()); });
+})();
+
+/* 3D scroll touches: amenity cells, stats and film cards rise out of the page */
+if (!REDUCE) {
+gsap.fromTo('.acell',{rotateX:22,y:44,opacity:0,transformOrigin:'50% 100%'},
+  {rotateX:0,y:0,opacity:1,duration:.9,stagger:.12,ease:'power3.out',
+   scrollTrigger:{trigger:'#amenities',start:'top 68%',once:true}});
+gsap.fromTo('.statgrid .stat',{rotateY:-18,z:-50,opacity:0,transformOrigin:'50% 50%'},
+  {rotateY:0,z:0,opacity:1,duration:.9,stagger:.1,ease:'power3.out',
+   scrollTrigger:{trigger:'#stats',start:'top 70%',once:true}});
+gsap.fromTo('.fcard',{rotateX:14,y:60,opacity:0,transformOrigin:'50% 100%'},
+  {rotateX:0,y:0,opacity:1,duration:1,stagger:.14,ease:'power3.out',
+   scrollTrigger:{trigger:'#films',start:'top 70%',once:true}});
+gsap.fromTo('#locList',{rotateX:8,transformOrigin:'50% 0%'},{rotateX:0,ease:'none',
+  scrollTrigger:{trigger:'#location',start:'top 60%',end:'bottom 80%',scrub:.5}});
+}
+
+
+/* ===== v13: the layout walkthrough ===== */
+/* ===== v13: the layout walkthrough, build stages, chrome fixes ===== */
+var NS='http://www.w3.org/2000/svg';
+
+/* ---------- 1. what each layout actually is, in an agent's words ---------- */
+var STORY = {
+  airport:{ acres:26, open:63, openNote:'The east-facing 200s are nearly gone; the 300s are the easiest to get.',
+    mix:[[150,78],[167,54],[200,48],[250,22],[300,12]], face:{e:92,n:74,corner:22}, roads:[40,30,24],
+    hook:'Closest to the airport road, and it shows when you turn in: flat, levelled, pegs already in the ground.',
+    entrance:'The entrance arch and gate are on the highway side.',
+    park:'A 1.4 acre park sits dead centre, so no plot is more than two rows from it.',
+    inside:'Community hall beside the park, water tank on the high corner, temple at the far end.',
+    suits:'It suits a first plot, and a build three to five years out.' },
+  hp3:{ acres:18, open:41, openNote:'The highway-facing front row is the first to go; the rows behind it still have every size.',
+    mix:[[167,52],[200,60],[250,32],[300,12]], face:{e:58,n:44,corner:16}, roads:[30,24,20],
+    hook:'It sits right on the highway, so the front row is kept for shops and the rest stays quiet behind it.',
+    entrance:'The gate opens straight off the highway, with the front row kept for shops.',
+    park:'The park is one row behind the commercial front, so the noise stays out in front.',
+    inside:'Water tank at the rear corner, temple at the far end, and no clubhouse in this one.',
+    suits:'It suits someone who wants a plot that can also earn from the front row.' },
+  gc1:{ acres:22, open:27, openNote:'Only the 300s and a handful of corners are left.',
+    mix:[[167,40],[200,66],[250,52],[300,24]], face:{e:70,n:62,corner:18}, roads:[30,24,20],
+    hook:'This is the one people ask for by name. Gated, roads finished, and the park already planted.',
+    entrance:'Gated entrance with a guard room, off the Pandalapaka main road.',
+    park:'A 1.8 acre park in the middle, with a jogging loop around it.',
+    inside:'Clubhouse at the entrance, play area beside the park, water tank behind the last row.',
+    suits:'It suits someone who wants to start building this year, on a finished road.' },
+  gc2:{ acres:15, open:74, openNote:'Most of this phase is still open, which is why it is worth asking about the 200s here.',
+    mix:[[150,30],[200,48],[250,28],[300,12]], face:{e:44,n:38,corner:10}, roads:[30,24,20],
+    hook:'The second phase next door, same approvals and same roads, and it is the emptier of the two.',
+    entrance:'It shares the gate and the approach road with phase one.',
+    park:'The park is on the eastern edge, so the morning light lands on it first.',
+    inside:'Play area next to the park, water tank on the north corner, no clubhouse of its own, phase one has that.',
+    suits:'It suits someone who wants the phase one address at the same rate, with more choice.' },
+  river:{ acres:12, open:18, openNote:'The back row with the view is almost gone; the middle rows are open.',
+    mix:[[200,36],[250,34],[300,26]], face:{e:34,n:26,corner:9}, roads:[30,24,20],
+    hook:'This one has the water. The last row looks straight down to the river, and that is what you are paying for.',
+    entrance:'The gate is on the Chittivalasa road, and the land falls away to the river behind it.',
+    park:'A small park near the gate, because the view at the back is the real open space.',
+    inside:'Clubhouse at the front, water tank mid-layout, and the last row left open to the water.',
+    suits:'It suits someone buying for the view and holding it, not building next year.' },
+  ananda:{ acres:9, open:12, openNote:'Twelve plots left, and they are all 250s and 300s.',
+    mix:[[200,28],[250,26],[300,20]], face:{e:30,n:24,corner:8}, roads:[30,24,20],
+    hook:'Closest to the city on this list. Small, gated, and inside the Anandapuram growth corridor.',
+    entrance:'Gated entrance off the Anandapuram main road, a short drive from the highway.',
+    park:'A central park, small, because the layout itself is only nine acres.',
+    inside:'Community hall at the entrance, water tank on the rear corner, no temple inside.',
+    suits:'It suits someone who wants to be inside the city and build soon.' },
+  punyagiri:{ acres:34, open:112, openNote:'Every size is open here, including the 150s.',
+    mix:[[150,96],[167,62],[200,58],[250,34],[300,18]], face:{e:104,n:88,corner:26}, roads:[40,30,24],
+    hook:'The big one. Thirty four acres, and the only township here with land kept aside for a school and a market.',
+    entrance:'One main gate, with a second service gate on the school and market side.',
+    park:'A two acre park at the centre of the township.',
+    inside:'Land kept aside for a school and a market, temple near the gate, water tank and a community hall.',
+    suits:'It suits a long hold and the lowest entry on this list.' }
+};
+PROJECTS.forEach(function(p){ p.story = STORY[p.id]; });
+
+function inr(n){ return '₹' + n.toLocaleString('en-IN'); }
+function mixTotal(s){ return s.mix.reduce(function(a,m){ return a+m[1]; },0); }
+function sizes(s){ return s.mix.map(function(m){ return m[0]; }); }
+function bigGroup(s){ return s.mix.slice().sort(function(a,b){ return b[1]-a[1]; })[0]; }
+
+function stepsFor(p){
+  var s=p.story, rate=parseInt(p.price.replace(/[^0-9]/g,''),10);
+  var sz=sizes(s), total=mixTotal(s), mn=Math.min.apply(null,sz), mx=Math.max.apply(null,sz), big=bigGroup(s);
+  var list = sz.length>2 ? sz.slice(0,-1).join(', ')+' and '+sz[sz.length-1] : sz.join(' and ');
+  return [
+    {k:'The ground', h:p.name+', '+p.area, t:s.hook+' '+s.acres+' acres, '+total+' plots, one gate in and out.', f:'ground'},
+    {k:'The plots', h:mn+' to '+mx+' sq yd', t:'The mix runs '+list+' square yards. The '+big[0]+'s are the biggest group, '+big[1]+' plots. The small ones go first, they always do.', f:'plots'},
+    {k:'Which way they face', h:'North, east and corners', t:s.face.e+' plots face east, '+s.face.n+' face north, and '+s.face.corner+' are corners. North, east and corner carry ₹200 a square yard over the base rate.', f:'facing'},
+    {k:'The roads', h:s.roads[0]+' ft spine road', t:'The road in from the highway is '+s.roads[0]+' feet wide. Inside, the roads between blocks are '+s.roads[1]+' and the cross lanes '+s.roads[2]+'. A '+s.roads[0]+' foot road takes two cars and a lorry without anyone reversing.', f:'roads'},
+    {k:'What sits where', h:'Park in the middle', t:s.entrance+' '+s.park+' '+s.inside, f:'inside'},
+    {k:'How much is open', h:s.open+' of '+total+' open', t:s.open+' plots are unsold this week. '+s.openNote+' Availability moves weekly, so confirm before you drive out.', f:'open'},
+    {k:'The money', h:p.price+' a square yard', t:'A 200 square yard plot works out to '+inr(rate*200)+'. Add ₹200 a yard if it faces north or east, or sits on a corner. Registration and development charges sit on top, and that sheet comes to you in writing.', f:'price'},
+    {k:'Papers, and who it suits', h:p.appr, t:'Approvals: '+p.appr+'. '+s.suits+' Ask for the RERA number to be quoted in the agreement.', f:'appr'}
+  ];
+}
+
+/* ---------- 2. the picker panel explains the layout it is showing ---------- */
+(function(){
+  var area=document.getElementById('pkArea'); if(!area) return;
+  var why=document.createElement('div'); why.id='pkWhy';
+  area.insertAdjacentElement('afterend', why);
+  var base=pickLayout;
+  pickLayout=function(i){
+    base(i);
+    var p=PROJECTS[i], s=p.story, sz=sizes(s);
+    why.innerHTML = s.hook + ' <b>' + mixTotal(s) + ' plots · ' + Math.min.apply(null,sz) + ' to ' + Math.max.apply(null,sz) + ' sq yd · ' + s.open + ' open</b>';
+  };
+  pickLayout(current||0);
+})();
+
+/* ---------- 3. the detail panel becomes a spoken walkthrough ---------- */
+var wSteps=[], wIdx=0, wTimer=null, wLayout=0;
+function wRender(){
+  var st=wSteps[wIdx]; if(!st) return;
+  document.getElementById('wCount').textContent='Point '+(wIdx+1)+' of '+wSteps.length+' · '+st.k;
+  document.getElementById('wHead').textContent=st.h;
+  document.getElementById('wText').textContent=st.t;
+  var rail=document.getElementById('wRail');
+  Array.prototype.forEach.call(rail.children,function(b,j){ b.className = j===wIdx ? 'on' : (j<wIdx ? 'done' : ''); });
+}
+function wGo(i){ wIdx=Math.max(0,Math.min(wSteps.length-1,i)); wRender(); if(wIdx===wSteps.length-1) wStop(); }
+function wStop(){ if(wTimer) clearInterval(wTimer); wTimer=null; var b=document.getElementById('wPlay'); if(b) b.textContent='Play'; }
+function wPlay(){
+  wStop();
+  if(wIdx>=wSteps.length-1) wIdx=0;
+  wRender();
+  document.getElementById('wPlay').textContent='Pause';
+  wTimer=setInterval(function(){ if(wIdx<wSteps.length-1) wGo(wIdx+1); else wStop(); }, 9500);
+}
+function buildWalk(i){ wLayout=i; wSteps=stepsFor(PROJECTS[i]); wIdx=0; wRender(); wStop(); }
+(function(){
+  var panel=document.querySelector('#plots .panel'); if(!panel) return;
+  var walk=document.createElement('div'); walk.id='walk';
+  walk.innerHTML='<div class="wtop"><span id="wCount">Point 1 of 8</span><span id="wLight"></span></div>'+
+    '<div id="wHead"></div><div id="wText"></div>'+
+    '<div class="wrail" id="wRail"></div>'+
+    '<div class="wbtns"><button id="wPrev" aria-label="Previous point">←</button><button id="wPlay">Play</button><button id="wNext" aria-label="Next point">→</button><button id="wAll">All eight points</button></div>';
+  var tb=panel.querySelector('.timeblock');
+  if(tb) tb.insertAdjacentElement('afterend', walk); else panel.appendChild(walk);
+  var rail=walk.querySelector('#wRail');
+  for(var j=0;j<8;j++){
+    var b=document.createElement('button'); b.dataset.j=j; b.setAttribute('aria-label','Point '+(j+1));
+    b.addEventListener('click',function(){ wStop(); wGo(+this.dataset.j); });
+    rail.appendChild(b);
+  }
+  walk.querySelector('#wPrev').addEventListener('click',function(){ wStop(); wGo(wIdx-1); });
+  walk.querySelector('#wNext').addEventListener('click',function(){ wStop(); wGo(wIdx+1); });
+  walk.querySelector('#wPlay').addEventListener('click',function(){ if(wTimer) wStop(); else wPlay(); });
+  walk.querySelector('#wAll').addEventListener('click',function(){ openSheet(wLayout); });
+
+  if(tb){
+    var row=document.createElement('div'); row.className='wlight';
+    var lab=document.createElement('span'); lab.textContent='Light';
+    var end=document.createElement('span'); end.textContent='Night';
+    var sl=document.getElementById('timeSlider');
+    row.appendChild(lab); if(sl) row.appendChild(sl); row.appendChild(end);
+    walk.appendChild(row);
+    tb.style.display='none';
+    if(sl) sl.addEventListener('input',wStop);
+  }
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) wStop(); }); },{threshold:.15});
+  io.observe(document.getElementById('plots'));
+  var baseOpen=openDetail;
+  openDetail=function(i){ baseOpen(i); buildWalk(i); };
+  buildWalk(current||0);
+})();
+
+/* ---------- 4. the sheet: all eight points beside the plan ---------- */
+function drawPlan(i, focus){
+  var p=PROJECTS[i], s=p.story, svg=document.getElementById('sheetSvg'); if(!svg) return;
+  svg.innerHTML='';
+  var INK='#182032', MUT='#5a6478';
+  function mk(id){ var g=document.createElementNS(NS,'g'); if(id) g.setAttribute('id','rg-'+id); svg.appendChild(g); return g; }
+  function el(par,tag,at,txt){ var e=document.createElementNS(NS,tag); for(var k in at) e.setAttribute(k,at[k]); if(txt!==undefined) e.textContent=txt; par.appendChild(e); return e; }
+  el(svg,'rect',{x:8,y:8,width:744,height:464,fill:'none',stroke:INK,'stroke-width':1.4});
+  var gRoads=mk('roads'), gPlots=mk('plots'), gInside=mk('inside'), gOpen=mk('open'), gFacing=mk('facing'), gPrice=mk('price'), gAppr=mk('appr');
+  el(gRoads,'line',{x1:26,y1:311,x2:734,y2:311,stroke:INK,'stroke-width':16});
+  el(gRoads,'line',{x1:241,y1:96,x2:241,y2:305,stroke:INK,'stroke-width':9});
+  el(gRoads,'line',{x1:453,y1:96,x2:453,y2:305,stroke:INK,'stroke-width':9});
+  el(gRoads,'text',{x:560,y:314,'font-size':7.5,fill:'#f2eee6','text-anchor':'middle','letter-spacing':1.6,'font-family':'Space Grotesk,sans-serif'}, s.roads[0]+"' WIDE ROAD");
+  el(gRoads,'text',{x:150,y:305,'font-size':7,fill:MUT,'text-anchor':'middle','letter-spacing':1.4,'font-family':'Space Grotesk,sans-serif'}, s.roads[1]+"' ROADS");
+  var cols=[34,140,458,564], cw=96, r1=116, r2=206, rh=80, by=340, bh=88, n=1, rects=[];
+  cols.forEach(function(x){
+    [r1,r2].forEach(function(y){
+      el(gPlots,'rect',{x:x,y:y,width:cw,height:rh,fill:'rgba(90,124,168,.10)',stroke:INK,'stroke-width':1});
+      el(gPlots,'text',{x:x+7,y:y+17,'font-size':9,fill:MUT,'font-family':'Space Grotesk,sans-serif'}, String(n++).padStart(2,'0'));
+      rects.push([x,y,cw,rh]);
+    });
+  });
+  for(var c=0;c<4;c++){
+    var x=34+c*118;
+    el(gPlots,'rect',{x:x,y:by,width:96,height:bh,fill:'rgba(90,124,168,.10)',stroke:INK,'stroke-width':1});
+    el(gPlots,'text',{x:x+7,y:by+17,'font-size':9,fill:MUT,'font-family':'Space Grotesk,sans-serif'}, String(n++).padStart(2,'0'));
+    rects.push([x,by,96,bh]);
+  }
+  el(gInside,'rect',{x:250,y:116,width:194,height:170,fill:'rgba(90,140,110,.16)',stroke:'#3f6b52','stroke-width':1});
+  el(gInside,'text',{x:347,y:150,'font-size':9,fill:'#3f6b52','text-anchor':'middle','letter-spacing':2,'font-family':'Space Grotesk,sans-serif'},'PARK');
+  el(gInside,'rect',{x:262,y:216,width:74,height:56,fill:'rgba(200,164,92,.18)',stroke:'#9a7c3e','stroke-width':1});
+  el(gInside,'text',{x:299,y:249,'font-size':7.5,fill:'#7a6231','text-anchor':'middle','letter-spacing':1.4,'font-family':'Space Grotesk,sans-serif'},'CLUB');
+  el(gInside,'rect',{x:508,y:340,width:96,height:88,fill:'rgba(200,164,92,.14)',stroke:'#9a7c3e','stroke-width':1});
+  el(gInside,'text',{x:556,y:388,'font-size':7.5,fill:'#7a6231','text-anchor':'middle','letter-spacing':1.4,'font-family':'Space Grotesk,sans-serif'},'TEMPLE');
+  el(gInside,'rect',{x:626,y:340,width:96,height:88,fill:'rgba(90,124,168,.14)',stroke:INK,'stroke-width':1});
+  el(gInside,'text',{x:674,y:388,'font-size':7.5,fill:MUT,'text-anchor':'middle','letter-spacing':1.4,'font-family':'Space Grotesk,sans-serif'},'TANK');
+  var k=Math.max(1,Math.round(s.open/mixTotal(s)*rects.length));
+  rects.slice(0,k).forEach(function(r){ el(gOpen,'rect',{x:r[0],y:r[1],width:r[2],height:r[3],fill:'rgba(200,164,92,.34)',stroke:'#c8a45c','stroke-width':1.1}); });
+  el(gOpen,'text',{x:34,y:96,'font-size':8,fill:'#8a6f2f','letter-spacing':1.6,'font-family':'Space Grotesk,sans-serif'},'GOLD = OPEN NOW');
+  el(gFacing,'line',{x1:700,y1:196,x2:726,y2:196,stroke:'#2c4a72','stroke-width':1.6});
+  el(gFacing,'path',{d:'M726,196 l-7,-3.6 l0,7.2 z',fill:'#2c4a72'});
+  el(gFacing,'text',{x:713,y:189,'font-size':8,fill:'#2c4a72','text-anchor':'middle','font-family':'Space Grotesk,sans-serif'},'E '+s.face.e);
+  el(gFacing,'line',{x1:700,y1:74,x2:700,y2:100,stroke:'#2c4a72','stroke-width':1.6});
+  el(gFacing,'path',{d:'M700,74 l-3.6,7 l7.2,0 z',fill:'#2c4a72'});
+  el(gFacing,'text',{x:700,y:68,'font-size':8,fill:'#2c4a72','text-anchor':'middle','font-family':'Space Grotesk,sans-serif'},'N '+s.face.n);
+  el(gPrice,'rect',{x:34,y:438,width:150,height:26,fill:INK});
+  el(gPrice,'text',{x:44,y:455,'font-size':11,fill:'#f2eee6','font-family':'Space Grotesk,sans-serif'}, p.price+' / SQ YD');
+  var appr=p.appr.split(' · ');
+  el(gAppr,'text',{x:734,y:22,'font-size':7.5,fill:INK,'text-anchor':'end','letter-spacing':1.6,'font-family':'Space Grotesk,sans-serif'},'GRUHA NIRMAN · LAYOUT '+NN(i));
+  el(gAppr,'text',{x:734,y:34,'font-size':7.5,fill:MUT,'text-anchor':'end','letter-spacing':1.2,'font-family':'Space Grotesk,sans-serif'}, appr[0]||'');
+  el(gAppr,'text',{x:734,y:45,'font-size':7.5,fill:MUT,'text-anchor':'end','letter-spacing':1.2,'font-family':'Space Grotesk,sans-serif'}, appr[1]||'');
+  var groups=[['plots',gPlots],['open',gOpen],['roads',gRoads],['inside',gInside],['facing',gFacing],['price',gPrice],['appr',gAppr]];
+  groups.forEach(function(g){
+    var on = !focus || focus==='ground' || g[0]===focus || (focus==='plots' && g[0]==='open');
+    g[1].style.opacity = on ? 1 : .12;
+  });
+}
+drawSheet=function(i){ drawPlan(i,null); };
+var _openSheet=openSheet;
+openSheet=function(i){
+  _openSheet(i);
+  var st=stepsFor(PROJECTS[i]);
+  var box=document.getElementById('shPoints');
+  if(!box){
+    box=document.createElement('div'); box.id='shPoints'; box.className='points';
+    document.getElementById('shSpec').insertAdjacentElement('afterend',box);
+  }
+  box.innerHTML='';
+  st.forEach(function(s,j){
+    var d=document.createElement('div');
+    d.className='pt'+(j===0?' on':''); d.dataset.j=j;
+    d.innerHTML='<div class="pn2">'+String(j+1).padStart(2,'0')+'</div><div><div class="ph">'+s.h+'</div><div class="pb">'+s.t+'</div></div>';
+    d.addEventListener('click',function(){ selectPoint(+this.dataset.j); });
+    box.appendChild(d);
+  });
+  ['shPrice','shAppr'].forEach(function(id){
+    var e=document.getElementById(id); if(!e||e.dataset.hid) return;
+    e.dataset.hid='1';
+    var pv=e.previousElementSibling; if(pv&&/price|approval/i.test(pv.textContent)) pv.style.display='none';
+    e.style.display='none';
+    var nx=e.nextElementSibling; if(nx&&nx.classList&&nx.classList.contains('unit')) nx.style.display='none';
+  });
+  selectPoint(0);
+  function selectPoint(j){
+    Array.prototype.forEach.call(box.children,function(c,ci){ c.classList.toggle('on',ci===j); });
+    drawPlan(i,st[j].f);
+  }
+};
+
+/* ---------- 5. the build stage: floor by floor, and what it means ---------- */
+var BSTAGES=[
+  {n:'Where this tower is', h:'Past the slabs, at the skyline', t:'The frame is cast to the terrace and the facade is closed. What you are watching is the last stretch: cranes still working, floors being finished inside.', m:'For a buyer: you are not buying off a drawing. The floors exist, so you can stand in the flat you are being sold.'},
+  {n:'Floor by floor', h:'Every floor is a cast slab', t:'Each floor plate is reinforced concrete, cast and cured before the next one went up on it. The columns at the edges are the frame doing the work, not decoration.', m:'For a buyer: ask for the slab to slab height and the floor plate size. Those two numbers decide how the flat actually lives.'},
+  {n:'Floor by floor', h:'The facade is closed', t:'Glazing and windows are in, so the flats are weather-tight. From here internal work can run through the monsoon without the finishes taking damage.', m:'For a buyer: a closed facade means the finishes you are paying for are not sitting out in the rain.'},
+  {n:'Still on site', h:'The cranes come down last', t:'Tower cranes stand until the lift, the terrace and the common areas are in, because material is still going up. When they come down, the heavy work is done.', m:'For a buyer: a crane on site is a schedule you can read. Ask when it comes down and hold the builder to that date.'},
+  {n:'What is left inside', h:'Lift, staircase, water, power', t:'Lift, staircase, power backup, water and the final coat. None of it is structural, and all of it is what you notice in the first week of living there.', m:'For a buyer: visit at this stage and check the lift, the water pressure on your own floor and the staircase width. Those are the things that cannot be fixed later.'},
+  {n:'Then handover', h:'Terrace, papers, keys', t:'Terrace and parapet finished, common areas cleaned up, completion certificate in hand, then the keys go to the families.', m:'For a buyer: on handover day, take the completion certificate, the occupancy papers and the terrace drainage check with you.'}
+];
+(function(){
+  var sec=document.getElementById('build'); if(!sec) return;
+  var sub=sec.querySelector('.bsub'); if(!sub) return;
+  sub.textContent='Gruha Nirman builds as well as plots. Here is a tower at the skyline, and what is left to finish.';
+  var box=document.createElement('div'); box.id='bstage';
+  box.innerHTML='<div class="bn" id="bNo"></div><div class="bh" id="bHead"></div><div class="bt" id="bText"></div><div class="bm" id="bMean"></div>';
+  sub.insertAdjacentElement('afterend',box);
+  var rail=document.createElement('div'); rail.id='brail';
+  BSTAGES.forEach(function(){ rail.appendChild(document.createElement('i')); });
+  box.insertAdjacentElement('afterend',rail);
+  var note=document.createElement('div'); note.id='bnote';
+  note.textContent='The stage shown is confirmed on the ground at the site visit. Ask for the current stage in writing before you book.';
+  rail.insertAdjacentElement('afterend',note);
+  var last=-1;
+  function show(j){
+    if(j===last) return; last=j;
+    var s=BSTAGES[j];
+    document.getElementById('bNo').textContent=s.n;
+    document.getElementById('bHead').textContent=s.h;
+    document.getElementById('bText').textContent=s.t;
+    document.getElementById('bMean').textContent=s.m;
+    Array.prototype.forEach.call(rail.children,function(c,ci){ c.className = ci===j ? 'on' : ''; });
+  }
+  show(0);
+  if (REDUCE) {
+    /* no scrub to step through the stages, so every stage is simply on the page */
+    var all=document.createElement('div'); all.id='ball';
+    BSTAGES.forEach(function(s){
+      var d=document.createElement('div'); d.className='bstageitem';
+      d.innerHTML='<div class="bn">'+s.n+'</div><div class="bh">'+s.h+'</div><div class="bt">'+s.t+'</div><div class="bm">'+s.m+'</div>';
+      all.appendChild(d);
+    });
+    box.parentNode.insertBefore(all,box);
+    box.style.display='none'; rail.style.display='none';
+  } else {
+  ScrollTrigger.create({ trigger:'#build', start:'top top', end:'bottom bottom', scrub:.4,
+    onUpdate:function(st){ show(Math.min(BSTAGES.length-1, Math.floor(st.progress*BSTAGES.length))); } });
+  }
+})();
+
+/* ---------- 6. chrome: button row, footer, credit strip, music ---------- */
+(function(){
+  var dtAll=document.getElementById('dtAll'), dtVisit=document.getElementById('dtVisit');
+  if(dtAll&&dtVisit&&dtAll.parentNode===dtVisit.parentNode){
+    var row=document.createElement('div'); row.className='btnrow';
+    dtAll.parentNode.insertBefore(row,dtAll);
+    row.appendChild(dtAll); row.appendChild(dtVisit);
+  }
+})();
+(function(){
+  var bgm=document.getElementById('bgm');
+  if(bgm){ bgm.setAttribute('src','assets/loop.mp3'); }
+  var credit=document.getElementById('credit'); if(credit) credit.remove();
+  var ft=document.querySelector('footer'); if(!ft) return;
+  Array.prototype.forEach.call(ft.querySelectorAll('p'),function(p){ if(/ai[- ]generated/i.test(p.textContent)) p.remove(); });
+  var kids=ft.children;
+  if(kids.length>=2){
+    kids[0].classList.add('fleft');
+    var nm=kids[0].querySelector('p.serif'); if(nm) nm.classList.add('fname');
+    kids[1].classList.add('fright');
+    kids[1].removeAttribute('style');
+    kids[1].innerHTML='<p><a href="tel:+919704955988">97049 55988</a><br><a href="mailto:gruhanirmanprojects@gmail.com">gruhanirmanprojects@gmail.com</a></p>'+
+      '<p><a href="https://wa.me/919704955988?text=Hi%20Gruha%20Nirman%2C%20I%27d%20like%20to%20book%20a%20site%20visit.">Book a visit on WhatsApp</a></p>'+
+      '<p style="opacity:.6;font-size:10px;letter-spacing:.1em;text-transform:uppercase">VMRDA approval and RERA number are listed on every layout</p>';
+  }
+})();
+
+/* ---------- 7. a sharper draw for the build film ---------- */
+(function(){
+  var s=document.createElementNS(NS,'svg');
+  s.setAttribute('width','0'); s.setAttribute('height','0'); s.setAttribute('aria-hidden','true');
+  s.style.position='absolute'; s.style.pointerEvents='none';
+  s.innerHTML='<defs><filter id="gnSharpen" x="0" y="0" width="100%" height="100%"><feConvolveMatrix order="3" preserveAlpha="true" kernelMatrix="0 -0.42 0 -0.42 2.68 -0.42 0 -0.42 0"/></filter></defs>';
+  document.body.appendChild(s);
+})();
+
+});
+</script>
+</body>
+</html>

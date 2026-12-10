@@ -1204,12 +1204,13 @@ gsap.fromTo('.locrow', { opacity: 0, y: 90, rotateX: -14 }, { opacity: 1, y: 0, 
       if(v.paused) start(v,card); else { stop(v,card); active=null; }
     });
     if(canHover){
+      let hovered=false;
       card.addEventListener('mouseenter',()=>{
-        clearTimeout(hoverT);
-        hoverT=setTimeout(()=>{ if(card.matches(':hover')) start(v,card); },350);
+        hovered=true; clearTimeout(hoverT);
+        hoverT=setTimeout(()=>{ if(hovered) start(v,card); },350);
       });
       card.addEventListener('mouseleave',()=>{
-        clearTimeout(hoverT);
+        hovered=false; clearTimeout(hoverT);
         if(active && active.v===v){ stop(v,card); active=null; }
       });
     }

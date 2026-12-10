@@ -29,7 +29,13 @@
   #nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:90;width:min(1160px,94vw);
     display:flex;align-items:center;justify-content:space-between;gap:16px;
     background:rgba(12,14,19,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    border:1px solid var(--line);border-radius:999px;padding:10px 18px;opacity:0}
+    border:1px solid var(--line);border-radius:999px;padding:10px 18px}
+  /* The nav is visible with no JavaScript, so a crawler or a visitor on a slow line always has it.
+     The intro only hides it while the script that runs it is alive (html.js-nav, set in the head),
+     and the failsafe puts it back on its own if that script never gets there: a blocked CDN, an
+     error before the intro, an old browser. */
+  html.js-nav #nav{opacity:0;animation:navFailsafe 0s linear 3s forwards}
+  @keyframes navFailsafe{to{opacity:1}}
   #nav .links{display:flex;gap:22px}
   #nav .links a{color:var(--bone);text-decoration:none;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;opacity:.75;transition:opacity .25s}
   #nav .links a:hover{opacity:1;color:var(--gold)}
@@ -449,7 +455,7 @@ footer .fright a:hover{color:var(--gold)}
 
 /* 6. and a still page: the pinned stages become ordinary blocks, nothing scrubs */
 html.reduced{scroll-behavior:auto}
-html.reduced #nav{opacity:1}
+html.reduced #nav{opacity:1;animation:none}
 html.reduced #hero{height:auto}
 html.reduced #heroSticky{position:relative;height:auto;min-height:100svh;display:flex;flex-direction:column;
   align-items:center;justify-content:center;padding:112px 0 64px}
@@ -482,7 +488,17 @@ html.reduced .bstageitem .bn{font-size:9px;letter-spacing:.22em;text-transform:u
 html.reduced .bstageitem .bh{font-family:'Cormorant Garamond',serif;font-size:21px;line-height:1.14;margin:6px 0 5px;font-weight:400}
 html.reduced .bstageitem .bt{font-size:12.5px;line-height:1.6;font-weight:300;opacity:.9}
 html.reduced .bstageitem .bm{font-size:11.5px;line-height:1.58;margin-top:8px;opacity:.8;font-style:italic;font-family:'Cormorant Garamond',serif}
+
+/* 7. the small print on the layouts panel sits on its own plate. The glass panel is translucent,
+      so the photograph ran straight under these two lines: on the bright frames the approvals line
+      measured 2.85:1 and the footnote 1.78:1. A lighter colour alone would not fix it, because a
+      light grey over a bright wall still fails, so both now sit on a near-solid backing. */
+#layouts .panel .legal{margin:2px -12px 0;padding:12px 12px 10px;border-radius:12px;
+  background:rgba(7,9,13,.9);border-top:1px solid rgba(236,231,221,.18)}
+#layouts .panel .legal .approvals{margin:0 0 7px;padding-top:0;border-top:0;opacity:1;color:#d7d1c4}
+#layouts .panel .legal .foot{margin:0;opacity:1;color:#e9e4d9}
 </style>
+<script>document.documentElement.classList.add('js-nav');</script>
 </head>
 <body>
 
@@ -584,8 +600,10 @@ html.reduced .bstageitem .bm{font-size:11.5px;line-height:1.58;margin-top:8px;op
     <div class="mono-label" id="pkAvail" style="opacity:.85">7 of 7 layouts open</div>
     <div class="ital">From <span id="pkPrice">₹16,500</span> per sq yd</div>
     <button class="open-link" id="pkOpen">Open Layout 01 →</button>
-    <div class="approvals" id="pkAppr">VMRDA 89/2020/1167 · RERA P02270065681</div>
-    <div class="foot">Availability is indicative, call to confirm a plot.</div>
+    <div class="legal">
+      <div class="approvals" id="pkAppr">VMRDA 89/2020/1167 · RERA P02270065681</div>
+      <div class="foot">Availability is indicative, call to confirm a plot.</div>
+    </div>
     <div class="panel-nav">
       <button id="pkPrev">← Prev</button>
       <button id="pkNext">Next →</button>
@@ -1726,4 +1744,4 @@ var BSTAGES=[
 });
 </script>
 </body>
-              </html>
+</html>

@@ -282,6 +282,7 @@
 .fcard{cursor:pointer}
 .fcard::before{content:'Play';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;font:11px/1 inherit;letter-spacing:.24em;text-transform:uppercase;color:#f2ecdf;background:rgba(10,12,16,.62);border:1px solid rgba(236,231,221,.45);border-radius:999px;padding:11px 20px;pointer-events:none;transition:opacity .35s}
 .fcard.playing::before{opacity:0}
+@media (hover:hover) and (pointer:fine){.fcard::before{display:none}}
 .fcap{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;font:12px/1.4 inherit;letter-spacing:.08em;text-transform:uppercase;color:#e9e2d2;background:linear-gradient(transparent,rgba(0,0,0,.72))}
 @media(max-width:640px){.fgrid{grid-template-columns:1fr}}
 .vform{margin-top:26px;max-width:340px;text-align:left}
@@ -633,13 +634,13 @@ footer .fright a:hover{color:var(--gold)}
   <div class="filmswrap">
     <div class="mono-label" style="color:var(--gold)">Site films</div>
     <h2>The ground, <em>on film</em></h2>
-    <p class="lead">Short films from the layouts and the corridor, in full HD. Tap any card to play it.</p>
+    <p class="lead">Short films from the layouts and the corridor, in full HD. Hover a card on a computer, tap it on a phone.</p>
     <div class="fgrid">
-      <div class="fcard wide"><video disableRemotePlayback data-src="assets/film-airport.mp4" data-poster="frames/airport/f001.jpg" muted loop playsinline preload="none"></video><div class="fcap">E Airport City · Denkada</div></div>
-      <div class="fcard"><video disableRemotePlayback data-src="assets/film-river.mp4" data-poster="frames/river/f001.jpg" muted loop playsinline preload="none"></video><div class="fcap">River Front @ Bhimili</div></div>
-      <div class="fcard"><video disableRemotePlayback data-src="assets/film-site.mp4" data-poster="frames/site/f001.jpg" muted loop playsinline preload="none"></video><div class="fcap">Highway Pearl III · Pusapatirega</div></div>
-      <div class="fcard"><video disableRemotePlayback data-src="assets/film-flow.mp4" data-poster="frames/flow/f001.jpg" muted loop playsinline preload="none"></video><div class="fcap">Manikandan Greencity · Pandalapaka</div></div>
-      <div class="fcard"><video disableRemotePlayback data-src="assets/film-twilight.mp4" data-poster="frames/twilight/f001.jpg" muted loop playsinline preload="none"></video><div class="fcap">Twilight over the NH-16 corridor</div></div>
+      <div class="fcard wide"><video disableRemotePlayback data-src="assets/film-airport.mp4" data-hls="hls/film-airport/master.m3u8" data-poster="frames/airport/f001.jpg" muted loop playsinline preload="none"></video><div class="fcap">E Airport City · Denkada</div></div>
+      <div class="fcard"><video disableRemotePlayback data-src="assets/film-river.mp4" data-hls="hls/film-river/master.m3u8" data-poster="frames/river/f001.jpg" muted loop playsinline preload="none"></video><div class="fcap">River Front @ Bhimili</div></div>
+      <div class="fcard"><video disableRemotePlayback data-src="assets/film-site.mp4" data-hls="hls/film-site/master.m3u8" data-poster="frames/site/f001.jpg" muted loop playsinline preload="none"></video><div class="fcap">Highway Pearl III · Pusapatirega</div></div>
+      <div class="fcard"><video disableRemotePlayback data-src="assets/film-flow.mp4" data-hls="hls/film-flow/master.m3u8" data-poster="frames/flow/f001.jpg" muted loop playsinline preload="none"></video><div class="fcap">Manikandan Greencity · Pandalapaka</div></div>
+      <div class="fcard"><video disableRemotePlayback data-src="assets/film-twilight.mp4" data-hls="hls/film-twilight/master.m3u8" data-poster="frames/twilight/f001.jpg" muted loop playsinline preload="none"></video><div class="fcap">Twilight over the NH-16 corridor</div></div>
     </div>
   </div>
 </section>
@@ -1155,20 +1156,63 @@ gsap.fromTo('.locrow', { opacity: 0, y: 90, rotateX: -14 }, { opacity: 1, y: 0, 
 /* films: lazy-load and play in view */
 (function(){
   const cards=[...document.querySelectorAll('.fcard')];
-  /* the still comes in as the section approaches; the film itself only when the visitor taps */
+  const canHover=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const HLS_LIB='https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';
+  let libP=null, active=null, hoverT=0;
+  function lib(){
+    if(!libP) libP=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=HLS_LIB; s.onload=res; s.onerror=rej; document.head.appendChild(s); });
+    return libP;
+  }
+  /* the still comes in as the section approaches; nothing else is fetched until hover or tap */
   const io=new IntersectionObserver(es=>es.forEach(e=>{
     const v=e.target.querySelector('video');
     if(e.isIntersecting && v && v.dataset.poster && !v.poster) v.poster=v.dataset.poster;
   }),{rootMargin:'200px'});
+
+  function mount(v,master){
+    const h=new Hls({ startLevel:0, maxBufferLength:4, maxMaxBufferLength:8, enableWorker:true });
+    v._hls=h;
+    h.on(Hls.Events.ERROR,(e,data)=>{ if(data.fatal){ h.destroy(); v._hls=null; v.src=v.dataset.src; v.play().catch(()=>{}); } });
+    h.loadSource(master); h.attachMedia(v);
+    h.on(Hls.Events.MANIFEST_PARSED,()=>v.play().catch(()=>{}));
+  }
+  function play(v,master){
+    if(v.canPlayType('application/vnd.apple.mpegurl')){ v.src=master; v.play().catch(()=>{}); return; }
+    if(window.Hls && window.Hls.isSupported()){ mount(v,master); return; }
+    lib().then(()=>{ if(window.Hls && window.Hls.isSupported()) mount(v,master); else { v.src=v.dataset.src; v.play().catch(()=>{}); } })
+         .catch(()=>{ v.src=v.dataset.src; v.play().catch(()=>{}); });
+  }
+  function stop(v,card){
+    if(!v) return;
+    card.classList.remove('playing');
+    if(v._hls){ v._hls.destroy(); v._hls=null; }
+    v.pause(); v.removeAttribute('src'); v.load();
+  }
+  function start(v,card){
+    if(active && active.v!==v) stop(active.v,active.card);
+    active={v,card}; card.classList.add('playing');
+    if(v.dataset.hls) play(v,v.dataset.hls);
+    else { v.src=v.dataset.src; v.play().catch(()=>{}); }
+  }
+
   cards.forEach(card=>{
     const v=card.querySelector('video');
     if(!v) return;
     io.observe(card);
     card.addEventListener('click',()=>{
-      if(!v.src){ v.src=v.dataset.src; }
-      if(v.paused){ v.play().then(()=>card.classList.add('playing')).catch(()=>{}); }
-      else { v.pause(); card.classList.remove('playing'); }
+      if(canHover) return;
+      if(v.paused) start(v,card); else { stop(v,card); active=null; }
     });
+    if(canHover){
+      card.addEventListener('mouseenter',()=>{
+        clearTimeout(hoverT);
+        hoverT=setTimeout(()=>{ if(card.matches(':hover')) start(v,card); },350);
+      });
+      card.addEventListener('mouseleave',()=>{
+        clearTimeout(hoverT);
+        if(active && active.v===v){ stop(v,card); active=null; }
+      });
+    }
   });
 })();
 

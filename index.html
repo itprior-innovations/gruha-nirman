@@ -60,8 +60,9 @@
 
   #hero{height:320vh;position:relative}
   #heroSticky{position:sticky;top:0;height:100vh;overflow:hidden}
-  #heroCanvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0c0e13 url(data:image/jpeg;base64,/9j//gAQTGF2YzYyLjI4LjEwMwD/2wBDAAgYGBwYHCEhISEhISckJygoKCcnJycoKCgrKyszMzMrKysoKCsrMDAzMzc5NzQ0MzQ5OTw8PEhIRUVUVFdnZ3z/xABwAAADAQADAQAAAAAAAAAAAAAEBQMCAAcBBgEBAAMBAQAAAAAAAAAAAAAABAIFAQMGEAADAAEDAwIHAQAAAAAAAAABAgARAyEEEjFhkYFCE9FxoVJDUREBAQADAQEBAAAAAAAAAAAAAAEREgJRA0H/wAARCAAkAEADASIAAhEAAxEA/9oADAMBAAIRAxEAPwDvQLcKytdbHcVm1tthVM7mP3Jety8Ky5kh21yM7St+QwG6H8fWlPpU9FWSSslw8pj/ADf0kj83HdWHtLnd8GvE9WKQBWCPNXzAHmJ59JW3Qus9dmpqOf1x4Pa8ZSTn5pviF1ekYFtdRye+15/Fj0GY+46wg3PV7yJuWGOMDbxRPSRiCCItsTrZ5JY4xTbDDBUUGOIE6kyC0sfSUf7j7wBXTHw59Z2XzLyBNlV1g9Ti51EGwLB7wFgKVzX6jApE2JskmVtMDLmu0caByagNCoJIj//Z) center/cover no-repeat}
-  @media (max-width:840px) and (orientation:portrait){#heroCanvas{background-image:url(data:image/jpeg;base64,/9j//gAQTGF2YzYyLjI4LjEwMwD/2wBDAAgYGBwYHCEhISEhISckJygoKCcnJycoKCgrKyszMzMrKysoKCsrMDAzMzc5NzQ0MzQ5OTw8PEhIRUVUVFdnZ3z/xABuAAABBQEBAAAAAAAAAAAAAAADAgAEBwUBBgEBAQEBAAAAAAAAAAAAAAAAAwIBABAAAQMCBAQHAQEAAAAAAAAAAQACESExUQMTEkEUYaEEcdGBkSJS8fARAQEBAQEAAAAAAAAAAAAAAAASESEB/8AAEQgAQAAkAwEiAAIRAAMRAP/aAAwDAQACEQMRAD8A9OAjwkBSQmoElAIwCaKjokuwuwlSnKilY8WMxShmKueYOKJzBxS4zVk6iJqKuNd2KY8QYujwtLI1E9RV1zDk+YcpltMxjG5gDhPkeKUfDOmQ4N6Hh8LO1iwfWlTGCmcxaa8OysPiFtcQIcJtQn+IJy8xtXCR5qc3NAn67RwtgsJ7gaiTPVZrcdL60oh7koEDh2St3TsuQC6sVFzRZ8OaTcLSmkYn/UQ26kw2o4H0wVOGblmkmDWJ6jC6JFmgVxN+1AmIbcnrHrc+yS52za6xwAj5UEGLGto5xnySYy/0UJ/ipNGj3QOaP5au4h//2Q==)}}
+  #heroCanvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:transparent}
+  #heroPoster{position:absolute;inset:0;display:block;z-index:0;pointer-events:none;background:#0c0e13 url(data:image/jpeg;base64,/9j//gAQTGF2YzYyLjI4LjEwMwD/2wBDAAgYGBwYHCEhISEhISckJygoKCcnJycoKCgrKyszMzMrKysoKCsrMDAzMzc5NzQ0MzQ5OTw8PEhIRUVUVFdnZ3z/xABwAAADAQADAQAAAAAAAAAAAAAEBQMCAAcBBgEBAAMBAQAAAAAAAAAAAAAABAIFAQMGEAADAAEDAwIHAQAAAAAAAAABAgARAyEEEjFhkYFCE9FxoVJDUREBAQADAQEBAAAAAAAAAAAAAAEREgJRA0H/wAARCAAkAEADASIAAhEAAxEA/9oADAMBAAIRAxEAPwDvQLcKytdbHcVm1tthVM7mP3Jety8Ky5kh21yM7St+QwG6H8fWlPpU9FWSSslw8pj/ADf0kj83HdWHtLnd8GvE9WKQBWCPNXzAHmJ59JW3Qus9dmpqOf1x4Pa8ZSTn5pviF1ekYFtdRye+15/Fj0GY+46wg3PV7yJuWGOMDbxRPSRiCCItsTrZ5JY4xTbDDBUUGOIE6kyC0sfSUf7j7wBXTHw59Z2XzLyBNlV1g9Ti51EGwLB7wFgKVzX6jApE2JskmVtMDLmu0caByagNCoJIj//Z) center/cover no-repeat}
+  @media (max-width:840px) and (orientation:portrait){#heroPoster{background-image:url(data:image/jpeg;base64,/9j//gAQTGF2YzYyLjI4LjEwMwD/2wBDAAgYGBwYHCEhISEhISckJygoKCcnJycoKCgrKyszMzMrKysoKCsrMDAzMzc5NzQ0MzQ5OTw8PEhIRUVUVFdnZ3z/xABuAAABBQEBAAAAAAAAAAAAAAADAgAEBwUBBgEBAQEBAAAAAAAAAAAAAAAAAwIBABAAAQMCBAQHAQEAAAAAAAAAAQACESExUQMTEkEUYaEEcdGBkSJS8fARAQEBAQEAAAAAAAAAAAAAAAASESEB/8AAEQgAQAAkAwEiAAIRAAMRAP/aAAwDAQACEQMRAD8A9OAjwkBSQmoElAIwCaKjokuwuwlSnKilY8WMxShmKueYOKJzBxS4zVk6iJqKuNd2KY8QYujwtLI1E9RV1zDk+YcpltMxjG5gDhPkeKUfDOmQ4N6Hh8LO1iwfWlTGCmcxaa8OysPiFtcQIcJtQn+IJy8xtXCR5qc3NAn67RwtgsJ7gaiTPVZrcdL60oh7koEDh2St3TsuQC6sVFzRZ8OaTcLSmkYn/UQ26kw2o4H0wVOGblmkmDWJ6jC6JFmgVxN+1AmIbcnrHrc+yS52za6xwAj5UEGLGto5xnySYy/0UJ/ipNGj3QOaP5au4h//2Q==)}}
   #heroSticky::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 40%,rgba(8,9,13,.55) 100%)}
   #heroContent{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:2;padding:0 20px}
   #heroContent h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(34px,6vw,72px);letter-spacing:.3em;text-transform:uppercase;margin:18px 0 6px;text-shadow:0 2px 40px rgba(0,0,0,.6)}
@@ -410,6 +411,78 @@ footer .fright a:hover{color:var(--gold)}
 #shRera{display:none!important}
 
 </style>
+<style>
+/* ===== v14: poster frame, reduced motion, counter clearance, contrast, idle canvases ===== */
+
+/* 1. the hero poster paints before the frame sequence does: the real first frame
+      (20 KB landscape, 40 KB portrait, already preloaded in the head), not a blur */
+#heroPoster img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* 2. hero text has to survive the bright frames. A soft scrim under the wordmark and a brighter
+      gold for the kicker, no change to type size. */
+#heroContent::before{content:'';position:absolute;left:50%;top:50%;width:min(1400px,140vw);height:min(820px,112vh);
+  transform:translate(-50%,-50%);z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(6,7,11,.62) 0%,rgba(6,7,11,.42) 30%,rgba(6,7,11,.14) 58%,rgba(6,7,11,0) 78%)}
+#heroContent h1{text-shadow:0 2px 40px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.5)}
+#heroContent .sub{color:#e6c88d;text-shadow:0 0 22px rgba(0,0,0,.95),0 1px 4px rgba(0,0,0,.85)}
+#heroContent .tag{opacity:1;text-shadow:0 0 24px rgba(0,0,0,.95),0 1px 4px rgba(0,0,0,.85)}
+
+/* 3. the small print on the cards */
+.panel .approvals{opacity:.85}
+.panel .foot{opacity:.7}
+
+/* 4. the frame counter keeps clear of the caption on a phone: it sits up under the skip link,
+      where nothing else is, instead of at 24vh with the caption block at 20vh */
+@media (max-width:820px){
+  #flip{top:118px;bottom:auto;right:18px;left:auto;transform:none}
+}
+@media (max-width:820px) and (max-height:720px){
+  #flip{top:104px}
+}
+
+/* 5. prefers-reduced-motion: no keyframe motion at all */
+@media (prefers-reduced-motion: reduce){
+  #heroHint::after{animation:none;opacity:.45;transform:scaleY(.6)}
+  #nav,.plancard,.pill-continue,.btn-light,.btn-outline{transition:none!important}
+  html{scroll-behavior:auto}
+}
+
+/* 6. and a still page: the pinned stages become ordinary blocks, nothing scrubs */
+html.reduced{scroll-behavior:auto}
+html.reduced #nav{opacity:1}
+html.reduced #hero{height:auto}
+html.reduced #heroSticky{position:relative;height:auto;min-height:100svh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;padding:112px 0 64px}
+html.reduced #heroContent{position:relative;inset:auto;padding:0 20px}
+html.reduced #heroHint,html.reduced #flip{display:none}
+html.reduced .hcap{position:relative;left:auto;bottom:auto;margin:26px auto 0;max-width:min(560px,86vw);
+  text-align:center;opacity:1;padding:0 20px}
+html.reduced .hcap .hl{font-size:clamp(17px,2.3vw,23px);text-shadow:0 1px 14px rgba(0,0,0,.8)}
+html.reduced .hcap .hk{margin-bottom:6px}
+html.reduced #word{height:auto}
+html.reduced #word .wordwrap{position:relative;height:auto;padding:15vh 0}
+html.reduced .bigword{background-position:50% 46%}
+html.reduced #stats{height:auto}
+html.reduced #stats .statswrap{position:relative;height:auto;padding:14vh 20px}
+html.reduced .stage{height:auto!important}
+html.reduced .stage .stickywrap{position:relative;height:auto;min-height:0;overflow:visible;perspective:none;
+  padding:104px 24px 64px;display:block}
+html.reduced .stage .panel{position:relative;left:auto;top:auto;bottom:auto;transform:none!important;
+  margin:0 auto;max-height:none;overflow:visible;width:min(520px,92vw)}
+html.reduced #plots .panel{max-height:none;overflow:visible;bottom:auto}
+html.reduced .stage .pill-continue{position:relative;right:auto;left:auto;top:auto;bottom:auto;display:inline-block;margin:22px 0 0}
+html.reduced #build .stickywrap{display:flex;align-items:flex-end;min-height:100svh;padding:104px 24px 56px}
+html.reduced #build .inner{padding:22px 20px 26px;max-width:660px;border:1px solid var(--line);border-radius:16px;
+  background:linear-gradient(0deg,rgba(9,10,14,.94),rgba(9,10,14,.86))}
+html.reduced #visit .stickywrap{display:block;text-align:center;padding:104px 18px 64px}
+html.reduced #markers{display:none}
+html.reduced .bstageitem{margin-top:22px;border-left:1px solid var(--gold-dim);padding-left:16px}
+html.reduced .bstageitem:first-child{margin-top:16px}
+html.reduced .bstageitem .bn{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+html.reduced .bstageitem .bh{font-family:'Cormorant Garamond',serif;font-size:21px;line-height:1.14;margin:6px 0 5px;font-weight:400}
+html.reduced .bstageitem .bt{font-size:12.5px;line-height:1.6;font-weight:300;opacity:.9}
+html.reduced .bstageitem .bm{font-size:11.5px;line-height:1.58;margin-top:8px;opacity:.8;font-style:italic;font-family:'Cormorant Garamond',serif}
+</style>
 </head>
 <body>
 
@@ -459,6 +532,10 @@ footer .fright a:hover{color:var(--gold)}
 
 <section id="hero">
   <div id="heroSticky">
+    <picture id="heroPoster" aria-hidden="true">
+      <source media="(max-width:840px) and (orientation:portrait)" srcset="frames-p/hero2/f001.webp">
+      <img src="frames/hero2/f001.webp" alt="" width="720" height="1280" fetchpriority="high" decoding="async">
+    </picture>
     <canvas id="heroCanvas" width="1280" height="720"></canvas>
     <div id="heroContent">
       <svg width="92" height="64" viewBox="0 0 92 64" fill="none" stroke="#ece7dd" stroke-width="1.4">
@@ -695,6 +772,13 @@ footer .fright a:hover{color:var(--gold)}
 document.addEventListener('DOMContentLoaded', function(){
 gsap.registerPlugin(ScrollTrigger);
 
+/* prefers-reduced-motion: the visitor gets a still, complete page. Every scrub, drift and entrance
+   animation is skipped, the pinned stages become ordinary blocks (html.reduced in the stylesheet)
+   and no canvas redraws unless the visitor moves something themselves. */
+const RM = window.matchMedia('(prefers-reduced-motion: reduce)');
+const REDUCE = RM.matches;
+if (REDUCE) document.documentElement.classList.add('reduced');
+
 const PROJECTS = [
   { id:'airport', seq:'night', n:1, name:'E Airport City', area:'Denkada, Vizag', price:'₹16,500', appr:'VMRDA 89/2020/1167 · RERA P02270065681', video:'assets/film-airport.mp4', mx:34, my:38 },
   { id:'hp3', seq:'visit2', n:2, name:'Highway Pearl III', area:'Pusapatirega, Vizag', price:'₹17,000', appr:'VMRDA-approved layout', video:'assets/film-site.mp4', mx:56, my:30 },
@@ -798,7 +882,7 @@ FrameSeq.prototype.load = function(){
 };
 /* pointer drift: a small damped parallax keeps every canvas alive between scrolls (like the reference's camera drift) */
 const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
-window.addEventListener('pointermove', e => { ptr.tx = e.clientX / innerWidth - .5; ptr.ty = e.clientY / innerHeight - .5; }, { passive: true });
+if (!REDUCE) window.addEventListener('pointermove', e => { ptr.tx = e.clientX / innerWidth - .5; ptr.ty = e.clientY / innerHeight - .5; wake(); }, { passive: true });
 FrameSeq.prototype.nearest = function(idx){
   const last = this.count - 1;
   const ok = k => { const im = this.imgs[k]; return im && im.complete && im.naturalWidth; };
@@ -820,19 +904,18 @@ FrameSeq.prototype.draw = function(f){
     this.ctx.drawImage(im, ox, oy, w, h); this.drew = true; this.frame = f;
   }
 };
-FrameSeq.prototype.setProgress = function(p){ this.target = Math.max(0, p) * (this.count - 1); this.lastSet = performance.now(); };
-FrameSeq.prototype.tick = function(now){
+FrameSeq.prototype.setProgress = function(p){ this.target = Math.max(0, p) * (this.count - 1); wake(); };
+/* draws only what changed, and only while the canvas is on screen. Returns true while it still has
+   ground to cover, so the shared loop knows whether it has any work left. */
+FrameSeq.prototype.tick = function(){
+  if (!this.visible) { this.pos = this.target; return false; }
   if (this.pos === undefined) this.pos = this.frame;
   const diff = this.target - this.pos;
-  if (Math.abs(diff) > .05) { this.pos += diff * .25; this.draw(this.pos); this.phase = 0; }
-  else if (now - this.lastSet > 800 && this.drew) {
-    this.phase += .010;
-    const w = (Math.sin(this.phase) + 1) / 2;
-    this.draw(this.target - 6 + 12 * w);
-  }
-  else if (this.drew && (Math.abs(ptr.x - (this.px || 0)) > .004 || Math.abs(ptr.y - (this.py || 0)) > .004)) {
+  if (Math.abs(diff) > .05) { this.pos += diff * .25; this.draw(this.pos); return true; }
+  if (this.drew && !REDUCE && (Math.abs(ptr.x - (this.px || 0)) > .004 || Math.abs(ptr.y - (this.py || 0)) > .004)) {
     this.px = ptr.x; this.py = ptr.y; this.draw(this.frame);
   }
+  return false;
 };
 const heroSeq = new FrameSeq(document.getElementById('heroCanvas'), 'hero2');
 const pickerSeq = new FrameSeq(document.getElementById('pickerCanvas'), 'picker2');
@@ -846,16 +929,33 @@ ScrollTrigger.create({ trigger: '#layouts', start: 'top bottom', onEnter: () => 
 ScrollTrigger.create({ trigger: '#plots', start: 'top bottom', onEnter: () => detailSeq.load() });
 ScrollTrigger.create({ trigger: '#visit', start: 'top bottom', onEnter: () => visitSeq.load() });
 ScrollTrigger.create({ trigger: '#build', start: 'top bottom', onEnter: () => buildSeq.load() });
-(function seqTick(){
-  const step = () => { const now = performance.now(); ptr.x += (ptr.tx - ptr.x) * .045; ptr.y += (ptr.ty - ptr.y) * .045; heroSeq.tick(now); pickerSeq.tick(now); detailSeq.tick(now); visitSeq.tick(now); buildSeq.tick(now); requestAnimationFrame(step); };
-  requestAnimationFrame(step);
-})();
+/* One shared loop, and it stops. Nothing runs at rest: no rAF, no canvas draw, no long task.
+   A canvas that is off screen is not ticked at all, and the hero no longer breathes on its own. */
+const SEQS = [heroSeq, pickerSeq, detailSeq, visitSeq, buildSeq];
+var rafId = 0;
+function wake(){ if (!rafId) rafId = requestAnimationFrame(stepFrame); }
+function stepFrame(){
+  rafId = 0;
+  let work = false;
+  if (!REDUCE) {
+    ptr.x += (ptr.tx - ptr.x) * .045; ptr.y += (ptr.ty - ptr.y) * .045;
+    if (Math.abs(ptr.tx - ptr.x) > .002 || Math.abs(ptr.ty - ptr.y) > .002) work = true;
+  }
+  SEQS.forEach(s => { if (s.tick()) work = true; });
+  if (work) wake();
+}
+const seqIO = new IntersectionObserver(es => {
+  es.forEach(e => { const s = e.target.__seq; if (s) s.visible = e.isIntersecting; });
+  wake();
+}, { rootMargin: '200px 0px' });
+SEQS.forEach(s => { s.visible = true; s.c.__seq = s; seqIO.observe(s.c); });
+wake();
 
 /* nav intro + burger */
 /* nav intro: full-width bar morphs to floating pill (like the reference) */
 const navEl = document.getElementById('nav');
-gsap.to('#nav', { opacity: 1, duration: .8, delay: .3 });
-setTimeout(() => navEl.classList.remove('bar'), 950);
+if (REDUCE) { navEl.style.opacity = 1; navEl.classList.remove('bar'); }
+else { gsap.to('#nav', { opacity: 1, duration: .8, delay: .3 }); setTimeout(() => navEl.classList.remove('bar'), 950); }
 const burger = document.getElementById('burger'), menu = document.getElementById('menu');
 burger.addEventListener('click', () => { burger.classList.toggle('open'); menu.classList.toggle('open'); });
 menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { burger.classList.remove('open'); menu.classList.remove('open'); }));
@@ -878,25 +978,30 @@ function bindHeroScrub(){
       cap2.style.opacity = capFade(p, .46, .66);
     } });
 }
-bindHeroScrub();
+if (!REDUCE) bindHeroScrub();
 
 /* giant masked word: the hero film plays inside the letters, scrubbed (reference: learn-websites reel) */
+if (!REDUCE) {
 gsap.fromTo('.bigword', { backgroundPosition: '50% 12%', scale: .94 }, { backgroundPosition: '50% 88%', scale: 1.06, ease: 'none',
   scrollTrigger: { trigger: '#word', start: 'top bottom', end: 'bottom top', scrub: .4 } });
 gsap.fromTo('.wordeyebrow, .wordsub', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .8, stagger: .1,
   scrollTrigger: { trigger: '#word', start: 'top 45%', toggleActions: 'play none none reverse' } });
+}
 
 /* stats count-up */
 document.querySelectorAll('.statn').forEach(el => {
   const n = parseInt(el.dataset.n, 10), pad = parseInt(el.dataset.pad || '0', 10), pre = el.dataset.pre || '';
   const fmt = v => pre + (pad ? String(Math.round(v)).padStart(pad, '0') : Math.round(v).toLocaleString('en-IN'));
+  if (REDUCE) { el.textContent = fmt(n); return; }
   const o = { v: 0 };
   ScrollTrigger.create({ trigger: el, start: 'top 80%', once: true,
     onEnter: () => gsap.to(o, { v: n, duration: 1.6, ease: 'power2.out', onUpdate: () => { el.textContent = fmt(o.v); } }) });
 });
+if (!REDUCE) {
 gsap.timeline({ scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom bottom', scrub: true } })
-  .to('#heroContent', { opacity: 0, y: -70, duration: .16 }, .03)
+  .to('#heroContent', { opacity: 0, y: -70, duration: .09 }, .01)
   .to('#heroHint', { opacity: 0, duration: .1 }, .02);
+}
 
 /* left dots highlight */
 const dotMap = {};
@@ -940,6 +1045,7 @@ document.getElementById('pkContinue').addEventListener('click', () => document.g
 
 /* diagonal wipe transition, like the reference's scene changes */
 function doWipe(mid){
+  if (REDUCE) { if (mid) mid(); return; }
   const w = document.getElementById('wipe');
   gsap.timeline()
     .fromTo(w, { x: '-115%' }, { x: '0%', duration: .45, ease: 'power3.in' })
@@ -1086,7 +1192,7 @@ function openSheet(i){
   document.getElementById('shNote').textContent = 'Every plot in ' + p.name + ' is walked with you before you decide, documents in hand.';
   drawSheet(i);
   doWipe(() => { sheet.classList.add('open'); document.body.style.overflow = 'hidden'; });
-  gsap.fromTo('#planCard', { rotate: -2.4, scale: .985 }, { rotate: -1.4, scale: 1.01, duration: 7, ease: 'sine.inOut', delay: .6 });
+  if (!REDUCE) gsap.fromTo('#planCard', { rotate: -2.4, scale: .985 }, { rotate: -1.4, scale: 1.01, duration: 7, ease: 'sine.inOut', delay: .6 });
 }
 function closeSheet(){ sheet.classList.remove('open'); document.body.style.overflow = ''; }
 document.getElementById('shBack').addEventListener('click', () => doWipe(closeSheet));
@@ -1141,6 +1247,7 @@ window.addEventListener('touchstart', (e) => { if (!asBtn.contains(e.target)) as
 window.addEventListener('keydown', asStop);
 
 /* every section is a pinned stage: scroll drives frames, camera and light */
+if (!REDUCE) {
 ScrollTrigger.create({ trigger: '#layouts', start: 'top top', end: 'bottom bottom', scrub: .4,
   onUpdate: st => {
     const p = st.progress;
@@ -1163,11 +1270,12 @@ gsap.fromTo('.acell', { opacity: 0, y: 70, rotateX: -10 }, { opacity: 1, y: 0, r
 
 ScrollTrigger.create({ trigger: '#build', start: 'top top', end: 'bottom bottom', scrub: .4,
   onUpdate: st => buildSeq.setProgress(st.progress) });
+}
 /* Visit reveal. On phones #visit is auto-height with no 200vh of scroll room, so a top-top/bottom-bottom
    trigger collapses to start == end: progress sat at 0 through the whole entry and the text stayed at 25%
    opacity. Below 821px the same reveal now plays once on entry, so it always finishes. */
 const visitMM = gsap.matchMedia();
-visitMM.add('(min-width: 821px)', () => {
+if (!REDUCE) visitMM.add('(min-width: 821px)', () => {
   ScrollTrigger.create({ trigger: '#visit', start: 'top top', end: 'bottom bottom', scrub: .4,
     onUpdate: st => visitSeq.setProgress(st.progress) });
   gsap.fromTo('#visit .inner', { scale: .9, opacity: .25 }, { scale: 1, opacity: 1, ease: 'none',
@@ -1175,7 +1283,7 @@ visitMM.add('(min-width: 821px)', () => {
   gsap.fromTo('#visit .stickywrap', { opacity: .3, scale: 1.04 }, { opacity: 1, scale: 1, ease: 'none',
     scrollTrigger: { trigger: '#visit', start: 'top bottom', end: 'top 35%', scrub: .4 } });
 });
-visitMM.add('(max-width: 820px)', () => {
+if (!REDUCE) visitMM.add('(max-width: 820px)', () => {
   gsap.fromTo('#visit .inner', { scale: .9, opacity: .25 }, { scale: 1, opacity: 1, duration: .55, ease: 'power2.out',
     scrollTrigger: { trigger: '#visit', start: 'top 90%', once: true } });
   gsap.fromTo('#visit .stickywrap', { opacity: .3, scale: 1.04 }, { opacity: 1, scale: 1, duration: .55, ease: 'power2.out',
@@ -1183,7 +1291,7 @@ visitMM.add('(max-width: 820px)', () => {
 });
 
 /* pinned stages dissolve into each other instead of hard-cutting */
-['#layouts', '#plots', '#location', '#amenities', '#build'].forEach(id => {
+if (!REDUCE) ['#layouts', '#plots', '#location', '#amenities', '#build'].forEach(id => {
   gsap.fromTo(id + ' .stickywrap', { opacity: .3, scale: 1.04 }, { opacity: 1, scale: 1, ease: 'none',
     scrollTrigger: { trigger: id, start: 'top bottom', end: 'top 35%', scrub: .4 } });
 });
@@ -1197,7 +1305,7 @@ PROJECTS.forEach((p, i) => {
   r.addEventListener('click', () => openDetail(i));
   locList.appendChild(r);
 });
-gsap.fromTo('.locrow', { opacity: 0, y: 90, rotateX: -14 }, { opacity: 1, y: 0, rotateX: 0, stagger: .12, ease: 'none',
+if (!REDUCE) gsap.fromTo('.locrow', { opacity: 0, y: 90, rotateX: -14 }, { opacity: 1, y: 0, rotateX: 0, stagger: .12, ease: 'none',
   scrollTrigger: { trigger: '#location', start: 'top top', end: 'bottom bottom', scrub: .4 } });
 
 /* films: lazy-load and play in view */
@@ -1276,6 +1384,7 @@ gsap.fromTo('.locrow', { opacity: 0, y: 90, rotateX: -14 }, { opacity: 1, y: 0, 
 })();
 
 /* 3D scroll touches: amenity cells, stats and film cards rise out of the page */
+if (!REDUCE) {
 gsap.fromTo('.acell',{rotateX:22,y:44,opacity:0,transformOrigin:'50% 100%'},
   {rotateX:0,y:0,opacity:1,duration:.9,stagger:.12,ease:'power3.out',
    scrollTrigger:{trigger:'#amenities',start:'top 68%',once:true}});
@@ -1287,6 +1396,7 @@ gsap.fromTo('.fcard',{rotateX:14,y:60,opacity:0,transformOrigin:'50% 100%'},
    scrollTrigger:{trigger:'#films',start:'top 70%',once:true}});
 gsap.fromTo('#locList',{rotateX:8,transformOrigin:'50% 0%'},{rotateX:0,ease:'none',
   scrollTrigger:{trigger:'#location',start:'top 60%',end:'bottom 80%',scrub:.5}});
+}
 
 
 /* ===== v13: the layout walkthrough ===== */
@@ -1561,8 +1671,20 @@ var BSTAGES=[
     Array.prototype.forEach.call(rail.children,function(c,ci){ c.className = ci===j ? 'on' : ''; });
   }
   show(0);
+  if (REDUCE) {
+    /* no scrub to step through the stages, so every stage is simply on the page */
+    var all=document.createElement('div'); all.id='ball';
+    BSTAGES.forEach(function(s){
+      var d=document.createElement('div'); d.className='bstageitem';
+      d.innerHTML='<div class="bn">'+s.n+'</div><div class="bh">'+s.h+'</div><div class="bt">'+s.t+'</div><div class="bm">'+s.m+'</div>';
+      all.appendChild(d);
+    });
+    box.parentNode.insertBefore(all,box);
+    box.style.display='none'; rail.style.display='none';
+  } else {
   ScrollTrigger.create({ trigger:'#build', start:'top top', end:'bottom bottom', scrub:.4,
     onUpdate:function(st){ show(Math.min(BSTAGES.length-1, Math.floor(st.progress*BSTAGES.length))); } });
+  }
 })();
 
 /* ---------- 6. chrome: button row, footer, credit strip, music ---------- */
@@ -1604,4 +1726,4 @@ var BSTAGES=[
 });
 </script>
 </body>
-</html>
+              </html>

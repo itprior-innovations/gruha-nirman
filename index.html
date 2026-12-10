@@ -389,6 +389,9 @@ footer .fright a:hover{color:var(--gold)}
   #visit .stickywrap{position:relative;height:auto!important;overflow:visible;align-items:flex-start;justify-content:flex-start;padding:100px 18px 56px}
   #visit canvas{position:absolute;inset:0;height:100%}
   #visit .vform{max-width:none}
+  /* the panel covers the whole stage on a phone, so the plan markers would sit on the card's own text:
+     Prev / Next are the way through layouts here, the markers stay on desktop where they sit on the plan */
+  #markers{display:none}
   footer{grid-template-columns:1fr;gap:20px;padding:36px 18px 104px;width:100%}
   footer .fright{text-align:left}
 }

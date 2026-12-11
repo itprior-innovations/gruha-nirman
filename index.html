@@ -1727,9 +1727,9 @@ var BSTAGES=[
 (function(){
   var bgm=document.getElementById('bgm');
   if(bgm){ bgm.setAttribute('src','assets/loop.mp3'); }
-  var credit=document.getElementById('credit'); if(credit) credit.remove();
+  /* the AI-concept disclaimer is the only compliance statement on the page, so it is never
+     removed by script: it has to be there in every state, script on or off */
   var ft=document.querySelector('footer'); if(!ft) return;
-  Array.prototype.forEach.call(ft.querySelectorAll('p'),function(p){ if(/ai[- ]generated/i.test(p.textContent)) p.remove(); });
   var kids=ft.children;
   if(kids.length>=2){
     kids[0].classList.add('fleft');

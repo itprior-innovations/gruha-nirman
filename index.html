@@ -34,7 +34,7 @@
      The intro only hides it while the script that runs it is alive (html.js-nav, set in the head),
      and the failsafe puts it back on its own if that script never gets there: a blocked CDN, an
      error before the intro, an old browser. */
-  html.js-nav #nav{opacity:0;animation:navFailsafe 0s linear 3s forwards}
+  /* nav is present from the first painted frame: it is navigation, not an intro element */
   @keyframes navFailsafe{to{opacity:1}}
   #nav .links{display:flex;gap:22px}
   #nav .links a{color:var(--bone);text-decoration:none;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;opacity:.75;transition:opacity .25s}
@@ -274,6 +274,7 @@
     .plancard{transform:rotate(-.8deg)}
     #flip{top:auto;bottom:24vh;transform:none}
     #sound{left:auto;right:18px;bottom:16px}
+    #credit{max-width:calc(100vw - 132px)}
     #autoscroll{left:auto;right:18px;bottom:62px}
     .hcap{bottom:20vh;max-width:76vw}
     #skipLink{bottom:auto;top:88px}

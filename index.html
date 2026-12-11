@@ -212,6 +212,13 @@
   #skipLink:hover{opacity:1;color:var(--gold)}
 
   .hcap{position:absolute;left:clamp(18px,4vw,56px);bottom:13vh;z-index:2;max-width:400px;opacity:0;pointer-events:none}
+  /* plate behind the caption, motion state only: the hero film runs from cloud to a bright
+     white township, and light serif on white houses does not read (measured at 1440, the
+     township beat). Same construction as the noctis HUD, a blurred dark pseudo-element,
+     never a graded film. Scoped to html:not(.reduced) so the reduced-motion layout, where
+     the captions sit in flow on a dark background, is untouched. */
+  html:not(.reduced) .hcap::before{content:'';position:absolute;inset:-16px -22px -18px -24px;z-index:-1;
+    border-radius:18px;background:rgba(7,8,10,.74);filter:blur(12px);-webkit-filter:blur(12px)}
   .hcap .hk{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
   .hcap .hl{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(24px,3vw,36px);line-height:1.15;text-shadow:0 2px 30px rgba(0,0,0,.6)}
 

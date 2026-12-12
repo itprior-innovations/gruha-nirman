@@ -384,6 +384,23 @@ body {
   .stage-canvas { height: 500px; }
 }
 
+/* recovery and help: a visible way out of a wrong tap, and three lines of help */
+.help { margin-top: 14px; font-size: 13px; color: var(--muted); }
+.help summary { cursor: pointer; font-size: 12.5px; color: var(--ink); }
+.help ul { margin: 8px 0 0; padding-left: 18px; line-height: 1.5; }
+.help li { margin-bottom: 4px; }
+.detail-head-right { display: flex; align-items: center; gap: 10px; }
+.link-btn {
+  background: none; border: 0; padding: 4px 2px; font: inherit; font-size: 12.5px;
+  color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 2px;
+}
+.link-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.detail-road { margin: 10px 0 12px; font-size: 13px; color: var(--muted); }
+.detail-back { margin: 10px 0 0; font-size: 13px; }
+.load-error { padding: 16px; color: var(--muted); font-size: 14px; }
+.load-error p { margin: 0 0 10px; }
+.open3d.is-error .open3d-main { color: var(--ink); }
+
 </style>
 </head>
 <body>
@@ -405,6 +422,14 @@ body {
     </div>
     <div class="plan" id="plan"></div>
     <ul class="legend" id="legend"></ul>
+    <details class="help">
+      <summary>How to read this page</summary>
+      <ul>
+        <li>The colours are each plot's status. The counts above the plan are the whole layout.</li>
+        <li>Tap a plot on the plan, or a row in the list, to see its number, area, price, facing and who to confirm with. Clear, Escape, or tapping the ground in 3D puts you back.</li>
+        <li>The 3D is a diagram of this same sheet and loads only when you ask for it. Nothing here needs it.</li>
+      </ul>
+    </details>
   </section>
 
   <section class="detail" id="detail" aria-live="polite"></section>
@@ -439,7 +464,7 @@ body {
       <div class="compass" id="compass" hidden><span class="compass-dial" id="compassDial"><span class="compass-n">N</span></span></div>
       <div class="stage-hud" id="stageHud" hidden>
         <button type="button" class="chip" id="planToggle" aria-pressed="false">Plan view</button>
-        <button type="button" class="chip" id="resetView">Reset</button>
+        <button type="button" class="chip" id="resetView" aria-label="Reset the view and clear the selected plot">Reset view</button>
       </div>
       <div class="sun" id="sun" hidden>
         <div class="sun-row">
@@ -795,6 +820,9 @@ export function createScene({ mount, data, onSelect, onCompass }) {
     if (hits.length) {
       const no = hits[0].object.userData.plot;
       if (no) onSelect?.(no);
+    } else {
+      // Tapping the ground between plots puts the view back, the same as Reset.
+      onSelect?.(null);
     }
   });
   canvas.addEventListener('pointercancel', () => {
@@ -898,6 +926,20 @@ export function createScene({ mount, data, onSelect, onCompass }) {
     }
   }
 
+  // The way back from a wrong tap in 3D: colours restored, dimensions off,
+  // camera home. The reader never has to hunt for which of several controls
+  // undoes what.
+  function clearSelection() {
+    state.selectedNo = null;
+    for (const [, value] of plots) {
+      value.material.color.set(value.mesh.userData.base);
+      value.material.emissive.set('#000000');
+      value.material.needsUpdate = true;
+    }
+    dimGroup.visible = false;
+    resetView();
+  }
+
   function resetView() {
     planView = false;
     dimGroup.visible = false;
@@ -922,6 +964,7 @@ export function createScene({ mount, data, onSelect, onCompass }) {
     focusPlot,
     highlight,
     resetView,
+    clearSelection,
     dispose() {
       running = false;
       observer.disconnect();
@@ -1114,7 +1157,10 @@ function renderDetail() {
         <p class="detail-kicker">Plot</p>
         <p class="detail-no">${p.no}</p>
       </div>
-      <span class="status-chip"><span class="dot" style="background:${s.colour}"></span>${s.label}</span>
+      <div class="detail-head-right">
+        <span class="status-chip"><span class="dot" style="background:${s.colour}"></span>${s.label}</span>
+        <button class="link-btn" type="button" id="clearSel">Clear</button>
+      </div>
     </div>
     <dl class="facts">
       <div><dt>Area</dt><dd>${p.areaSqYd} sq yd</dd></div>
@@ -1122,10 +1168,12 @@ function renderDetail() {
       <div><dt>Facing</dt><dd>${p.facing}${p.corner ? ' · corner' : ''}</dd></div>
       <div><dt>Size</dt><dd>${p.frontageFt} × ${p.depthFt} ft</dd></div>
     </dl>
+    <p class="detail-road">${whereItSits(p)}</p>
     <div class="detail-actions">
       <button class="btn btn-primary" type="button" id="see3d">See it in 3D</button>
       <a class="btn" id="share" href="${shareHref(p)}" target="_blank" rel="noopener">Share on WhatsApp</a>
     </div>
+    <p class="detail-back"><a href="#plan" id="backToPlan">Back to the plan</a></p>
     <p class="detail-note">${priceNote(p)}<br>Status as at ${dateLabel(st.asAt)} · ${st.note.toLowerCase()} Confirm with
       <a href="tel:${st.confirmPhoneRaw}">${st.confirmName}, ${st.confirmPhone}</a> before you commit to a plot.</p>`;
 
@@ -1133,6 +1181,24 @@ function renderDetail() {
     open3D(p.no);
     $('stageBlock').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
+  $('clearSel').addEventListener('click', () => clearSelection());
+  $('backToPlan').addEventListener('click', (e) => {
+    e.preventDefault();
+    clearSelection();
+    $('plan').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+}
+
+// Which road and block a plot sits in, so the card does not ask the reader to
+// remember where they tapped.
+function whereItSits(p) {
+  const d = state.data;
+  const main = d.roads.find((r) => r.id === 'main');
+  const block = d.roads.find((r) => r.id !== 'main' && r.plots.includes(p.no));
+  const bits = [];
+  if (main) bits.push(`Fronts the ${main.name}`);
+  if (block) bits.push(block.name);
+  return `${bits.join(' · ')}.`;
 }
 
 function priceNote(p) {
@@ -1148,22 +1214,53 @@ function shareHref(p) {
   const text = [
     `${state.data.project.name}, ${state.data.project.area}`,
     `Plot ${p.no} · ${p.areaSqYd} sq yd · ${inr(p.price)} · ${s.label}`,
-    pageUrl(),
+    `${pageUrl()}#plot-${p.no}`,
   ].join('\n');
   return `https://wa.me/?text=${encodeURIComponent(text)}`;
 }
 
 function select(no, from) {
+  if (!no) {
+    clearSelection();
+    return;
+  }
   state.selected = no;
   renderDetail();
   renderList();
   paintPlan();
   if (state.scene) state.scene.focusPlot(no);
+  syncHash(no);
   if (from !== 'plan') {
     const el = $('detail');
     const rect = el.getBoundingClientRect();
     if (rect.top < 0 || rect.top > window.innerHeight - 120) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
+}
+
+// The way back from a wrong tap: the card empties, the plan and the 3D return to
+// the whole layout, and the URL stops pointing at the plot.
+function clearSelection() {
+  if (!state.selected) return;
+  state.selected = null;
+  renderDetail();
+  renderList();
+  paintPlan();
+  if (state.scene) state.scene.clearSelection();
+  syncHash(null);
+}
+
+function syncHash(no) {
+  const next = no ? `#plot-${no}` : `${location.pathname}${location.search}`;
+  try {
+    history.replaceState(null, '', next);
+  } catch (error) {
+    // A file:// page cannot rewrite the URL. Nothing else depends on it.
+  }
+}
+
+function plotFromHash() {
+  const m = /^#plot-(\d+)$/.exec(location.hash || '');
+  return m ? m[1].padStart(2, '0') : null;
 }
 
 // ---------- 3D ------------------------------------------------------------
@@ -1198,10 +1295,14 @@ async function open3D(focusNo) {
     setSun(Number($('sunRange').value));
     if (focusNo) state.scene.focusPlot(focusNo);
   } catch (error) {
-    btn.disabled = false;
-    btn.querySelector('.open3d-main').textContent = 'The 3D could not start';
-    btn.querySelector('.open3d-sub').textContent = 'The plan and the list above still work.';
     console.error(error);
+    const noWebgl = !document.createElement('canvas').getContext('webgl2') && !document.createElement('canvas').getContext('webgl');
+    btn.disabled = false;
+    btn.classList.add('is-error');
+    btn.querySelector('.open3d-main').textContent = noWebgl ? 'This device cannot show the 3D' : 'The 3D did not load';
+    btn.querySelector('.open3d-sub').textContent = noWebgl
+      ? 'Nothing is lost: the plan, the list and the prices above all work without it.'
+      : 'Tap to try again. The plan and the list above still work.';
   } finally {
     state.loading = false;
   }
@@ -1252,6 +1353,26 @@ async function boot() {
     state.planView = false;
     $('planToggle').setAttribute('aria-pressed', 'false');
     if (state.scene) state.scene.resetView();
+    if (state.selected) {
+      state.selected = null;
+      renderDetail();
+      renderList();
+      paintPlan();
+      syncHash(null);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && state.selected) clearSelection();
+  });
+
+  const start = plotFromHash();
+  if (start && state.data.plots.some((plot) => plot.no === start)) select(start, 'plan');
+
+  window.addEventListener('hashchange', () => {
+    const no = plotFromHash();
+    if (no && state.data.plots.some((plot) => plot.no === no)) select(no, 'plan');
+    else if (!no) clearSelection();
   });
 }
 

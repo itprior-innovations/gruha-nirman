@@ -223,7 +223,8 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   align-items: start;
 }
 .detail > * { grid-column: 1 / -1; }
-.detail.is-empty { color: var(--muted); font-size: var(--t2); max-width: 44ch; }
+/* empty state is plain text, not a grid: it has no columns to sit in */
+.detail.is-empty { display: block; color: var(--muted); font-size: var(--t2); max-width: 44ch; }
 
 .detail-head {
   display: flex;

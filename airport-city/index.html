@@ -401,6 +401,34 @@ body {
 .load-error p { margin: 0 0 10px; }
 .open3d.is-error .open3d-main { color: var(--ink); }
 
+/* the way back to the page as it opened, and a visible off for the road filter */
+.startover {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 40;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: #fdfcf9;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(16, 20, 29, .24);
+  cursor: pointer;
+}
+.startover[hidden] { display: none; }
+.startover:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.roads-clear { margin-top: 10px; }
+.chip-paper {
+  background: #f3efe6;
+  color: var(--ink);
+  border-color: #d6cfbf;
+}
+.chip-paper:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.has-startover .wrap { padding-bottom: 76px; }
+
 </style>
 </head>
 <body>
@@ -440,6 +468,9 @@ body {
       <p class="hint">What fronts what</p>
     </div>
     <div class="roads" id="roads"></div>
+    <div class="roads-clear" id="roadClear" hidden>
+      <button class="chip chip-paper" type="button" id="clearRoad">Show all plots</button>
+    </div>
   </section>
 
   <section class="block">
@@ -484,6 +515,8 @@ body {
   <footer class="foot" id="foot"></footer>
 </main>
 
+<button class="startover" id="startOver" type="button" hidden>Start over</button>
+
 <script type="text/plain" id="scene-source">
 // The 3D layout. Imported only when the reader taps "Open in 3D".
 // Plots are extruded from the same polygons the flat plan draws, coloured by status.
@@ -500,7 +533,7 @@ const COLOURS = {
 };
 const SELECTED = '#1f8f86';
 
-export function createScene({ mount, data, onSelect, onCompass }) {
+export function createScene({ mount, data, onSelect, onCompass, onChange }) {
   const { w, h } = data.sheet;
   const cx = w / 2;
   const cz = h / 2;
@@ -779,6 +812,7 @@ export function createScene({ mount, data, onSelect, onCompass }) {
     if (tag !== lastViewTag) {
       lastViewTag = tag;
       mount.dataset.view = tag;
+      onChange?.();
     }
   }
 
@@ -966,6 +1000,20 @@ export function createScene({ mount, data, onSelect, onCompass }) {
     }
   }
 
+  // Is the camera still where it opened? Used to decide whether the page needs
+  // to offer a way back to the start.
+  function isHome() {
+    if (planView) return false;
+    const homeRadius = fitRadius(HOME.theta, HOME.phi);
+    return (
+      Math.abs(desired.radius - homeRadius) < 1.5 &&
+      Math.abs(desired.theta - HOME.theta) < 0.06 &&
+      Math.abs(desired.phi - HOME.phi) < 0.06 &&
+      Math.abs(desired.target.x) < 1 &&
+      Math.abs(desired.target.z) < 1
+    );
+  }
+
   // The way back from a wrong tap in 3D: colours restored, dimensions off,
   // camera home. The reader never has to hunt for which of several controls
   // undoes what.
@@ -1005,6 +1053,7 @@ export function createScene({ mount, data, onSelect, onCompass }) {
     highlight,
     resetView,
     clearSelection,
+    isHome,
     dispose() {
       running = false;
       observer.disconnect();
@@ -1032,7 +1081,8 @@ const STATUS = {
   'not-released': { label: 'Not released', colour: '#3b4a6b' },
 };
 
-const state = { data: null, selected: null, road: null, scene: null, loading: false, planView: false };
+const state = { data: null, selected: null, road: null, scene: null, loading: false, planView: false, sun: 720 };
+const SUN_DEFAULT = 720;
 
 const $ = (id) => document.getElementById(id);
 const money = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
@@ -1135,15 +1185,22 @@ function renderRoads() {
       </button>`;
     })
     .join('');
+  const clear = $('roadClear');
+  if (clear) clear.hidden = !state.road;
   $('roads').querySelectorAll('.road').forEach((el) => {
-    el.addEventListener('click', () => {
-      state.road = state.road === el.dataset.road ? null : el.dataset.road;
-      renderRoads();
-      renderList();
-      paintPlan();
-      if (state.scene) state.scene.highlight(state.road ? state.data.roads.find((r) => r.id === state.road).plots : null);
-    });
+    el.addEventListener('click', () => setRoad(state.road === el.dataset.road ? null : el.dataset.road));
   });
+}
+
+// One road filter at a time, and a visible way to clear it: a pressed road that
+// only clears by tapping itself again reads as a stuck page.
+function setRoad(id) {
+  state.road = id;
+  renderRoads();
+  renderList();
+  paintPlan();
+  if (state.scene) state.scene.highlight(id ? state.data.roads.find((r) => r.id === id).plots : null);
+  updateStartOver();
 }
 
 // ---------- list ----------------------------------------------------------
@@ -1277,6 +1334,7 @@ function select(no, from) {
   paintPlan();
   if (state.scene) state.scene.focusPlot(no);
   syncHash(no);
+  updateStartOver();
   if (from !== 'plan') {
     const el = $('detail');
     const rect = el.getBoundingClientRect();
@@ -1294,6 +1352,7 @@ function clearSelection() {
   paintPlan();
   if (state.scene) state.scene.clearSelection();
   syncHash(null);
+  updateStartOver();
 }
 
 function syncHash(no) {
@@ -1334,6 +1393,7 @@ async function open3D(focusNo) {
       onCompass: (deg) => {
         $('compassDial').style.transform = `rotate(${deg}deg)`;
       },
+      onChange: () => updateStartOver(),
     });
     btn.remove();
     $('stageHud').hidden = false;
@@ -1356,6 +1416,7 @@ async function open3D(focusNo) {
 }
 
 function setSun(minutes) {
+  state.sun = minutes;
   const h = Math.floor(minutes / 60);
   const m = String(minutes % 60).padStart(2, '0');
   $('sunOut').textContent = `${h}:${m}`;
@@ -1364,6 +1425,43 @@ function setSun(minutes) {
     b.setAttribute('aria-pressed', Number(b.dataset.time) === minutes ? 'true' : 'false');
   });
   if (state.scene) state.scene.setSun(minutes);
+  updateStartOver();
+}
+
+// ---------- start over ----------------------------------------------------
+
+// Has the page moved away from how it opened? Any of these means a reader could
+// hand the phone back showing something they did not mean to show.
+function drifted() {
+  if (state.selected || state.road || state.planView) return true;
+  if (Number(state.sun) !== SUN_DEFAULT) return true;
+  if (state.scene && !state.scene.isHome()) return true;
+  return false;
+}
+
+function updateStartOver() {
+  const chip = $('startOver');
+  if (!chip) return;
+  chip.hidden = !drifted();
+  // Keep the end of the page clear of the chip while it is showing.
+  document.body.classList.toggle('has-startover', !chip.hidden);
+}
+
+// One control that puts the page back the way it opened: no plot, no filter,
+// the whole layout flat, the sun at noon, the camera home.
+function startOver() {
+  clearSelection();
+  if (state.road) setRoad(null);
+  state.planView = false;
+  $('planToggle').setAttribute('aria-pressed', 'false');
+  setSun(SUN_DEFAULT);
+  if (state.scene) {
+    state.scene.setPlanView(false);
+    state.scene.clearSelection();
+  }
+  syncHash(null);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  updateStartOver();
 }
 
 // ---------- boot ----------------------------------------------------------
@@ -1395,6 +1493,7 @@ async function boot() {
     state.planView = !state.planView;
     $('planToggle').setAttribute('aria-pressed', String(state.planView));
     if (state.scene) state.scene.setPlanView(state.planView);
+    updateStartOver();
   });
   $('resetView').addEventListener('click', () => {
     state.planView = false;
@@ -1407,7 +1506,14 @@ async function boot() {
       paintPlan();
       syncHash(null);
     }
+    updateStartOver();
   });
+
+  $('startOver').addEventListener('click', () => startOver());
+  $('clearRoad').addEventListener('click', () => {
+    if (state.road) setRoad(null);
+  });
+  updateStartOver();
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && state.selected) clearSelection();

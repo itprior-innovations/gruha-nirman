@@ -750,6 +750,7 @@ export function createScene({ mount, data, onSelect, onCompass }) {
   let planView = false;
 
   let lastBearing = 999;
+  let lastViewTag = '';
   let lastFrame = performance.now();
   function applyCamera() {
     const now = performance.now();
@@ -774,25 +775,54 @@ export function createScene({ mount, data, onSelect, onCompass }) {
       lastBearing = bearing;
       onCompass?.(bearing);
     }
+    const tag = `${Math.round(view.radius)} ${view.phi.toFixed(2)}`;
+    if (tag !== lastViewTag) {
+      lastViewTag = tag;
+      mount.dataset.view = tag;
+    }
   }
 
-  // pointer: drag to turn, tap to pick
+  // pointer: drag to turn, tap to pick, two fingers to zoom
   let dragging = false;
   let moved = 0;
   let lastX = 0;
   let lastY = 0;
+  const pointers = new Map();
+  let pinch = null;
+  const ZOOM_MIN = 12;
+  const ZOOM_MAX = 110;
+  const clampRadius = (r) => Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, r));
 
   const canvas = renderer.domElement;
   canvas.style.touchAction = 'none';
 
+  function spread() {
+    const [a, b] = [...pointers.values()];
+    return a && b ? Math.hypot(a.x - b.x, a.y - b.y) : 0;
+  }
+
   canvas.addEventListener('pointerdown', (e) => {
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    canvas.setPointerCapture(e.pointerId);
+    if (pointers.size === 2) {
+      // Two fingers mean zoom, never a tap: the pinch itself must not pick a plot.
+      pinch = { start: spread(), radius: desired.radius };
+      dragging = false;
+      moved = 99;
+      return;
+    }
     dragging = true;
     moved = 0;
     lastX = e.clientX;
     lastY = e.clientY;
-    canvas.setPointerCapture(e.pointerId);
   });
   canvas.addEventListener('pointermove', (e) => {
+    if (pointers.has(e.pointerId)) pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && pointers.size >= 2) {
+      const d = spread();
+      if (d > 0) desired.radius = clampRadius((pinch.radius * pinch.start) / d);
+      return;
+    }
     if (!dragging) return;
     const dx = e.clientX - lastX;
     const dy = e.clientY - lastY;
@@ -808,6 +838,14 @@ export function createScene({ mount, data, onSelect, onCompass }) {
     dimGroup.visible = false;
   });
   canvas.addEventListener('pointerup', (e) => {
+    pointers.delete(e.pointerId);
+    if (pinch) {
+      if (pointers.size < 2) {
+        pinch = null;
+        dragging = false;
+      }
+      return;
+    }
     dragging = false;
     if (moved > 8) return;
     const rect = canvas.getBoundingClientRect();
@@ -825,14 +863,16 @@ export function createScene({ mount, data, onSelect, onCompass }) {
       onSelect?.(null);
     }
   });
-  canvas.addEventListener('pointercancel', () => {
+  canvas.addEventListener('pointercancel', (e) => {
+    pointers.delete(e.pointerId);
+    if (pointers.size < 2) pinch = null;
     dragging = false;
   });
   canvas.addEventListener(
     'wheel',
     (e) => {
       e.preventDefault();
-      desired.radius = Math.min(110, Math.max(12, desired.radius + e.deltaY * 0.03));
+      desired.radius = clampRadius(desired.radius + e.deltaY * 0.03);
     },
     { passive: false },
   );

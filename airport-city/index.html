@@ -1,0 +1,1262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f1ea">
+<title>E Airport City · plots</title>
+<style>
+:root {
+  --paper: #f4f1ea;
+  --card: #fbf9f5;
+  --ink: #182032;
+  --muted: #5a6478;
+  --line: #d9d2c5;
+  --accent: #1f6f6b;
+  --available: #2f7d4f;
+  --held: #b57a12;
+  --sold: #5b6472;
+  --not-released: #3b4a6b;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+[hidden] { display: none !important; }
+
+.wrap {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 20px 18px 40px;
+}
+
+/* header */
+.hd { padding: 4px 0 14px; }
+.hd-kicker {
+  margin: 0 0 6px;
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.hd-title {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.1;
+  letter-spacing: -.015em;
+  font-weight: 600;
+}
+.hd-sub { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+.hd-status {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+  border-left: 3px solid var(--line);
+  padding-left: 10px;
+}
+.hd-status strong { color: var(--ink); font-weight: 600; }
+
+/* the sheet's own stamp, kept in the interface */
+.stamp {
+  margin: 0 0 18px;
+  padding: 9px 12px;
+  border: 1px dashed #c3b9a6;
+  border-radius: 8px;
+  background: #efeade;
+  font-size: 10.5px;
+  letter-spacing: .1em;
+  line-height: 1.45;
+  color: #6b6355;
+  text-align: center;
+}
+
+.block { margin: 0 0 26px; }
+.block-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.block-head h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+.hint { margin: 0; font-size: 12.5px; color: var(--muted); }
+
+/* plan */
+.plan {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 8px;
+  overflow: hidden;
+}
+.plan svg { display: block; width: 100%; height: auto; }
+.plan .plot { cursor: pointer; transition: opacity .15s ease, stroke-width .15s ease; }
+.plan .plot:focus-visible { outline: none; stroke: var(--ink); stroke-width: 3; }
+.plan .plot.is-dim { opacity: .32; }
+.plan .plot.is-sel { stroke: var(--ink); stroke-width: 2.5; }
+.plan .plot-num { pointer-events: none; font-size: 15px; font-weight: 600; }
+
+/* legend */
+.legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 12px 0 0;
+  padding: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.legend li { display: flex; align-items: center; gap: 6px; }
+.legend .swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  border: 1px solid rgba(0,0,0,.18);
+}
+.legend b { color: var(--ink); font-weight: 600; }
+
+/* detail card */
+.detail {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px 16px;
+  margin: 0 0 26px;
+}
+.detail.is-empty { color: var(--muted); font-size: 14px; }
+.detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.detail-kicker {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.detail-no { margin: 2px 0 0; font-size: 26px; font-weight: 600; letter-spacing: -.02em; }
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #ece7dc;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.status-chip .dot { width: 8px; height: 8px; border-radius: 50%; }
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 14px;
+  margin: 0 0 14px;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--line);
+}
+.facts div { min-width: 0; }
+.facts dt { font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 2px 0 0; font-size: 16px; font-weight: 500; }
+.sheet-actions, .detail-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.btn-primary { background: var(--ink); border-color: var(--ink); color: #fdfcf9; }
+.btn:active { transform: translateY(1px); }
+.detail-note { margin: 12px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+.detail a { color: var(--accent); }
+.detail-note a { color: var(--accent); }
+
+/* roads */
+.roads {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 2px 2px 6px;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+.road {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  min-width: 148px;
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+}
+.road[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.road-name { display: block; font-size: 14px; font-weight: 600; }
+.road-count { display: block; margin-top: 3px; font-size: 12.5px; color: var(--muted); }
+
+/* list */
+.list { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--card); }
+.row {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 13px;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--line);
+  font: inherit;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+.row:first-child { border-top: 0; }
+.row.is-sel { background: #efeade; }
+.row.is-dim { opacity: .38; }
+.row-no { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.row-mid { min-width: 0; }
+.row-area { font-size: 14px; }
+.row-meta { font-size: 12.5px; color: var(--muted); }
+.row-right { text-align: right; }
+.row-price { font-size: 14px; font-variant-numeric: tabular-nums; }
+.row-status { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.row-status .dot { width: 7px; height: 7px; border-radius: 50%; }
+
+/* 3D stage */
+.stage {
+  position: relative;
+  background: #10141d;
+  border: 1px solid #0b0e14;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.open3d {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 190px;
+  padding: 26px 16px;
+  background: #10141d;
+  color: #f3efe6;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+.open3d-main { font-size: 16px; font-weight: 600; }
+.open3d-sub { font-size: 12.5px; color: #8e97a8; }
+.stage-canvas { height: 420px; width: 100%; touch-action: none; }
+.stage-canvas canvas { display: block; width: 100%; height: 100%; }
+.compass {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(243,239,230,.35);
+  display: grid;
+  place-items: center;
+  color: #f3efe6;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(16,20,29,.55);
+}
+.compass-dial { position: absolute; inset: 0; transform-origin: 50% 50%; }
+.compass-dial::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  width: 2px;
+  height: 12px;
+  background: #e8b04b;
+  border-radius: 1px;
+  transform: translateX(-50%);
+}
+.compass-n { position: absolute; top: 17px; left: 50%; transform: translateX(-50%); font-size: 9px; letter-spacing: .04em; }
+.compass-needle {
+  position: absolute;
+  bottom: 10px;
+  width: 2px;
+  height: 13px;
+  background: #e8b04b;
+  border-radius: 1px;
+  transform-origin: 50% 50%;
+}
+.stage-hud {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  gap: 6px;
+}
+.chip {
+  appearance: none;
+  border: 1px solid rgba(243,239,230,.35);
+  background: rgba(16,20,29,.55);
+  color: #f3efe6;
+  font: inherit;
+  font-size: 12.5px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: #f3efe6; color: #10141d; border-color: #f3efe6; }
+.sun {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 10px 12px 12px;
+  background: linear-gradient(to top, rgba(9,12,18,.92), rgba(9,12,18,0));
+  color: #f3efe6;
+}
+.sun-row { display: flex; align-items: center; gap: 10px; font-size: 12.5px; }
+.sun-row label { color: #aab2c2; }
+.sun-row input[type="range"] { flex: 1; accent-color: #e8b04b; }
+.sun-row output { font-variant-numeric: tabular-nums; min-width: 46px; text-align: right; }
+.sun-presets { display: flex; gap: 6px; margin-top: 8px; }
+.sun-presets button {
+  appearance: none;
+  border: 1px solid rgba(243,239,230,.28);
+  background: transparent;
+  color: #e6e1d6;
+  font: inherit;
+  font-size: 12px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.sun-presets button[aria-pressed="true"] { background: #f3efe6; color: #10141d; border-color: #f3efe6; }
+
+/* footer */
+.foot {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.foot a { color: var(--accent); }
+
+@media (min-width: 640px) {
+  .wrap { padding: 28px 24px 48px; }
+  .hd-title { font-size: 36px; }
+  .facts { grid-template-columns: repeat(4, 1fr); }
+  .stage-canvas { height: 500px; }
+}
+
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="hd">
+    <p class="hd-kicker">Gruha Nirman</p>
+    <h1 class="hd-title" id="projectName">E Airport City</h1>
+    <p class="hd-sub" id="projectSub"></p>
+    <p class="hd-status" id="statusLine"></p>
+  </header>
+
+  <p class="stamp" id="stamp"></p>
+
+  <section class="block">
+    <div class="block-head">
+      <h2>The layout</h2>
+      <p class="hint">Tap a plot</p>
+    </div>
+    <div class="plan" id="plan"></div>
+    <ul class="legend" id="legend"></ul>
+  </section>
+
+  <section class="detail" id="detail" aria-live="polite"></section>
+
+  <section class="block">
+    <div class="block-head">
+      <h2>By road</h2>
+      <p class="hint">What fronts what</p>
+    </div>
+    <div class="roads" id="roads"></div>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <h2>The plots</h2>
+      <p class="hint" id="listCount"></p>
+    </div>
+    <div class="list" id="list"></div>
+  </section>
+
+  <section class="block" id="stageBlock">
+    <div class="block-head">
+      <h2>The layout in 3D</h2>
+      <p class="hint">Drag to turn, tap a plot</p>
+    </div>
+    <div class="stage" id="stage">
+      <button class="open3d" id="open3d" type="button">
+        <span class="open3d-main">Open in 3D</span>
+        <span class="open3d-sub">About 600 KB, loads only when you tap</span>
+      </button>
+      <div class="stage-canvas" id="stageCanvas" hidden></div>
+      <div class="compass" id="compass" hidden><span class="compass-dial" id="compassDial"><span class="compass-n">N</span></span></div>
+      <div class="stage-hud" id="stageHud" hidden>
+        <button type="button" class="chip" id="planToggle" aria-pressed="false">Plan view</button>
+        <button type="button" class="chip" id="resetView">Reset</button>
+      </div>
+      <div class="sun" id="sun" hidden>
+        <div class="sun-row">
+          <label for="sunRange">Sun</label>
+          <input type="range" id="sunRange" min="375" max="1110" step="4" value="720" aria-label="Time of day">
+          <output id="sunOut">12:00</output>
+        </div>
+        <div class="sun-presets" id="sunPresets">
+          <button type="button" data-time="480">8:00 am</button>
+          <button type="button" data-time="720">Noon</button>
+          <button type="button" data-time="1048">5:28 pm</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot" id="foot"></footer>
+</main>
+
+<script type="text/plain" id="scene-source">
+// The 3D layout. Imported only when the reader taps "Open in 3D".
+// Plots are extruded from the same polygons the flat plan draws, coloured by status.
+
+import * as THREE from 'https://unpkg.com/three@0.161.0/build/three.module.min.js';
+
+const S = 0.06;      // drawing units to scene units
+const H = 0.55;      // plot height
+const COLOURS = {
+  available: '#2f7d4f',
+  held: '#b57a12',
+  sold: '#5b6472',
+  'not-released': '#3b4a6b',
+};
+const SELECTED = '#1f8f86';
+
+export function createScene({ mount, data, onSelect, onCompass }) {
+  const { w, h } = data.sheet;
+  const cx = w / 2;
+  const cz = h / 2;
+  const wx = (x) => (x - cx) * S;
+  const wz = (y) => (y - cz) * S;
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  mount.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color('#10141d');
+  scene.fog = new THREE.Fog('#10141d', 90, 190);
+
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 600);
+
+  // lights
+  const hemi = new THREE.HemisphereLight('#9fb4d8', '#241f1a', 0.7);
+  scene.add(hemi);
+  const ambient = new THREE.AmbientLight('#dfe7f5', 0.25);
+  scene.add(ambient);
+  const sun = new THREE.DirectionalLight('#fff4e2', 2);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024);
+  sun.shadow.camera.left = -34;
+  sun.shadow.camera.right = 34;
+  sun.shadow.camera.top = 34;
+  sun.shadow.camera.bottom = -34;
+  sun.shadow.camera.near = 1;
+  sun.shadow.camera.far = 220;
+  sun.shadow.bias = -0.0012;
+  scene.add(sun);
+  scene.add(sun.target);
+
+  // ground and base plate
+  const ground = new THREE.Mesh(
+    new THREE.PlaneGeometry(300, 300),
+    new THREE.MeshStandardMaterial({ color: '#151a24', roughness: 1 }),
+  );
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.y = -0.62;
+  ground.receiveShadow = true;
+  scene.add(ground);
+
+  const plate = new THREE.Mesh(
+    new THREE.BoxGeometry(w * S + 5, 0.6, h * S + 5),
+    new THREE.MeshStandardMaterial({ color: '#242c3d', roughness: 0.95 }),
+  );
+  plate.position.y = -0.31;
+  plate.receiveShadow = true;
+  scene.add(plate);
+
+  // roads
+  const roadMat = new THREE.MeshStandardMaterial({ color: '#2b3344', roughness: 0.9 });
+  const road = data.sheet.road;
+  const mainRoad = new THREE.Mesh(new THREE.BoxGeometry((road.x2 - road.x1) * S, 0.08, road.width * S), roadMat);
+  mainRoad.position.set(wx((road.x1 + road.x2) / 2), 0.04, wz(road.y));
+  mainRoad.receiveShadow = true;
+  scene.add(mainRoad);
+  for (const cross of data.sheet.crossRoads) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(cross.width * S, 0.08, (h - 80) * S), roadMat);
+    m.position.set(wx(cross.x), 0.04, wz(h / 2));
+    m.receiveShadow = true;
+    scene.add(m);
+  }
+
+  // plots
+  const plots = new Map();
+  const labelGroup = new THREE.Group();
+  scene.add(labelGroup);
+
+  for (const plot of data.plots) {
+    const shape = new THREE.Shape();
+    plot.polygon.forEach(([x, y], i) => {
+      const X = wx(x);
+      const Y = -wz(y);
+      if (i === 0) shape.moveTo(X, Y);
+      else shape.lineTo(X, Y);
+    });
+    shape.closePath();
+    const geometry = new THREE.ExtrudeGeometry(shape, { depth: H, bevelEnabled: false });
+    geometry.rotateX(-Math.PI / 2);
+
+    const base = COLOURS[plot.status] || COLOURS.available;
+    const material = new THREE.MeshStandardMaterial({ color: base, roughness: 0.82, metalness: 0.02 });
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    mesh.userData.plot = plot.no;
+    mesh.userData.base = base;
+    scene.add(mesh);
+
+    const edges = new THREE.LineSegments(
+      new THREE.EdgesGeometry(geometry),
+      new THREE.LineBasicMaterial({ color: '#0a0d13', transparent: true, opacity: 0.5 }),
+    );
+    mesh.add(edges);
+
+    const xs = plot.polygon.map(([x]) => x);
+    const ys = plot.polygon.map(([, y]) => y);
+    const centre = new THREE.Vector3(
+      wx((Math.min(...xs) + Math.max(...xs)) / 2),
+      H + 0.5,
+      wz((Math.min(...ys) + Math.max(...ys)) / 2),
+    );
+    const label = makeLabel(plot.no);
+    label.position.copy(centre);
+    labelGroup.add(label);
+
+    plots.set(plot.no, { mesh, material, geometry, centre, plot, label });
+  }
+
+  function makeLabel(text, { font = 'bold 74px -apple-system, system-ui, sans-serif', height = 1.5 } = {}) {
+    const measure = document.createElement('canvas').getContext('2d');
+    measure.font = font;
+    const pad = 22;
+    const w = Math.ceil(measure.measureText(text).width + pad * 2);
+    const h = 128;
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    ctx.font = font;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.lineWidth = 10;
+    ctx.strokeStyle = 'rgba(8,11,17,.85)';
+    ctx.strokeText(text, w / 2, h / 2 + 2);
+    ctx.fillStyle = '#fdfcf8';
+    ctx.fillText(text, w / 2, h / 2 + 2);
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.anisotropy = 4;
+    const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, transparent: true, depthTest: false }));
+    sprite.scale.set((height * w) / h, height, 1);
+    sprite.renderOrder = 5;
+    return sprite;
+  }
+
+  // selection outline and dimensions
+  const outlineMat = new THREE.LineBasicMaterial({ color: '#fdfcf8', transparent: true, opacity: 0.95 });
+  const dimMat = new THREE.LineBasicMaterial({ color: '#f3efe6', transparent: true, opacity: 0.85 });
+  const dimGroup = new THREE.Group();
+  dimGroup.visible = false;
+  scene.add(dimGroup);
+
+  let outline = null;
+  let dimLabelA = null;
+  let dimLabelB = null;
+
+  function drawDimensions(no) {
+    while (dimGroup.children.length) {
+      const child = dimGroup.children.pop();
+      child.geometry?.dispose?.();
+      if (child.material?.map) child.material.map.dispose();
+      child.material?.dispose?.();
+    }
+    if (outline) {
+      scene.remove(outline);
+      outline.geometry.dispose();
+      outline = null;
+    }
+    const entry = plots.get(no);
+    if (!entry) return;
+
+    const { plot } = entry;
+    const ring = plot.polygon.map(([x, y]) => new THREE.Vector3(wx(x), H + 0.03, wz(y)));
+    ring.push(ring[0].clone());
+    outline = new THREE.Line(new THREE.BufferGeometry().setFromPoints(ring), outlineMat);
+    scene.add(outline);
+
+    // frontage along the first edge, depth along the second, each pulled clear
+    // of the plot on the side away from its centre
+    const xsAll = plot.polygon.map(([x]) => x);
+    const ysAll = plot.polygon.map(([, yy]) => yy);
+    const centre = new THREE.Vector3(wx((Math.min(...xsAll) + Math.max(...xsAll)) / 2), 0, wz((Math.min(...ysAll) + Math.max(...ysAll)) / 2));
+    const y = H + 0.06;
+
+    const pull = (p1, p2, dist) => {
+      const dir = new THREE.Vector3().subVectors(p2, p1).setY(0).normalize();
+      const normal = new THREE.Vector3(-dir.z, 0, dir.x);
+      const mid = p1.clone().add(p2).multiplyScalar(0.5);
+      if (normal.dot(new THREE.Vector3().subVectors(centre, mid).setY(0)) > 0) normal.negate();
+      return normal.multiplyScalar(dist);
+    };
+
+    const a = ring[0];
+    const b = ring[1];
+    const c = ring[2];
+    const frontage = pull(a, b, 1.6);
+    const depth = pull(b, c, 1.6);
+
+    const a1 = a.clone().add(frontage).setY(y);
+    const b1 = b.clone().add(frontage).setY(y);
+    const b2 = b.clone().add(depth).setY(y);
+    const c2 = c.clone().add(depth).setY(y);
+
+    dimGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([a1, b1]), dimMat));
+    dimGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([b2, c2]), dimMat));
+    dimGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([a.clone().setY(y), a1]), dimMat));
+    dimGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([b.clone().setY(y), b1]), dimMat));
+    dimGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([b.clone().setY(y), b2]), dimMat));
+    dimGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([c.clone().setY(y), c2]), dimMat));
+
+    dimLabelA = makeLabel(`${plot.frontageFt} ft`, { font: 'bold 58px -apple-system, system-ui, sans-serif', height: 1.5 });
+    dimLabelA.position.copy(a1.clone().add(b1).multiplyScalar(0.5)).add(new THREE.Vector3(0, 0.4, 0));
+    dimLabelB = makeLabel(`${plot.depthFt} ft`, { font: 'bold 58px -apple-system, system-ui, sans-serif', height: 1.5 });
+    dimLabelB.position.copy(b2.clone().add(c2).multiplyScalar(0.5)).add(new THREE.Vector3(0, 0.4, 0));
+    dimGroup.add(dimLabelA, dimLabelB);
+    dimGroup.visible = planView;
+  }
+
+  // camera rig
+  const state = { selectedNo: null };
+  const raycaster = new THREE.Raycaster();
+  const HOME = { phi: 0.72, theta: -1.0 };
+  const view = { radius: 70, phi: HOME.phi, theta: HOME.theta, target: new THREE.Vector3(0, H * 0.5, 0) };
+  const desired = { radius: 70, phi: HOME.phi, theta: HOME.theta, target: new THREE.Vector3(0, H * 0.5, 0) };
+
+  // Distance at which the whole layout sits inside the frame for this angle and
+  // aspect: project the corners and shrink until they fit.
+  function fitRadius(theta, phi) {
+    const corners = [];
+    const hw = (w * S) / 2 + 1.2;
+    const hd = (h * S) / 2 + 1.2;
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) for (const y of [0, H]) corners.push(new THREE.Vector3(sx * hw, y, sz * hd));
+    const dir = new THREE.Vector3(Math.sin(phi) * Math.sin(theta), Math.cos(phi), Math.sin(phi) * Math.cos(theta));
+    const probe = new THREE.PerspectiveCamera(camera.fov, camera.aspect, 0.1, 2000);
+    let lo = 8;
+    let hi = 600;
+    for (let i = 0; i < 26; i++) {
+      const r = (lo + hi) / 2;
+      probe.position.copy(dir).multiplyScalar(r);
+      probe.lookAt(0, 0, 0);
+      probe.updateMatrixWorld();
+      probe.updateProjectionMatrix();
+      let fits = true;
+      for (const corner of corners) {
+        const p = corner.clone().project(probe);
+        if (Math.abs(p.x) > 0.9 || Math.abs(p.y) > 0.88 || p.z > 1) { fits = false; break; }
+      }
+      if (fits) hi = r; else lo = r;
+    }
+    return hi;
+  }
+  let planView = false;
+
+  let lastBearing = 999;
+  let lastFrame = performance.now();
+  function applyCamera() {
+    const now = performance.now();
+    const dt = Math.min(0.1, (now - lastFrame) / 1000);
+    lastFrame = now;
+    const k = 1 - Math.exp(-dt * 6.5);
+    view.radius += (desired.radius - view.radius) * k;
+    view.phi += (desired.phi - view.phi) * k;
+    view.theta += (desired.theta - view.theta) * k;
+    view.target.lerp(desired.target, k);
+    const sinPhi = Math.sin(view.phi);
+    camera.position.set(
+      view.target.x + view.radius * sinPhi * Math.sin(view.theta),
+      view.target.y + view.radius * Math.cos(view.phi),
+      view.target.z + view.radius * sinPhi * Math.cos(view.theta),
+    );
+    camera.lookAt(view.target);
+    sun.target.position.copy(view.target);
+    const yaw = Math.atan2(camera.position.x - view.target.x, camera.position.z - view.target.z);
+    const bearing = -(yaw * 180) / Math.PI;
+    if (Math.abs(bearing - lastBearing) > 0.6) {
+      lastBearing = bearing;
+      onCompass?.(bearing);
+    }
+  }
+
+  // pointer: drag to turn, tap to pick
+  let dragging = false;
+  let moved = 0;
+  let lastX = 0;
+  let lastY = 0;
+
+  const canvas = renderer.domElement;
+  canvas.style.touchAction = 'none';
+
+  canvas.addEventListener('pointerdown', (e) => {
+    dragging = true;
+    moved = 0;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX;
+    const dy = e.clientY - lastY;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    moved += Math.abs(dx) + Math.abs(dy);
+    if (moved < 4) return;
+    desired.theta -= dx * 0.006;
+    desired.phi = Math.min(1.45, Math.max(0.12, desired.phi - dy * 0.006));
+    view.theta = desired.theta;
+    view.phi = desired.phi;
+    planView = false;
+    dimGroup.visible = false;
+  });
+  canvas.addEventListener('pointerup', (e) => {
+    dragging = false;
+    if (moved > 8) return;
+    const rect = canvas.getBoundingClientRect();
+    const point = new THREE.Vector2(
+      ((e.clientX - rect.left) / rect.width) * 2 - 1,
+      -((e.clientY - rect.top) / rect.height) * 2 + 1,
+    );
+    raycaster.setFromCamera(point, camera);
+    const hits = raycaster.intersectObjects([...plots.values()].map((p) => p.mesh), false);
+    if (hits.length) {
+      const no = hits[0].object.userData.plot;
+      if (no) onSelect?.(no);
+    }
+  });
+  canvas.addEventListener('pointercancel', () => {
+    dragging = false;
+  });
+  canvas.addEventListener(
+    'wheel',
+    (e) => {
+      e.preventDefault();
+      desired.radius = Math.min(110, Math.max(12, desired.radius + e.deltaY * 0.03));
+    },
+    { passive: false },
+  );
+
+  // sizing
+  function resize() {
+    const width = mount.clientWidth || 360;
+    const height = mount.clientHeight || 380;
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+  }
+  const observer = new ResizeObserver(() => {
+    resize();
+    if (!state.selectedNo && !planView) {
+      desired.radius = fitRadius(desired.theta, desired.phi);
+      view.radius = desired.radius;
+    }
+  });
+  observer.observe(mount);
+  resize();
+  desired.radius = fitRadius(HOME.theta, HOME.phi);
+  view.radius = desired.radius;
+
+  // sun by clock time
+  // Vizag in December: the sun is up from about 6:15 to 17:28, so the arc is
+  // anchored on those two times and the slider reads the same clock the site does.
+  const SUNRISE = 375;
+  const SUNSET = 1048;
+  function setSun(minutes) {
+    const t = Math.min(1, Math.max(0, (minutes - SUNRISE) / (SUNSET - SUNRISE)));
+    const azimuth = (0.5 - t) * 2.5;
+    const elevation = Math.max(0.02, Math.sin(Math.PI * t) * 0.95);
+    const distance = 80;
+    sun.position.set(
+      view.target.x + Math.sin(azimuth) * Math.cos(elevation) * distance,
+      Math.sin(elevation) * distance,
+      view.target.z + Math.cos(azimuth) * Math.cos(elevation) * distance,
+    );
+    const low = 1 - Math.min(1, Math.sin(elevation) * 2.2);
+    sun.intensity = 0.55 + 2.1 * Math.sin(elevation);
+    sun.color.set(new THREE.Color('#fff6e8').lerp(new THREE.Color('#ff9a52'), Math.max(0, low)));
+    hemi.intensity = 0.5 + 0.5 * Math.sin(elevation);
+    ambient.intensity = 0.22 + 0.14 * Math.sin(elevation);
+    mount.dataset.sun = `${minutes} i=${sun.intensity.toFixed(2)} el=${(elevation * 57.3).toFixed(0)} pos=${sun.position.x.toFixed(0)},${sun.position.y.toFixed(0)},${sun.position.z.toFixed(0)}`;
+  }
+
+  function focusPlot(no) {
+    state.selectedNo = no;
+    const entry = plots.get(no);
+    if (!entry) return;
+    desired.target.copy(entry.centre).setY(H * 0.5);
+    if (!planView) {
+      desired.radius = Math.min(31, fitRadius(desired.theta, 0.9));
+      desired.phi = 0.9;
+    } else {
+      desired.radius = fitRadius(0, 0.26) * 1.06;
+      desired.theta = 0;
+      desired.phi = 0.26;
+      desired.target.set(0, H * 0.5, 0);
+    }
+    for (const [key, value] of plots) {
+      const on = key === no;
+      value.material.color.set(on ? SELECTED : value.mesh.userData.base);
+      value.material.emissive.set(on ? '#0d3b38' : '#000000');
+    }
+    drawDimensions(no);
+  }
+
+  function highlight(nos) {
+    for (const [key, value] of plots) {
+      const dim = nos && !nos.includes(key);
+      value.material.opacity = dim ? 0.35 : 1;
+      value.material.transparent = Boolean(dim);
+      value.label.material.opacity = dim ? 0.3 : 1;
+      value.material.needsUpdate = true;
+    }
+  }
+
+  function setPlanView(on) {
+    planView = on;
+    dimGroup.visible = on && dimGroup.children.length > 0;
+    if (on) {
+      desired.theta = 0;
+      desired.phi = 0.26;
+      desired.radius = fitRadius(0, 0.26) * 1.06;
+      desired.target.set(0, H * 0.5, 0);
+    } else {
+      desired.phi = HOME.phi;
+      desired.radius = fitRadius(desired.theta, HOME.phi);
+    }
+  }
+
+  function resetView() {
+    planView = false;
+    dimGroup.visible = false;
+    desired.theta = HOME.theta;
+    desired.phi = HOME.phi;
+    desired.radius = fitRadius(HOME.theta, HOME.phi);
+    desired.target.set(0, H * 0.5, 0);
+  }
+
+  let running = true;
+  function frame() {
+    if (!running) return;
+    applyCamera();
+    renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  }
+  frame();
+
+  return {
+    setSun,
+    setPlanView,
+    focusPlot,
+    highlight,
+    resetView,
+    dispose() {
+      running = false;
+      observer.disconnect();
+      renderer.dispose();
+      mount.innerHTML = '';
+    },
+  };
+}
+
+</script>
+<script type="module">
+
+const sceneText = document.getElementById('scene-source').textContent;
+window.__sceneUrl = URL.createObjectURL(new Blob([sceneText], { type: 'text/javascript' }));
+const LAYOUT = {"project":{"id":"airport","name":"E Airport City","area":"Denkada, Vizag","approvals":"VMRDA 89/2020/1167 · RERA P02270065681","ratePerSqYd":16500,"premiumPerSqYd":200},"sheet":{"w":760,"h":480,"road":{"x1":30,"x2":730,"y":330,"width":14,"label":"30 ft road"},"crossRoads":[{"x":250,"width":10},{"x":480,"width":10}],"stamp":"INDICATIVE PLOT PLAN · NOT TO SCALE · THE REGISTERED LAYOUT PLAN GOVERNS","source":"The indicative plot plan drawn on gruhanirman.com today. The registered VMRDA layout plan governs."},"status":{"asAt":"2026-12-12","kind":"sample","note":"Sample status, not a live feed.","confirmName":"Sivendra Kumar","confirmPhone":"+91 95813 41969","confirmPhoneRaw":"+919581341969"},"legend":[{"key":"available","label":"Available"},{"key":"held","label":"Held"},{"key":"sold","label":"Sold"},{"key":"not-released","label":"Not released"}],"roads":[{"id":"main","name":"30 ft road","detail":"Frontage for every plot","plots":["01","02","03","04","05","06","07","08","09","10","11","12"]},{"id":"west","name":"West block","detail":"Plots 01, 02, 07, 08","plots":["01","02","07","08"]},{"id":"middle","name":"Middle block","detail":"Plots 03, 04, 09, 10","plots":["03","04","09","10"]},{"id":"east","name":"East block","detail":"Plots 05, 06, 11, 12","plots":["05","06","11","12"]}],"plots":[{"no":"01","areaSqYd":167,"frontageFt":30,"depthFt":50,"facing":"South","corner":true,"premium":true,"status":"available","price":2788900,"polygon":[[42,60],[120,60],[120,310],[42,310]]},{"no":"02","areaSqYd":167,"frontageFt":30,"depthFt":50,"facing":"South","corner":false,"premium":false,"status":"held","price":2755500,"polygon":[[128,60],[206,60],[206,310],[128,310]]},{"no":"03","areaSqYd":183,"frontageFt":30,"depthFt":55,"facing":"South","corner":false,"premium":false,"status":"available","price":3019500,"polygon":[[300,60],[378,60],[378,310],[300,310]]},{"no":"04","areaSqYd":183,"frontageFt":30,"depthFt":55,"facing":"South","corner":false,"premium":false,"status":"sold","price":3019500,"polygon":[[386,60],[464,60],[464,310],[386,310]]},{"no":"05","areaSqYd":200,"frontageFt":30,"depthFt":60,"facing":"South","corner":false,"premium":false,"status":"available","price":3300000,"polygon":[[558,60],[636,60],[636,310],[558,310]]},{"no":"06","areaSqYd":200,"frontageFt":30,"depthFt":60,"facing":"South","corner":true,"premium":true,"status":"not-released","price":3340000,"polygon":[[644,60],[722,60],[722,310],[644,310]]},{"no":"07","areaSqYd":150,"frontageFt":27,"depthFt":50,"facing":"North","corner":true,"premium":true,"status":"available","price":2505000,"polygon":[[42,352],[120,352],[120,444],[42,444]]},{"no":"08","areaSqYd":150,"frontageFt":27,"depthFt":50,"facing":"North","corner":false,"premium":true,"status":"sold","price":2505000,"polygon":[[128,352],[206,352],[206,444],[128,444]]},{"no":"09","areaSqYd":167,"frontageFt":30,"depthFt":50,"facing":"North","corner":false,"premium":true,"status":"held","price":2788900,"polygon":[[300,352],[378,352],[378,444],[300,444]]},{"no":"10","areaSqYd":183,"frontageFt":30,"depthFt":55,"facing":"North","corner":false,"premium":true,"status":"available","price":3056100,"polygon":[[386,352],[464,352],[464,444],[386,444]]},{"no":"11","areaSqYd":200,"frontageFt":30,"depthFt":60,"facing":"North","corner":false,"premium":true,"status":"not-released","price":3340000,"polygon":[[558,352],[636,352],[636,444],[558,444]]},{"no":"12","areaSqYd":167,"frontageFt":30,"depthFt":50,"facing":"North","corner":true,"premium":true,"status":"available","price":2788900,"polygon":[[644,352],[722,352],[722,444],[644,444]]}]};
+
+// E Airport City, plot picker. Phone first: the flat plan and the plot list render
+// from data/layout.json with no 3D at all. Three.js loads only when the reader taps
+// "Open in 3D".
+
+const STATUS = {
+  available: { label: 'Available', colour: '#2f7d4f' },
+  held: { label: 'Held', colour: '#b57a12' },
+  sold: { label: 'Sold', colour: '#5b6472' },
+  'not-released': { label: 'Not released', colour: '#3b4a6b' },
+};
+
+const state = { data: null, selected: null, road: null, scene: null, loading: false, planView: false };
+
+const $ = (id) => document.getElementById(id);
+const money = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
+const inr = (n) => money.format(n);
+const dateLabel = (iso) => {
+  const d = new Date(`${iso}T00:00:00`);
+  return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+};
+
+function pageUrl() {
+  return location.href.split('#')[0];
+}
+
+function statusOf(plot) {
+  return STATUS[plot.status] || STATUS.available;
+}
+
+// ---------- plan ----------------------------------------------------------
+
+function renderPlan() {
+  const d = state.data;
+  const { w, h, road, crossRoads } = d.sheet;
+  const parts = [];
+
+  parts.push(`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Layout of ${d.plots.length} plots around a ${road.label}">`);
+  parts.push(`<rect x="0" y="0" width="${w}" height="${h}" fill="#f7f4ee"/>`);
+  parts.push(`<rect x="10" y="10" width="${w - 20}" height="${h - 20}" fill="none" stroke="#c9c1b2" stroke-width="1.2"/>`);
+  parts.push(`<rect x="${road.x1}" y="${road.y - road.width / 2}" width="${road.x2 - road.x1}" height="${road.width}" fill="#ddd6c8"/>`);
+  for (const c of crossRoads) {
+    parts.push(`<rect x="${c.x - c.width / 2}" y="40" width="${c.width}" height="${h - 80}" fill="#ddd6c8"/>`);
+  }
+
+  for (const p of d.plots) {
+    const pts = p.polygon.map(([x, y]) => `${x},${y}`).join(' ');
+    const s = statusOf(p);
+    parts.push(
+      `<polygon class="plot" data-no="${p.no}" tabindex="0" points="${pts}" fill="${s.colour}" stroke="#f7f4ee" stroke-width="1.6"/>`,
+    );
+  }
+
+  for (const p of d.plots) {
+    const ys = p.polygon.map(([, y]) => y);
+    const xs = p.polygon.map(([x]) => x);
+    const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
+    const cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+    parts.push(`<text class="plot-num" x="${cx}" y="${cy + 8}" text-anchor="middle" fill="#fdfcf8">${p.no}</text>`);
+  }
+
+  // north arrow, up the page, the same orientation the sheet uses
+  parts.push(`<g aria-hidden="true"><circle cx="712" cy="42" r="19" fill="#f7f4ee" stroke="#182032" stroke-width="1.2"/>`);
+  parts.push(`<path d="M712 52 L706 34 L712 38 L718 34 Z" fill="#182032"/>`);
+  parts.push(`<text x="712" y="28" text-anchor="middle" font-size="13" fill="#182032" font-family="inherit">N</text></g>`);
+  parts.push('</svg>');
+
+  const plan = $('plan');
+  plan.innerHTML = parts.join('');
+  plan.querySelectorAll('.plot').forEach((el) => {
+    el.addEventListener('click', () => select(el.dataset.no, 'plan'));
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(el.dataset.no, 'plan'); }
+    });
+  });
+  paintPlan();
+}
+
+function paintPlan() {
+  const sel = state.selected;
+  const roadPlots = state.road ? state.data.roads.find((r) => r.id === state.road)?.plots : null;
+  $('plan').querySelectorAll('.plot').forEach((el) => {
+    const no = el.dataset.no;
+    el.classList.toggle('is-sel', no === sel);
+    el.classList.toggle('is-dim', Boolean(roadPlots) && !roadPlots.includes(no));
+  });
+}
+
+// ---------- legend --------------------------------------------------------
+
+function renderLegend() {
+  const counts = state.data.plots.reduce((a, p) => ((a[p.status] = (a[p.status] || 0) + 1), a), {});
+  $('legend').innerHTML = state.data.legend
+    .map(
+      (item) =>
+        `<li><span class="swatch" style="background:${statusOf({ status: item.key }).colour}"></span>${item.label} <b>${counts[item.key] || 0}</b></li>`,
+    )
+    .join('');
+}
+
+// ---------- roads ---------------------------------------------------------
+
+function renderRoads() {
+  const d = state.data;
+  $('roads').innerHTML = d.roads
+    .map((r) => {
+      const plots = d.plots.filter((p) => r.plots.includes(p.no));
+      const free = plots.filter((p) => p.status === 'available').length;
+      const pressed = state.road === r.id ? 'true' : 'false';
+      return `<button class="road" type="button" data-road="${r.id}" aria-pressed="${pressed}">
+        <span class="road-name">${r.name}</span>
+        <span class="road-count">${plots.length} plots · ${free} available</span>
+      </button>`;
+    })
+    .join('');
+  $('roads').querySelectorAll('.road').forEach((el) => {
+    el.addEventListener('click', () => {
+      state.road = state.road === el.dataset.road ? null : el.dataset.road;
+      renderRoads();
+      renderList();
+      paintPlan();
+      if (state.scene) state.scene.highlight(state.road ? state.data.roads.find((r) => r.id === state.road).plots : null);
+    });
+  });
+}
+
+// ---------- list ----------------------------------------------------------
+
+function renderList() {
+  const d = state.data;
+  const roadPlots = state.road ? d.roads.find((r) => r.id === state.road)?.plots : null;
+  $('listCount').textContent = roadPlots ? `${roadPlots.length} of ${d.plots.length} plots` : `${d.plots.length} plots`;
+  $('list').innerHTML = d.plots
+    .map((p) => {
+      const s = statusOf(p);
+      const dim = roadPlots && !roadPlots.includes(p.no) ? ' is-dim' : '';
+      const sel = p.no === state.selected ? ' is-sel' : '';
+      return `<button class="row${dim}${sel}" type="button" data-no="${p.no}">
+        <span class="row-no">${p.no}</span>
+        <span class="row-mid">
+          <span class="row-area">${p.areaSqYd} sq yd</span>
+          <span class="row-meta">${p.facing} facing${p.corner ? ' · corner' : ''}</span>
+        </span>
+        <span class="row-right">
+          <span class="row-price">${inr(p.price)}</span>
+          <span class="row-status"><span class="dot" style="background:${s.colour}"></span>${s.label}</span>
+        </span>
+      </button>`;
+    })
+    .join('');
+  $('list').querySelectorAll('.row').forEach((el) => {
+    el.addEventListener('click', () => select(el.dataset.no, 'list'));
+  });
+}
+
+// ---------- detail card ---------------------------------------------------
+
+function renderDetail() {
+  const d = state.data;
+  const el = $('detail');
+  const st = d.status;
+
+  if (!state.selected) {
+    el.className = 'detail is-empty';
+    el.innerHTML = `Tap a plot on the plan, or a row in the list, to see its number, area, price, facing and status.`;
+    return;
+  }
+
+  const p = d.plots.find((x) => x.no === state.selected);
+  const s = statusOf(p);
+  el.className = 'detail';
+  el.innerHTML = `
+    <div class="detail-head">
+      <div>
+        <p class="detail-kicker">Plot</p>
+        <p class="detail-no">${p.no}</p>
+      </div>
+      <span class="status-chip"><span class="dot" style="background:${s.colour}"></span>${s.label}</span>
+    </div>
+    <dl class="facts">
+      <div><dt>Area</dt><dd>${p.areaSqYd} sq yd</dd></div>
+      <div><dt>Price</dt><dd>${inr(p.price)}</dd></div>
+      <div><dt>Facing</dt><dd>${p.facing}${p.corner ? ' · corner' : ''}</dd></div>
+      <div><dt>Size</dt><dd>${p.frontageFt} × ${p.depthFt} ft</dd></div>
+    </dl>
+    <div class="detail-actions">
+      <button class="btn btn-primary" type="button" id="see3d">See it in 3D</button>
+      <a class="btn" id="share" href="${shareHref(p)}" target="_blank" rel="noopener">Share on WhatsApp</a>
+    </div>
+    <p class="detail-note">${priceNote(p)}<br>Status as at ${dateLabel(st.asAt)} · ${st.note.toLowerCase()} Confirm with
+      <a href="tel:${st.confirmPhoneRaw}">${st.confirmName}, ${st.confirmPhone}</a> before you commit to a plot.</p>`;
+
+  $('see3d').addEventListener('click', () => {
+    open3D(p.no);
+    $('stageBlock').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+}
+
+function priceNote(p) {
+  const d = state.data;
+  const base = `${p.areaSqYd} sq yd × ${inr(d.project.ratePerSqYd)} a sq yd`;
+  if (!p.premium) return `${base}.`;
+  const why = p.corner ? 'corner plot' : `${p.facing.toLowerCase()} facing`;
+  return `${base}, plus ${inr(d.project.premiumPerSqYd)} a sq yd for a ${why}.`;
+}
+
+function shareHref(p) {
+  const s = statusOf(p);
+  const text = [
+    `${state.data.project.name}, ${state.data.project.area}`,
+    `Plot ${p.no} · ${p.areaSqYd} sq yd · ${inr(p.price)} · ${s.label}`,
+    pageUrl(),
+  ].join('\n');
+  return `https://wa.me/?text=${encodeURIComponent(text)}`;
+}
+
+function select(no, from) {
+  state.selected = no;
+  renderDetail();
+  renderList();
+  paintPlan();
+  if (state.scene) state.scene.focusPlot(no);
+  if (from !== 'plan') {
+    const el = $('detail');
+    const rect = el.getBoundingClientRect();
+    if (rect.top < 0 || rect.top > window.innerHeight - 120) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}
+
+// ---------- 3D ------------------------------------------------------------
+
+async function open3D(focusNo) {
+  const btn = $('open3d');
+  if (state.scene) {
+    if (focusNo) state.scene.focusPlot(focusNo);
+    return;
+  }
+  if (state.loading) return;
+  state.loading = true;
+  btn.disabled = true;
+  btn.querySelector('.open3d-main').textContent = 'Loading the 3D…';
+
+  try {
+    const { createScene } = await import(window.__sceneUrl);
+    const mount = $('stageCanvas');
+    mount.hidden = false;
+    state.scene = createScene({
+      mount,
+      data: state.data,
+      onSelect: (no) => select(no, 'scene'),
+      onCompass: (deg) => {
+        $('compassDial').style.transform = `rotate(${deg}deg)`;
+      },
+    });
+    btn.remove();
+    $('stageHud').hidden = false;
+    $('compass').hidden = false;
+    $('sun').hidden = false;
+    setSun(Number($('sunRange').value));
+    if (focusNo) state.scene.focusPlot(focusNo);
+  } catch (error) {
+    btn.disabled = false;
+    btn.querySelector('.open3d-main').textContent = 'The 3D could not start';
+    btn.querySelector('.open3d-sub').textContent = 'The plan and the list above still work.';
+    console.error(error);
+  } finally {
+    state.loading = false;
+  }
+}
+
+function setSun(minutes) {
+  const h = Math.floor(minutes / 60);
+  const m = String(minutes % 60).padStart(2, '0');
+  $('sunOut').textContent = `${h}:${m}`;
+  $('sunRange').value = String(minutes);
+  $('sunPresets').querySelectorAll('button').forEach((b) => {
+    b.setAttribute('aria-pressed', Number(b.dataset.time) === minutes ? 'true' : 'false');
+  });
+  if (state.scene) state.scene.setSun(minutes);
+}
+
+// ---------- boot ----------------------------------------------------------
+
+async function boot() {
+  const data = LAYOUT;
+  state.data = data;
+
+  document.title = `${data.project.name} · plots`;
+  $('projectName').textContent = data.project.name;
+  $('projectSub').textContent = `${data.project.area} · ${data.project.approvals}`;
+  $('statusLine').innerHTML = `Status as at <strong>${dateLabel(data.status.asAt)}</strong> · ${data.status.note} Confirm with ${data.status.confirmName}, ${data.status.confirmPhone}.`;
+  $('stamp').textContent = data.sheet.stamp;
+  $('foot').innerHTML = `<p>Plot sizes and prices here are sample data built from the indicative plot plan. ${data.sheet.source}</p>
+    <p>Status as at ${dateLabel(data.status.asAt)}. Confirm with <a href="tel:${data.status.confirmPhoneRaw}">${data.status.confirmName}, ${data.status.confirmPhone}</a> before you commit to a plot.</p>`;
+
+  renderPlan();
+  renderLegend();
+  renderRoads();
+  renderList();
+  renderDetail();
+
+  $('open3d').addEventListener('click', () => open3D());
+  $('sunRange').addEventListener('input', (e) => setSun(Number(e.target.value)));
+  $('sunPresets').querySelectorAll('button').forEach((b) => {
+    b.addEventListener('click', () => setSun(Number(b.dataset.time)));
+  });
+  $('planToggle').addEventListener('click', () => {
+    state.planView = !state.planView;
+    $('planToggle').setAttribute('aria-pressed', String(state.planView));
+    if (state.scene) state.scene.setPlanView(state.planView);
+  });
+  $('resetView').addEventListener('click', () => {
+    state.planView = false;
+    $('planToggle').setAttribute('aria-pressed', 'false');
+    if (state.scene) state.scene.resetView();
+  });
+}
+
+boot();
+
+</script>
+</body>
+</html>

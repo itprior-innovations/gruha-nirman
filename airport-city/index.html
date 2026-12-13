@@ -552,6 +552,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 .foot { padding: var(--s5) 0 var(--s7); font-size: var(--t1); color: var(--muted); border-top: 1px solid var(--rule); }
 .foot p + p { margin-top: var(--s2); }
 .foot-build { letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.75; }
+.foot-build .nb { white-space: nowrap; }
 .foot a { color: var(--accent); }
 
 .load-error { padding: var(--s3) 0; color: var(--muted); font-size: var(--t2); }
@@ -1693,7 +1694,7 @@ async function boot() {
   $('stamp').textContent = data.sheet.stamp;
   $('foot').innerHTML = `<p>Approvals: ${data.project.approvals}. Plot sizes and prices here are sample data built from the indicative plot plan. ${data.sheet.source}</p>
     <p>Status as at ${dateLabel(data.status.asAt)}. Confirm with <a href="mailto:${data.contact.email}">${data.contact.name}</a>, ${data.contact.email}, <a href="${data.contact.site}">${data.contact.site.replace(/^https?:\/\//, '')}</a>, before you commit to a plot.</p>
-    <p class="foot-build">Build 3 · 13 Dec 2026, 8:05 pm IST · airport-city</p>`;
+    <p class="foot-build">Build 4 · 13 Dec 2026, 8:10 pm IST · <span class="nb">airport-city</span></p>`;
 
   renderPlan();
   renderLegend();

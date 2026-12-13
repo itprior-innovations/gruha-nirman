@@ -1519,6 +1519,9 @@ function select(no, from) {
   const el = $('detail');
   const rect = el.getBoundingClientRect();
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // A link that opens on a plot ('boot') lands where the page opens; the reader
+  // asked for the page, not for a jump down it.
+  if (from === 'boot') return;
   if (from !== 'plan' && (rect.top < 0 || rect.top > window.innerHeight - 120)) {
     el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
   } else if (rect.top > window.innerHeight || rect.bottom < 0) {
@@ -1690,7 +1693,7 @@ async function boot() {
   $('stamp').textContent = data.sheet.stamp;
   $('foot').innerHTML = `<p>Approvals: ${data.project.approvals}. Plot sizes and prices here are sample data built from the indicative plot plan. ${data.sheet.source}</p>
     <p>Status as at ${dateLabel(data.status.asAt)}. Confirm with <a href="mailto:${data.contact.email}">${data.contact.name}</a>, ${data.contact.email}, <a href="${data.contact.site}">${data.contact.site.replace(/^https?:\/\//, '')}</a>, before you commit to a plot.</p>
-    <p class="foot-build">Build 2 · 13 Dec 2026, 8:00 pm IST · airport-city</p>`;
+    <p class="foot-build">Build 3 · 13 Dec 2026, 8:05 pm IST · airport-city</p>`;
 
   renderPlan();
   renderLegend();
@@ -1736,7 +1739,7 @@ async function boot() {
   });
 
   const start = plotFromHash();
-  if (start && state.data.plots.some((plot) => plot.no === start)) select(start, 'plan');
+  if (start && state.data.plots.some((plot) => plot.no === start)) select(start, 'boot');
 
   window.addEventListener('hashchange', () => {
     const no = plotFromHash();

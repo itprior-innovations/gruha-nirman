@@ -454,7 +454,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 }
 .open3d:hover { background: rgba(243, 239, 230, 0.06); }
 .open3d-main { font-family: 'Instrument Serif', Georgia, serif; font-size: var(--t3); }
-.open3d-sub { font-size: var(--t1); letter-spacing: 0.06em; text-transform: uppercase; color: rgba(243, 239, 230, 0.66); }
+.open3d-sub { font-size: var(--t1); letter-spacing: 0.06em; text-transform: uppercase; color: rgba(243, 239, 230, 0.66); text-wrap: balance; }
 .open3d.is-error .open3d-main { color: #f3efe6; }
 
 .compass {
@@ -606,6 +606,9 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   .row { grid-template-columns: 3rem minmax(0, 1fr) auto; gap: var(--s2); }
   .row-mid .row-meta { display: none; }
   .block-head h2 { font-size: var(--t3); }
+  /* A phone has no room for a title and its hint side by side: the title was
+     breaking mid-phrase to leave space for the instruction. Stack them. */
+  .block-head { flex-direction: column; align-items: flex-start; gap: var(--s1); }
 }
 
 </style>
@@ -661,7 +664,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
     <div class="stage" id="stage">
       <button class="open3d" id="open3d" type="button">
         <span class="open3d-main">Open in 3D</span>
-        <span class="open3d-sub">About 660 KB, loads only when you tap</span>
+        <span class="open3d-sub">660 KB, loads only when you tap</span>
       </button>
       <div class="stage-canvas" id="stageCanvas" hidden></div>
       <div class="compass" id="compass" hidden><span class="compass-dial" id="compassDial"><span class="compass-n">N</span></span></div>
@@ -1695,7 +1698,7 @@ async function boot() {
   $('stamp').textContent = data.sheet.stamp;
   $('foot').innerHTML = `<p>Approvals: ${data.project.approvals}. Plot sizes and prices here are sample data built from the indicative plot plan. ${data.sheet.source}</p>
     <p>Status as at ${dateLabel(data.status.asAt)}. Confirm with <a href="mailto:${data.contact.email}">${data.contact.name}</a>, ${data.contact.email}, <a href="${data.contact.site}">${data.contact.site.replace(/^https?:\/\//, '')}</a>, before you commit to a plot.</p>
-    <p class="foot-build">Build 5 · 13 Dec 2026, 8:15 pm IST · <span class="nb">airport-city</span></p>`;
+    <p class="foot-build">Build 6 · 13 Dec 2026, 8:20 pm IST · <span class="nb">airport-city</span></p>`;
 
   renderPlan();
   renderLegend();

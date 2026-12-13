@@ -92,6 +92,12 @@ body {
 h1, h2, h3, p, ul, dl, dd, dt { margin: 0; }
 ul { list-style: none; padding: 0; }
 
+/* The hidden attribute has to win. Several controls below carry a display rule
+   of their own (.stage-hud is flex, .compass is grid), and a display rule beats
+   the browser's [hidden] default, so they were painted and clickable before the
+   3D loaded - on top of the button that opens it. One rule keeps them hidden. */
+[hidden] { display: none !important; }
+
 a { color: var(--accent); text-underline-offset: 3px; }
 a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   outline: 2px solid var(--ink);
@@ -538,10 +544,14 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   color: var(--ink);
 }
 .help ul { margin-top: var(--s1); padding-left: var(--s3); list-style: disc; }
+/* A closed help section shows its heading and nothing else; without this the
+   closed panel still reserved its body's height and left a blank gap. */
+.help:not([open]) ul { display: none; }
 .help li { margin-bottom: var(--s1); max-width: 60ch; }
 
 .foot { padding: var(--s5) 0 var(--s7); font-size: var(--t1); color: var(--muted); border-top: 1px solid var(--rule); }
 .foot p + p { margin-top: var(--s2); }
+.foot-build { letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.75; }
 .foot a { color: var(--accent); }
 
 .load-error { padding: var(--s3) 0; color: var(--muted); font-size: var(--t2); }
@@ -673,7 +683,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   </section>
 
   <section class="block reveal">
-    <details class="help">
+    <details class="help" open>
       <summary>How to read this page</summary>
       <ul>
         <li>The colours are each plot's status. The counts beside them are the whole layout.</li>
@@ -1506,10 +1516,16 @@ function select(no, from) {
   if (state.scene) state.scene.focusPlot(no);
   syncHash(no);
   updateStartOver();
-  if (from !== 'plan') {
-    const el = $('detail');
-    const rect = el.getBoundingClientRect();
-    if (rect.top < 0 || rect.top > window.innerHeight - 120) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const el = $('detail');
+  const rect = el.getBoundingClientRect();
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (from !== 'plan' && (rect.top < 0 || rect.top > window.innerHeight - 120)) {
+    el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
+  } else if (rect.top > window.innerHeight || rect.bottom < 0) {
+    // A plan tap that leaves the card entirely off screen changes only a
+    // hairline above the fold, so the tap reads as dead. Bring the card's near
+    // edge in and leave the plan where the reader was looking.
+    el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'nearest' });
   }
 }
 
@@ -1673,7 +1689,8 @@ async function boot() {
   $('plateNote').innerHTML = `Status as at <strong>${dateLabel(data.status.asAt)}</strong> · ${data.status.note}`;
   $('stamp').textContent = data.sheet.stamp;
   $('foot').innerHTML = `<p>Approvals: ${data.project.approvals}. Plot sizes and prices here are sample data built from the indicative plot plan. ${data.sheet.source}</p>
-    <p>Status as at ${dateLabel(data.status.asAt)}. Confirm with <a href="mailto:${data.contact.email}">${data.contact.name}</a>, ${data.contact.email}, <a href="${data.contact.site}">${data.contact.site.replace(/^https?:\/\//, '')}</a>, before you commit to a plot.</p>`;
+    <p>Status as at ${dateLabel(data.status.asAt)}. Confirm with <a href="mailto:${data.contact.email}">${data.contact.name}</a>, ${data.contact.email}, <a href="${data.contact.site}">${data.contact.site.replace(/^https?:\/\//, '')}</a>, before you commit to a plot.</p>
+    <p class="foot-build">Build 2 · 13 Dec 2026, 8:00 pm IST · airport-city</p>`;
 
   renderPlan();
   renderLegend();

@@ -1745,7 +1745,7 @@ function renderDetail() {
       <a class="btn" id="share" href="${shareHref(p)}" target="_blank" rel="noopener">Share on WhatsApp</a>
     </div>
     <p class="detail-back"><a href="#plan" id="backToPlan">Back to the plan</a></p>
-    <p class="detail-note">${priceNote(p)}<br>Status as at ${dateLabel(st.asAt)} · ${st.note.toLowerCase()}
+    <p class="detail-note">${priceNote(p)}<br>Plot statuses last checked ${dateLabel(st.asAt)} · ${st.note.toLowerCase()}
       ${contactLink()} before you commit to a plot.</p>`;
 
   $('see3d').addEventListener('click', () => {
@@ -2131,11 +2131,11 @@ async function boot() {
   document.title = `${data.project.name} · plots`;
   $('projectName').textContent = data.project.name;
   $('projectSub').textContent = data.project.area;
-  $('plateNote').innerHTML = `Status as at <strong>${dateLabel(data.status.asAt)}</strong> · ${data.status.note}`;
+  $('plateNote').innerHTML = `Plot statuses last checked <strong>${dateLabel(data.status.asAt)}</strong> · ${data.status.note}`;
   $('stamp').textContent = data.sheet.stamp;
   $('foot').innerHTML = `<p>Approvals: ${data.project.approvals}. Plot sizes and prices here are sample data built from the indicative plot plan. ${data.sheet.source}</p>
-    <p>Status as at ${dateLabel(data.status.asAt)}. Confirm with <a href="mailto:${data.contact.email}">${data.contact.name}</a>, ${data.contact.email}, <a href="${data.contact.site}">${data.contact.site.replace(/^https?:\/\//, '')}</a>, before you commit to a plot.</p>
-    <p class="foot-build">Updated <span id="footUpdated">—</span> · <span class="nb">airport-city</span></p>`;
+    <p>Plot statuses last checked ${dateLabel(data.status.asAt)} by ${data.contact.name}. Confirm with <a href="mailto:${data.contact.email}">${data.contact.name}</a>, ${data.contact.email}, <a href="${data.contact.site}">${data.contact.site.replace(/^https?:\/\//, '')}</a>, before you commit to a plot.</p>
+    <p class="foot-build">Page updated <span id="footUpdated">—</span> · <span class="nb">airport-city</span></p>`;
 
   renderPlan();
   renderLegend();

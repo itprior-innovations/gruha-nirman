@@ -566,6 +566,13 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 .tour-step { margin: 0 0 var(--s1); font-size: var(--t1); letter-spacing: 0.1em; text-transform: uppercase; color: rgba(243, 239, 230, 0.62); }
 .tour-title { margin: 0 0 var(--s1); font-family: 'Instrument Serif', Georgia, serif; font-size: var(--t3); font-weight: 400; }
 .tour-line { margin: 0; font-size: var(--t2); line-height: 1.55; max-width: 58ch; text-wrap: pretty; }
+.tour-dots { display: flex; gap: var(--s1); margin: 0 0 var(--s2); }
+.tour-dots button { appearance: none; background: none; border: 0; padding: 0; min-width: 44px; min-height: 44px; margin: -12px 0; display: grid; place-items: center; cursor: pointer; }
+.tour-dots button span { display: block; width: 24px; height: 2px; background: rgba(243, 239, 230, 0.3); transition: background var(--d-state) var(--ease); }
+.tour-dots button:hover span { background: rgba(243, 239, 230, 0.6); }
+.tour-dots button[aria-current='true'] span { background: #f3efe6; }
+.tour-next { margin: var(--s2) 0 0; }
+.tour-next button { appearance: none; background: none; border: 0; padding: 0; min-height: 44px; color: #f3efe6; font: inherit; font-size: var(--t1); letter-spacing: 0.06em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 @media (max-width: 720px) {
   .tour-copy { padding: var(--s2); }
 }
@@ -725,10 +732,14 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
           </div>
         </div>
       </div>
-      <div class="tour-copy" id="tourCopy" hidden aria-live="polite">
-        <p class="tour-step" id="tourStep"></p>
-        <p class="tour-title" id="tourTitle"></p>
-        <p class="tour-line" id="tourLine"></p>
+      <div class="tour-copy" id="tourCopy" hidden>
+        <div class="tour-dots" id="tourDots" role="group" aria-label="Walkthrough steps"></div>
+        <div id="tourText" aria-live="polite">
+          <p class="tour-step" id="tourStep"></p>
+          <p class="tour-title" id="tourTitle"></p>
+          <p class="tour-line" id="tourLine"></p>
+        </div>
+        <p class="tour-next" id="tourNext" hidden><button type="button" id="tourPlan">Pick a plot on the plan</button></p>
       </div>
     </div>
     </div>
@@ -1348,7 +1359,7 @@ export function createScene({ mount, data, onSelect, onCompass, onChange }) {
         for (const [x, y] of entry.plot.polygon) marks.push(new THREE.Vector3(wx(x), H, wz(y)));
         desired.radius = fitRadiusFor(marks, desired.theta, desired.phi, desired.radius, desired.target);
       } else {
-        desired.radius = portrait ? 34 : 26;
+        desired.radius = portrait ? 46 : 30;
         desired.phi = 0.55;
         desired.theta = -0.45;
         dimGroup.visible = false;
@@ -1933,6 +1944,8 @@ function setBeat(index) {
   const plotNo = beat.mode === 'plot' ? tourPlotNo() : beat.mode === 'corner' ? cornerNo() : null;
   const plot = plotNo ? state.data.plots.find((p) => p.no === plotNo) : null;
   $('tourStep').textContent = `Step ${index + 1} of ${TOUR_BEATS.length}`;
+  [...$('tourDots').children].forEach((btn, i) => btn.setAttribute('aria-current', String(i === index)));
+  $('tourNext').hidden = index !== TOUR_BEATS.length - 1;
   $('tourTitle').textContent = beat.title;
   $('tourLine').textContent = beat.line(state.data, plot);
   if (state.scene) state.scene.walkTo({ mode: beat.mode, plot: plotNo || undefined });
@@ -1956,10 +1969,29 @@ function queueTourScroll() {
   });
 }
 
+// The beats are also a list: a reader can see how long the walk is and jump to
+// the one they care about instead of scrolling through the others.
+function buildTourDots() {
+  const box = $('tourDots');
+  if (box.children.length) return;
+  TOUR_BEATS.forEach((beat, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.setAttribute('aria-label', `Step ${i + 1}: ${beat.title}`);
+    btn.innerHTML = '<span></span>';
+    btn.addEventListener('click', () => {
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: tourOffset(i), behavior: calm ? 'auto' : 'smooth' });
+    });
+    box.appendChild(btn);
+  });
+}
+
 function startTour(focusNo) {
   state.tourOn = true;
   $('tour').classList.add('is-on');
   $('tourCopy').hidden = false;
+  buildTourDots();
   state.beat = -1;
   if (focusNo) state.tourPlot = focusNo;
   setBeat(0);
@@ -2086,6 +2118,9 @@ async function boot() {
   });
 
   revealOnScroll();
+  $('tourPlan').addEventListener('click', () => {
+    $('plan').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  });
   window.addEventListener('scroll', queueTourScroll, { passive: true });
   window.addEventListener('resize', () => {
     measureTopbar();

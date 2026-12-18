@@ -556,6 +556,9 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 .tour.is-on { height: 400vh; }
 .tour.is-on .stage { position: sticky; top: var(--topbar-h, 0px); height: calc(100vh - var(--topbar-h, 0px)); display: flex; flex-direction: column; }
 .tour.is-on .stage-canvas { flex: 1 1 auto; height: auto; min-height: 0; }
+/* The copy never shrinks: the canvas gives up height instead, so nothing in the
+   caption can be pushed past the bottom of the screen. */
+.tour.is-on .tour-copy { flex: 0 0 auto; }
 
 .tour-copy {
   padding: var(--s2) var(--s3) var(--s3);
@@ -571,7 +574,20 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 .tour-dots button span { display: block; width: 24px; height: 2px; background: rgba(243, 239, 230, 0.3); transition: background var(--d-state) var(--ease); }
 .tour-dots button:hover span { background: rgba(243, 239, 230, 0.6); }
 .tour-dots button[aria-current='true'] span { background: #f3efe6; }
-.tour-next { margin: var(--s2) 0 0; }
+/* The drawing rides beside the line only where it is big enough to read: at
+   phone width its dimension labels are illegible, and a drawing you cannot read
+   is decoration. On a phone the card below carries it at full size. */
+.tour-axo { display: none; margin: var(--s2) 0 0; }
+@media (min-width: 720px) {
+  .tour-axo { display: block; }
+  .tour-axo svg { display: block; width: 100%; max-width: 300px; height: auto; }
+}
+.tour-axo figcaption { display: none; }
+@media (min-width: 720px) {
+  .tour-copy.has-axo { display: grid; grid-template-columns: minmax(0, 1fr) 260px; column-gap: var(--s4); align-items: end; }
+  .tour-copy.has-axo .tour-dots, .tour-copy.has-axo #tourText, .tour-copy.has-axo .tour-next { grid-column: 1; }
+  .tour-copy.has-axo .tour-axo { grid-column: 2; grid-row: 1 / span 3; align-self: center; margin: 0; }
+}
 .tour-next button { appearance: none; background: none; border: 0; padding: 0; min-height: 44px; color: #f3efe6; font: inherit; font-size: var(--t1); letter-spacing: 0.06em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 @media (max-width: 720px) {
   .tour-copy { padding: var(--s2); }
@@ -739,6 +755,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
           <p class="tour-title" id="tourTitle"></p>
           <p class="tour-line" id="tourLine"></p>
         </div>
+        <div class="tour-axo" id="tourAxo" hidden></div>
         <p class="tour-next" id="tourNext" hidden><button type="button" id="tourPlan">Pick a plot on the plan</button></p>
       </div>
     </div>
@@ -1641,7 +1658,7 @@ function axonometric(p) {
   const ly = by + uy * 14 + 4;
   const xs = poly.map((q) => q[0]).concat([ax, bx, lx - 22, lx + 22]);
   const ys = poly.map((q) => q[1] + h).concat([ay, by, ly + 6, ...poly.map((q) => q[1])]);
-  const pad = 26;
+  const pad = 30;
   const minX = Math.min(...xs) - pad;
   const maxX = Math.max(...xs) + pad;
   const minY = Math.min(...ys) - pad;
@@ -1946,6 +1963,11 @@ function setBeat(index) {
   $('tourStep').textContent = `Step ${index + 1} of ${TOUR_BEATS.length}`;
   [...$('tourDots').children].forEach((btn, i) => btn.setAttribute('aria-current', String(i === index)));
   $('tourNext').hidden = index !== TOUR_BEATS.length - 1;
+  const axo = $('tourAxo');
+  const withDrawing = beat.mode === 'plot' && plot;
+  axo.hidden = !withDrawing;
+  axo.innerHTML = withDrawing ? axonometric(plot) : '';
+  $('tourCopy').classList.toggle('has-axo', Boolean(withDrawing));
   $('tourTitle').textContent = beat.title;
   $('tourLine').textContent = beat.line(state.data, plot);
   if (state.scene) state.scene.walkTo({ mode: beat.mode, plot: plotNo || undefined });
@@ -2139,7 +2161,13 @@ async function boot() {
   });
 
   const start = plotFromHash();
-  if (start && state.data.plots.some((plot) => plot.no === start)) select(start, 'boot');
+  if (start && state.data.plots.some((plot) => plot.no === start)) {
+    select(start, 'boot');
+    // A shared plot link is a request to see that plot explained, so it opens
+    // the walk on that plot. Every other beat is still one step mark away.
+    state.tourPlot = start;
+    open3D(start);
+  }
 
   window.addEventListener('hashchange', () => {
     const no = plotFromHash();

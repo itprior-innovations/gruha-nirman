@@ -531,6 +531,28 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 }
 .sun-presets button[aria-pressed='true'] { background: #f3efe6; color: #10141d; border-color: #f3efe6; }
 
+/* ---------- the walkthrough ---------- */
+
+/* Scroll is the presentation: the stage pins and the camera moves to where the
+   next question is answered. Four beats, one sentence each. */
+.tour { position: relative; }
+.tour.is-on { height: 400vh; }
+.tour.is-on .stage { position: sticky; top: var(--topbar-h, 0px); height: calc(100vh - var(--topbar-h, 0px)); display: flex; flex-direction: column; }
+.tour.is-on .stage-canvas { flex: 1 1 auto; height: auto; min-height: 0; }
+
+.tour-copy {
+  padding: var(--s2) var(--s3) var(--s3);
+  background: #10141d;
+  border-top: 1px solid rgba(243, 239, 230, 0.18);
+  color: #f3efe6;
+}
+.tour-step { margin: 0 0 var(--s1); font-size: var(--t1); letter-spacing: 0.1em; text-transform: uppercase; color: rgba(243, 239, 230, 0.62); }
+.tour-title { margin: 0 0 var(--s1); font-family: 'Instrument Serif', Georgia, serif; font-size: var(--t3); font-weight: 400; }
+.tour-line { margin: 0; font-size: var(--t2); line-height: 1.55; max-width: 58ch; text-wrap: pretty; }
+@media (max-width: 720px) {
+  .tour-copy { padding: var(--s2); }
+}
+
 /* ---------- help, footer, start over ---------- */
 
 .help { margin-top: var(--s3); font-size: var(--t1); color: var(--muted); }
@@ -659,31 +681,39 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   <section class="block reveal" id="stageBlock">
     <div class="block-head">
       <h2>The layout in 3D</h2>
-      <p class="hint">Drag to turn, pinch to zoom, tap a plot</p>
+      <p class="hint" id="stageHint">Scroll to walk it · drag to look around · tap a plot</p>
     </div>
+    <div class="tour" id="tour">
     <div class="stage" id="stage">
       <button class="open3d" id="open3d" type="button">
-        <span class="open3d-main">Open in 3D</span>
+        <span class="open3d-main">Walk the layout</span>
         <span class="open3d-sub">660 KB, loads only when you tap</span>
       </button>
-      <div class="stage-canvas" id="stageCanvas" hidden></div>
-      <div class="compass" id="compass" hidden><span class="compass-dial" id="compassDial"><span class="compass-n">N</span></span></div>
-      <div class="stage-hud" id="stageHud" hidden>
-        <button type="button" class="chip" id="planToggle" aria-pressed="false">Plan view</button>
-        <button type="button" class="chip" id="resetView" aria-label="Reset the view and clear the selected plot">Reset view</button>
-      </div>
-      <div class="sun" id="sun" hidden>
-        <div class="sun-row">
-          <label for="sunRange">Sun</label>
-          <input type="range" id="sunRange" min="375" max="1110" step="1" value="720" aria-label="Time of day">
-          <output id="sunOut">12:00</output>
+      <div class="stage-canvas" id="stageCanvas" hidden>
+        <div class="compass" id="compass" hidden><span class="compass-dial" id="compassDial"><span class="compass-n">N</span></span></div>
+        <div class="stage-hud" id="stageHud" hidden>
+          <button type="button" class="chip" id="planToggle" aria-pressed="false">Plan view</button>
+          <button type="button" class="chip" id="resetView" aria-label="Reset the view and clear the selected plot">Reset view</button>
         </div>
-        <div class="sun-presets" id="sunPresets">
-          <button type="button" data-time="480">8:00 am</button>
-          <button type="button" data-time="720">Noon</button>
-          <button type="button" data-time="1048">5:28 pm</button>
+        <div class="sun" id="sun" hidden>
+          <div class="sun-row">
+            <label for="sunRange">Sun</label>
+            <input type="range" id="sunRange" min="375" max="1110" step="1" value="720" aria-label="Time of day">
+            <output id="sunOut">12:00</output>
+          </div>
+          <div class="sun-presets" id="sunPresets">
+            <button type="button" data-time="480">8:00 am</button>
+            <button type="button" data-time="720">Noon</button>
+            <button type="button" data-time="1048">5:28 pm</button>
+          </div>
         </div>
       </div>
+      <div class="tour-copy" id="tourCopy" hidden aria-live="polite">
+        <p class="tour-step" id="tourStep"></p>
+        <p class="tour-title" id="tourTitle"></p>
+        <p class="tour-line" id="tourLine"></p>
+      </div>
+    </div>
     </div>
   </section>
 
@@ -965,6 +995,7 @@ export function createScene({ mount, data, onSelect, onCompass, onChange }) {
     return hi;
   }
   let planView = false;
+  let lastStep = null;
 
   let lastBearing = 999;
   let lastViewTag = '';
@@ -1107,6 +1138,12 @@ export function createScene({ mount, data, onSelect, onCompass, onChange }) {
   }
   const observer = new ResizeObserver(() => {
     resize();
+    // A walkthrough beat owns the camera: the stage growing to full height is a
+    // resize, and fitting the whole layout would throw the beat away.
+    if (lastStep) {
+      walkTo(lastStep);
+      return;
+    }
     if (!state.selectedNo && !planView) {
       desired.radius = fitRadius(desired.theta, desired.phi);
       view.radius = desired.radius;
@@ -1142,6 +1179,7 @@ export function createScene({ mount, data, onSelect, onCompass, onChange }) {
 
   function focusPlot(no) {
     state.selectedNo = no;
+    labelGroup.visible = true;
     const entry = plots.get(no);
     if (!entry) return;
     desired.target.copy(entry.centre).setY(H * 0.5);
@@ -1232,10 +1270,66 @@ export function createScene({ mount, data, onSelect, onCompass, onChange }) {
   }
   frame();
 
+  // Guided beats for the scroll walkthrough. Each beat puts the camera where one
+  // question gets answered: the road you arrive on, the rows, a single plot, the
+  // corner. The page owns the words; the scene owns the geometry.
+  function walkTo(step = {}) {
+    planView = false;
+    lastStep = step;
+    // A phone is a tall, narrow frame: the same distance that frames a beat on a
+    // desktop crops it on a phone, so the beats read the aspect and move closer.
+    const portrait = camera.aspect < 1;
+    if (step.mode === 'road') {
+      // On the road itself, low, looking down it: the arrival an agent would
+      // describe first.
+      desired.target.set(wx(road.x1 + (portrait ? 130 : 140)), H * 0.4, wz(road.y));
+      desired.radius = portrait ? 30 : 32;
+      desired.phi = portrait ? 1.22 : 1.26;
+      desired.theta = -Math.PI / 2;
+      dimGroup.visible = false;
+      // A close view cuts plot numbers in half at the frame edge, which reads as
+      // a broken drawing. The numbers come back for the beats that are about them.
+      labelGroup.visible = false;
+    } else if (step.mode === 'plot' || step.mode === 'corner') {
+      const entry = plots.get(step.plot);
+      if (!entry) return;
+      desired.target.copy(entry.centre).setY(H * 0.5);
+      if (step.mode === 'plot') {
+        desired.radius = portrait ? 28 : 20;
+        desired.phi = 0.9;
+        desired.theta = -0.9;
+        drawDimensions(step.plot);
+        dimGroup.visible = true;
+        labelGroup.visible = true;
+      } else {
+        desired.radius = portrait ? 34 : 26;
+        desired.phi = 0.55;
+        desired.theta = -0.45;
+        dimGroup.visible = false;
+        labelGroup.visible = false;
+        // The corner beat names a plot, so that plot is the one coloured.
+        for (const [key, value] of plots) {
+          const on = key === step.plot;
+          value.material.color.set(on ? SELECTED : value.mesh.userData.base);
+          value.material.emissive.set(on ? '#0d3b38' : '#000000');
+          value.material.needsUpdate = true;
+        }
+      }
+    } else {
+      desired.target.set(0, H * 0.5, 0);
+      desired.theta = HOME.theta;
+      desired.phi = HOME.phi;
+      desired.radius = fitRadius(HOME.theta, HOME.phi);
+      dimGroup.visible = false;
+      labelGroup.visible = true;
+    }
+  }
+
   return {
     setSun,
     setPlanView,
     focusPlot,
+    walkTo,
     highlight,
     resetView,
     clearSelection,
@@ -1267,7 +1361,7 @@ const STATUS = {
   'not-released': { label: 'Not released', colour: '#3b4a6b' },
 };
 
-const state = { data: null, selected: null, road: null, scene: null, loading: false, planView: false, sun: 720 };
+const state = { data: null, selected: null, road: null, scene: null, loading: false, planView: false, sun: 720, tourOn: false, beat: -1, tourPlot: null };
 const SUN_DEFAULT = 720;
 
 const $ = (id) => document.getElementById(id);
@@ -1521,6 +1615,16 @@ function select(no, from) {
   if (state.scene) state.scene.focusPlot(no);
   syncHash(no);
   updateStartOver();
+  if (from === 'scene' && state.tourOn) {
+    // Tapping a plot in the walkthrough is the agent walking you over to it, not
+    // a jump out of the tour: go to the plot beat with that plot in the camera.
+    state.tourPlot = no;
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (state.beat !== 2) window.scrollTo({ top: tourOffset(2), behavior: calm ? 'auto' : 'smooth' });
+    state.beat = -1;
+    setBeat(2);
+    return;
+  }
   const el = $('detail');
   const rect = el.getBoundingClientRect();
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1595,7 +1699,7 @@ async function open3D(focusNo) {
     $('compass').hidden = false;
     $('sun').hidden = false;
     setSun(Number($('sunRange').value));
-    if (focusNo) state.scene.focusPlot(focusNo);
+    startTour(focusNo);
   } catch (error) {
     console.error(error);
     const noWebgl = !document.createElement('canvas').getContext('webgl2') && !document.createElement('canvas').getContext('webgl');
@@ -1623,6 +1727,111 @@ function setSun(minutes) {
   updateStartOver();
 }
 
+// ---------- the walkthrough ----------------------------------------------
+
+// Scroll is the presentation, not a video behind it: four beats, each one line,
+// and the camera goes to the thing the line is about.
+const TOUR_BEATS = [
+  {
+    mode: 'road',
+    title: 'The road in',
+    line: (d) => `You turn off the main road onto the ${d.sheet.road.label}, and it runs the length of the layout. Every plot fronts it.`,
+  },
+  {
+    mode: 'rows',
+    title: 'Two rows, three blocks',
+    line: (d) => `Six plots on each side of the road, in three blocks split by two cross roads. 01 to 06 face south, 07 to 12 face north.`,
+  },
+  {
+    mode: 'plot',
+    title: 'One plot, up close',
+    line: (d, plot) =>
+      plot
+        ? `Plot ${plot.no}: ${plot.frontageFt} ft frontage, ${plot.depthFt} ft deep, ${plot.areaSqYd} sq yd, facing ${plot.facing.toLowerCase()}. ${inr(plot.price)}.`
+        : '',
+  },
+  {
+    mode: 'corner',
+    title: 'The corners',
+    line: (d) => `Corner and north-facing plots carry +${inr(d.project.premiumPerSqYd)} per sq yd. ${cornerList(d)} are corner plots.`,
+  },
+];
+
+function cornerList(d) {
+  const nos = d.plots.filter((p) => p.corner).map((p) => p.no);
+  if (nos.length < 2) return nos.join('');
+  return `${nos.slice(0, -1).join(', ')} and ${nos[nos.length - 1]}`;
+}
+
+function tourPlotNo() {
+  if (state.tourPlot) return state.tourPlot;
+  const free = state.data.plots.find((p) => p.status === 'available');
+  return (free || state.data.plots[0]).no;
+}
+
+// The corner beat shows a real corner plot, not a made-up one: the last corner
+// plot that is still available.
+function cornerNo() {
+  const corners = state.data.plots.filter((p) => p.corner && p.status === 'available');
+  return (corners[corners.length - 1] || state.data.plots[state.data.plots.length - 1]).no;
+}
+
+function tourSpan() {
+  const tour = $('tour');
+  return Math.max(1, tour.offsetHeight - window.innerHeight);
+}
+
+function tourOffset(index) {
+  const tour = $('tour');
+  const top = tour.getBoundingClientRect().top + window.scrollY;
+  return top + tourSpan() * (index / TOUR_BEATS.length + 0.02);
+}
+
+function setBeat(index) {
+  if (!state.tourOn || index === state.beat) return;
+  state.beat = index;
+  const beat = TOUR_BEATS[index];
+  const plotNo = beat.mode === 'plot' ? tourPlotNo() : beat.mode === 'corner' ? cornerNo() : null;
+  const plot = plotNo ? state.data.plots.find((p) => p.no === plotNo) : null;
+  $('tourStep').textContent = `Step ${index + 1} of ${TOUR_BEATS.length}`;
+  $('tourTitle').textContent = beat.title;
+  $('tourLine').textContent = beat.line(state.data, plot);
+  if (state.scene) state.scene.walkTo({ mode: beat.mode, plot: plotNo || undefined });
+  updateStartOver();
+}
+
+function onTourScroll() {
+  if (!state.tourOn) return;
+  const tour = $('tour');
+  const p = Math.min(0.9999, Math.max(0, -tour.getBoundingClientRect().top / tourSpan()));
+  setBeat(Math.min(TOUR_BEATS.length - 1, Math.floor(p * TOUR_BEATS.length)));
+}
+
+let tourTick = false;
+function queueTourScroll() {
+  if (tourTick) return;
+  tourTick = true;
+  requestAnimationFrame(() => {
+    tourTick = false;
+    onTourScroll();
+  });
+}
+
+function startTour(focusNo) {
+  state.tourOn = true;
+  $('tour').classList.add('is-on');
+  $('tourCopy').hidden = false;
+  state.beat = -1;
+  if (focusNo) state.tourPlot = focusNo;
+  setBeat(0);
+  if (focusNo) {
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: tourOffset(2), behavior: calm ? 'auto' : 'smooth' });
+    state.beat = -1;
+    setBeat(2);
+  }
+}
+
 // ---------- start over ----------------------------------------------------
 
 // Has the page moved away from how it opened? Any of these means a reader could
@@ -1630,8 +1839,14 @@ function setSun(minutes) {
 function drifted() {
   if (state.selected || state.road || state.planView) return true;
   if (Number(state.sun) !== SUN_DEFAULT) return true;
-  if (state.scene && !state.scene.isHome()) return true;
+  if (state.scene && !state.tourOn && !state.scene.isHome()) return true;
   return false;
+}
+
+function measureTopbar() {
+  const bar = $('topbar');
+  if (!bar) return;
+  document.documentElement.style.setProperty('--topbar-h', `${bar.offsetHeight}px`);
 }
 
 function updateStartOver() {
@@ -1698,7 +1913,7 @@ async function boot() {
   $('stamp').textContent = data.sheet.stamp;
   $('foot').innerHTML = `<p>Approvals: ${data.project.approvals}. Plot sizes and prices here are sample data built from the indicative plot plan. ${data.sheet.source}</p>
     <p>Status as at ${dateLabel(data.status.asAt)}. Confirm with <a href="mailto:${data.contact.email}">${data.contact.name}</a>, ${data.contact.email}, <a href="${data.contact.site}">${data.contact.site.replace(/^https?:\/\//, '')}</a>, before you commit to a plot.</p>
-    <p class="foot-build">Build 6 · 13 Dec 2026, 8:20 pm IST · <span class="nb">airport-city</span></p>`;
+    <p class="foot-build">Build 7 · 18 Dec 2026, 1:45 pm IST · <span class="nb">airport-city</span></p>`;
 
   renderPlan();
   renderLegend();
@@ -1732,6 +1947,12 @@ async function boot() {
   });
 
   revealOnScroll();
+  window.addEventListener('scroll', queueTourScroll, { passive: true });
+  window.addEventListener('resize', () => {
+    measureTopbar();
+    queueTourScroll();
+  });
+  measureTopbar();
 
   $('startOver').addEventListener('click', () => startOver());
   $('clearRoad').addEventListener('click', () => {

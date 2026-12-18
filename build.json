@@ -1350,8 +1350,8 @@
     "index.html": "sha256:48b78a63bb9051c1bc58974e28c560461fbd049efb5294421ddd238d3d139c58",
     "airport-city/index.html": "sha256:19b479e81235b3569ad0b650da1dbbaf554c172cd9569783443d30d0a9beb25e"
   },
-  "build": 6,
-  "built_at": "2026-12-13T20:20:00+05:30",
+  "build": 7,
+  "built_at": "2026-12-18T13:45:00+05:30",
   "note": "hashes are of the files as committed here; compare against the served bytes",
   "site": "gruha-nirman"
 }

@@ -559,7 +559,9 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 .tour { position: relative; }
 .tour.is-on { height: 400vh; }
 .tour.is-on .stage { position: sticky; top: var(--topbar-h, 0px); height: calc(100vh - var(--topbar-h, 0px)); display: flex; flex-direction: column; }
-.tour.is-on .stage-canvas { flex: 1 1 auto; height: auto; min-height: 0; }
+/* The canvas takes what is left after the caption, never the other way round:
+   a zero flex basis means the caption is measured first and the 3D gets the rest. */
+.tour.is-on .stage-canvas { flex: 1 1 0; height: auto; min-height: 180px; }
 /* The copy never shrinks: the canvas gives up height instead, so nothing in the
    caption can be pushed past the bottom of the screen. */
 .tour.is-on .tour-copy { flex: 0 0 auto; }
@@ -599,7 +601,9 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 }
 .tour-axo figcaption { display: none; }
 @media (min-width: 720px) {
-  .tour-copy.has-axo { display: grid; grid-template-columns: minmax(0, 1fr) 260px; column-gap: var(--s4); align-items: end; }
+  /* The line and its drawing are one block: the drawing follows the text at a
+     fixed distance instead of being flung to the far edge of a wide screen. */
+  .tour-copy.has-axo { display: grid; grid-template-columns: fit-content(58ch) 300px; column-gap: var(--s4); align-items: end; justify-content: start; }
   .tour-copy.has-axo .tour-dots, .tour-copy.has-axo #tourText, .tour-copy.has-axo .tour-next { grid-column: 1; }
   .tour-copy.has-axo .tour-axo { grid-column: 2; grid-row: 1 / span 3; align-self: center; margin: 0; }
 }

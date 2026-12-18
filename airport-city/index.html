@@ -574,6 +574,16 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 .tour-dots button span { display: block; width: 24px; height: 2px; background: rgba(243, 239, 230, 0.3); transition: background var(--d-state) var(--ease); }
 .tour-dots button:hover span { background: rgba(243, 239, 230, 0.6); }
 .tour-dots button[aria-current='true'] span { background: #f3efe6; }
+/* Drawing-led variant for a phone: the drawing at full caption width and a short
+   line under it. Switched on with .axo-lead on the body; the default stays the
+   text beat until this is chosen. */
+#tourLineShort { display: none; }
+@media (max-width: 719px) {
+  body.axo-lead .tour-copy.has-axo .tour-axo { display: block; }
+  body.axo-lead .tour-copy.has-axo .tour-axo svg { max-width: 100%; }
+  body.axo-lead .tour-copy.has-axo #tourLine { display: none; }
+  body.axo-lead .tour-copy.has-axo #tourLineShort { display: block; }
+}
 /* The drawing rides beside the line only where it is big enough to read: at
    phone width its dimension labels are illegible, and a drawing you cannot read
    is decoration. On a phone the card below carries it at full size. */
@@ -754,6 +764,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
           <p class="tour-step" id="tourStep"></p>
           <p class="tour-title" id="tourTitle"></p>
           <p class="tour-line" id="tourLine"></p>
+          <p class="tour-line" id="tourLineShort"></p>
         </div>
         <div class="tour-axo" id="tourAxo" hidden></div>
         <p class="tour-next" id="tourNext" hidden><button type="button" id="tourPlan">Pick a plot on the plan</button></p>
@@ -1631,11 +1642,15 @@ function axonometric(p) {
     }
   }
 
+  const labelPts = [];
   const label = (i, text) => {
     const a = poly[i];
     const b = poly[(i + 1) % n];
-    const mx = (a[0] + b[0]) / 2 + outward[i][0] * 17;
-    const my = (a[1] + b[1]) / 2 + outward[i][1] * 17 + 4;
+    // Inside the plot, not outside it: a label drawn inside the footprint cannot
+    // leave the frame at any size.
+    const mx = (a[0] + b[0]) / 2 - outward[i][0] * 12;
+    const my = (a[1] + b[1]) / 2 - outward[i][1] * 12 + 4;
+    labelPts.push([mx, my]);
     return `<text class="axo-dim" x="${mx.toFixed(1)}" y="${my.toFixed(1)}" text-anchor="middle">${text}</text>`;
   };
 
@@ -1653,11 +1668,15 @@ function axonometric(p) {
   const bx = cx + ux * (reach + 44);
   const by = cy + uy * (reach + 44);
 
+  // the dimension labels are part of the drawing, so they are inside the frame
+  const frontLabel = label(front, `${p.frontageFt} ft`);
+  const sideLabel = label(sideEdge, `${p.depthFt} ft`);
+
   // the facing label is part of the drawing, so it is inside the frame too
   const lx = bx + ux * 14;
   const ly = by + uy * 14 + 4;
-  const xs = poly.map((q) => q[0]).concat([ax, bx, lx - 22, lx + 22]);
-  const ys = poly.map((q) => q[1] + h).concat([ay, by, ly + 6, ...poly.map((q) => q[1])]);
+  const xs = poly.map((q) => q[0]).concat([ax, bx, lx - 22, lx + 22], labelPts.map((q) => q[0] - 34), labelPts.map((q) => q[0] + 34));
+  const ys = poly.map((q) => q[1] + h).concat([ay, by, ly + 6, ...poly.map((q) => q[1])], labelPts.map((q) => q[1] + 10), labelPts.map((q) => q[1] - 16));
   const pad = 30;
   const minX = Math.min(...xs) - pad;
   const maxX = Math.max(...xs) + pad;
@@ -1669,8 +1688,8 @@ function axonometric(p) {
       aria-label="Axonometric drawing of plot ${p.no}: ${p.frontageFt} feet frontage, ${p.depthFt} feet deep, facing ${p.facing.toLowerCase()}">
       ${sides.join('')}
       <polygon points="${poly.map((q) => `${q[0].toFixed(1)},${q[1].toFixed(1)}`).join(' ')}" fill="#f4efe4" stroke="#182032" stroke-width="1.4"/>
-      ${label(front, `${p.frontageFt} ft`)}
-      ${label(sideEdge, `${p.depthFt} ft`)}
+      ${frontLabel}
+      ${sideLabel}
       <line x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="#1f8f86" stroke-width="1.6"/>
       <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="3.4" fill="#1f8f86"/>
       <text class="axo-face" x="${(bx + ux * 14).toFixed(1)}" y="${(by + uy * 14 + 4).toFixed(1)}" text-anchor="middle">${p.facing.toLowerCase()}</text>
@@ -1970,6 +1989,7 @@ function setBeat(index) {
   $('tourCopy').classList.toggle('has-axo', Boolean(withDrawing));
   $('tourTitle').textContent = beat.title;
   $('tourLine').textContent = beat.line(state.data, plot);
+  $('tourLineShort').textContent = plot ? `Plot ${plot.no} · ${plot.frontageFt} ft frontage · ${inr(plot.price)}` : '';
   if (state.scene) state.scene.walkTo({ mode: beat.mode, plot: plotNo || undefined });
   updateStartOver();
 }
@@ -2096,6 +2116,9 @@ function revealOnScroll() {
 // ---------- boot ----------------------------------------------------------
 
 async function boot() {
+  // The drawing-led phone beat is a variant for him to choose between, not a
+  // default: ?axo=lead shows it, anything else keeps the text beat.
+  if (new URLSearchParams(location.search).get('axo') === 'lead') document.body.classList.add('axo-lead');
   const data = LAYOUT;
   state.data = data;
 

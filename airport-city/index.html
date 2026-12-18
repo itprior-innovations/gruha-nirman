@@ -531,6 +531,19 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 }
 .sun-presets button[aria-pressed='true'] { background: #f3efe6; color: #10141d; border-color: #f3efe6; }
 
+/* ---------- the plot drawing ---------- */
+
+.axo { grid-column: 1 / -1; margin: 0; padding: var(--s3) 0 0; }
+.axo svg { display: block; width: 100%; max-width: 380px; height: auto; overflow: visible; }
+.axo figcaption { margin-top: var(--s2); font-size: var(--t1); color: var(--muted); max-width: 46ch; }
+.axo-dim { font-size: 15px; letter-spacing: 0.06em; fill: #182032; font-family: -apple-system, system-ui, sans-serif; }
+.axo-face { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; fill: #1f8f86; font-family: -apple-system, system-ui, sans-serif; }
+/* A wide card has room for the drawing beside the facts rather than under them. */
+@media (min-width: 860px) {
+  .axo { grid-column: 7 / -1; grid-row: 2; padding: 0; }
+  .axo svg { max-width: 100%; }
+}
+
 /* ---------- the walkthrough ---------- */
 
 /* Scroll is the presentation: the stage pins and the camera moves to where the
@@ -1543,6 +1556,97 @@ function renderList() {
 
 // ---------- detail card ---------------------------------------------------
 
+// The plot as a drawing, not only a number: an axonometric slab with the frontage
+// and the depth written on the edges they actually measure, and an arrow for the
+// side it faces. Drawn in the page's own paper and ink, from the same polygon the
+// flat plan uses, so it cannot disagree with it.
+function axonometric(p) {
+  const K = Math.cos(Math.PI / 6);
+  const S = Math.sin(Math.PI / 6);
+  const iso = ([x, y]) => [(x - y) * K, (x + y) * S];
+  const poly = p.polygon.map(iso);
+  const n = poly.length;
+  const cx = poly.reduce((a, q) => a + q[0], 0) / n;
+  const cy = poly.reduce((a, q) => a + q[1], 0) / n;
+  const roadY = state.data.sheet.road.y;
+
+  // The road side is the edge nearest the road: that is the frontage, whichever
+  // way the polygon happens to be wound.
+  let front = 0;
+  let best = Infinity;
+  p.polygon.forEach(([x, y], i) => {
+    const [, y2] = p.polygon[(i + 1) % n];
+    const d = Math.abs((y + y2) / 2 - roadY);
+    if (d < best) { best = d; front = i; }
+  });
+  const sideEdge = (front + 1) % n;
+
+  const h = 20;
+  const sides = [];
+  const outward = [];
+  for (let i = 0; i < n; i++) {
+    const a = poly[i];
+    const b = poly[(i + 1) % n];
+    let nx = b[1] - a[1];
+    let ny = -(b[0] - a[0]);
+    const mx = (a[0] + b[0]) / 2;
+    const my = (a[1] + b[1]) / 2;
+    if ((mx - cx) * nx + (my - cy) * ny < 0) { nx = -nx; ny = -ny; }
+    const len = Math.hypot(nx, ny) || 1;
+    outward[i] = [nx / len, ny / len];
+    if (ny > 0) {
+      sides.push(`<polygon points="${a[0].toFixed(1)},${a[1].toFixed(1)} ${b[0].toFixed(1)},${b[1].toFixed(1)} ${b[0].toFixed(1)},${(b[1] + h).toFixed(1)} ${a[0].toFixed(1)},${(a[1] + h).toFixed(1)}" fill="#ddd6c8"/>`);
+    }
+  }
+
+  const label = (i, text) => {
+    const a = poly[i];
+    const b = poly[(i + 1) % n];
+    const mx = (a[0] + b[0]) / 2 + outward[i][0] * 17;
+    const my = (a[1] + b[1]) / 2 + outward[i][1] * 17 + 4;
+    return `<text class="axo-dim" x="${mx.toFixed(1)}" y="${my.toFixed(1)}" text-anchor="middle">${text}</text>`;
+  };
+
+  // the side it faces: south for the row nearest the road, north for the far row
+  const dir = { South: [0, 1], North: [0, -1], East: [1, 0], West: [-1, 0] }[p.facing] || [0, 1];
+  const dx = (dir[0] - dir[1]) * K;
+  const dy = (dir[0] + dir[1]) * S;
+  const len = Math.hypot(dx, dy) || 1;
+  const ux = dx / len;
+  const uy = dy / len;
+  // Start the arrow clear of the slab, not on top of it.
+  const reach = Math.max(...poly.map((q) => (q[0] - cx) * ux + (q[1] - cy) * uy));
+  const ax = cx + ux * (reach + 12);
+  const ay = cy + uy * (reach + 12);
+  const bx = cx + ux * (reach + 44);
+  const by = cy + uy * (reach + 44);
+
+  // the facing label is part of the drawing, so it is inside the frame too
+  const lx = bx + ux * 14;
+  const ly = by + uy * 14 + 4;
+  const xs = poly.map((q) => q[0]).concat([ax, bx, lx - 22, lx + 22]);
+  const ys = poly.map((q) => q[1] + h).concat([ay, by, ly + 6, ...poly.map((q) => q[1])]);
+  const pad = 26;
+  const minX = Math.min(...xs) - pad;
+  const maxX = Math.max(...xs) + pad;
+  const minY = Math.min(...ys) - pad;
+  const maxY = Math.max(...ys) + pad;
+
+  return `<figure class="axo">
+    <svg viewBox="${minX.toFixed(0)} ${minY.toFixed(0)} ${(maxX - minX).toFixed(0)} ${(maxY - minY).toFixed(0)}" role="img"
+      aria-label="Axonometric drawing of plot ${p.no}: ${p.frontageFt} feet frontage, ${p.depthFt} feet deep, facing ${p.facing.toLowerCase()}">
+      ${sides.join('')}
+      <polygon points="${poly.map((q) => `${q[0].toFixed(1)},${q[1].toFixed(1)}`).join(' ')}" fill="#f4efe4" stroke="#182032" stroke-width="1.4"/>
+      ${label(front, `${p.frontageFt} ft`)}
+      ${label(sideEdge, `${p.depthFt} ft`)}
+      <line x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="#1f8f86" stroke-width="1.6"/>
+      <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="3.4" fill="#1f8f86"/>
+      <text class="axo-face" x="${(bx + ux * 14).toFixed(1)}" y="${(by + uy * 14 + 4).toFixed(1)}" text-anchor="middle">${p.facing.toLowerCase()}</text>
+    </svg>
+    <figcaption>Drawn from the same plot polygon as the plan above. ${p.frontageFt} ft frontage, ${p.depthFt} ft deep, facing ${p.facing.toLowerCase()}.</figcaption>
+  </figure>`;
+}
+
 function renderDetail() {
   const d = state.data;
   const el = $('detail');
@@ -1574,6 +1678,7 @@ function renderDetail() {
       <div><dt>Facing</dt><dd>${p.facing}${p.corner ? ' · corner' : ''}</dd></div>
       <div><dt>Size</dt><dd>${p.frontageFt} × ${p.depthFt} ft</dd></div>
     </dl>
+    ${axonometric(p)}
     <p class="detail-road">${whereItSits(p)}</p>
     <div class="detail-actions">
       <button class="btn btn-primary" type="button" id="see3d">See it in 3D</button>

@@ -2135,7 +2135,7 @@ async function boot() {
   $('stamp').textContent = data.sheet.stamp;
   $('foot').innerHTML = `<p>Approvals: ${data.project.approvals}. Plot sizes and prices here are sample data built from the indicative plot plan. ${data.sheet.source}</p>
     <p>Status as at ${dateLabel(data.status.asAt)}. Confirm with <a href="mailto:${data.contact.email}">${data.contact.name}</a>, ${data.contact.email}, <a href="${data.contact.site}">${data.contact.site.replace(/^https?:\/\//, '')}</a>, before you commit to a plot.</p>
-    <p class="foot-build">Build 7 · 18 Dec 2026, 1:45 pm IST · <span class="nb">airport-city</span></p>`;
+    <p class="foot-build">Updated <span id="footUpdated">—</span> · <span class="nb">airport-city</span></p>`;
 
   renderPlan();
   renderLegend();
@@ -2167,6 +2167,15 @@ async function boot() {
     }
     updateStartOver();
   });
+
+  // The footer used to carry a hand-typed build time, which went stale the moment
+  // anything changed. This is the served file's own date, so it is always true.
+  const servedAt = new Date(document.lastModified);
+  if (!Number.isNaN(servedAt.getTime())) {
+    $('footUpdated').textContent = `${servedAt.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true })} IST`;
+  } else {
+    $('footUpdated').closest('.foot-build').remove();
+  }
 
   revealOnScroll();
   $('tourPlan').addEventListener('click', () => {

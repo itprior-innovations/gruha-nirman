@@ -574,15 +574,16 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 .tour-dots button span { display: block; width: 24px; height: 2px; background: rgba(243, 239, 230, 0.3); transition: background var(--d-state) var(--ease); }
 .tour-dots button:hover span { background: rgba(243, 239, 230, 0.6); }
 .tour-dots button[aria-current='true'] span { background: #f3efe6; }
-/* Drawing-led variant for a phone: the drawing at full caption width and a short
-   line under it. Switched on with .axo-lead on the body; the default stays the
-   text beat until this is chosen. */
+/* On a phone the plot beat is drawing-led: the drawing at full caption width and
+   a short line under it. The model has already told the reader where the plot is
+   by then, and what they came to see is the plot itself. On a wide screen there
+   is room for the model and the drawing, so the full line stays. */
 #tourLineShort { display: none; }
 @media (max-width: 719px) {
-  body.axo-lead .tour-copy.has-axo .tour-axo { display: block; }
-  body.axo-lead .tour-copy.has-axo .tour-axo svg { max-width: 100%; }
-  body.axo-lead .tour-copy.has-axo #tourLine { display: none; }
-  body.axo-lead .tour-copy.has-axo #tourLineShort { display: block; }
+  .tour-copy.has-axo .tour-axo { display: block; }
+  .tour-copy.has-axo .tour-axo svg { max-width: 100%; }
+  .tour-copy.has-axo #tourLine { display: none; }
+  .tour-copy.has-axo #tourLineShort { display: block; }
 }
 /* The drawing rides beside the line only where it is big enough to read: at
    phone width its dimension labels are illegible, and a drawing you cannot read
@@ -2116,9 +2117,6 @@ function revealOnScroll() {
 // ---------- boot ----------------------------------------------------------
 
 async function boot() {
-  // The drawing-led phone beat is a variant for him to choose between, not a
-  // default: ?axo=lead shows it, anything else keeps the text beat.
-  if (new URLSearchParams(location.search).get('axo') === 'lead') document.body.classList.add('axo-lead');
   const data = LAYOUT;
   state.data = data;
 

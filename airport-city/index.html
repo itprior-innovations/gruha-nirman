@@ -1273,6 +1273,31 @@ export function createScene({ mount, data, onSelect, onCompass, onChange }) {
   // Guided beats for the scroll walkthrough. Each beat puts the camera where one
   // question gets answered: the road you arrive on, the rows, a single plot, the
   // corner. The page owns the words; the scene owns the geometry.
+  // A dimension label half out of frame reads as a broken drawing, which is worse
+  // than no dimension at all. Pull the camera back until the plot and both labels
+  // are inside the frame at whatever aspect this screen is.
+  function fitRadiusFor(points, theta, phi, radius, target) {
+    const probe = new THREE.PerspectiveCamera(camera.fov, camera.aspect, 0.1, 2000);
+    const sinPhi = Math.sin(phi);
+    for (let r = radius; r <= radius * 2.4; r += 0.5) {
+      probe.position.set(
+        target.x + r * sinPhi * Math.sin(theta),
+        target.y + r * Math.cos(phi),
+        target.z + r * sinPhi * Math.cos(theta),
+      );
+      probe.lookAt(target);
+      probe.updateMatrixWorld();
+      probe.updateProjectionMatrix();
+      let fits = true;
+      for (const pt of points) {
+        const q = pt.clone().project(probe);
+        if (Math.abs(q.x) > 0.82 || Math.abs(q.y) > 0.8 || q.z > 1) { fits = false; break; }
+      }
+      if (fits) return r;
+    }
+    return radius * 2.4;
+  }
+
   function walkTo(step = {}) {
     planView = false;
     lastStep = step;
@@ -1284,7 +1309,7 @@ export function createScene({ mount, data, onSelect, onCompass, onChange }) {
       // describe first.
       desired.target.set(wx(road.x1 + (portrait ? 130 : 140)), H * 0.4, wz(road.y));
       desired.radius = portrait ? 30 : 32;
-      desired.phi = portrait ? 1.22 : 1.26;
+      desired.phi = portrait ? 1.02 : 1.26;
       desired.theta = -Math.PI / 2;
       dimGroup.visible = false;
       // A close view cuts plot numbers in half at the frame edge, which reads as
@@ -1301,6 +1326,10 @@ export function createScene({ mount, data, onSelect, onCompass, onChange }) {
         drawDimensions(step.plot);
         dimGroup.visible = true;
         labelGroup.visible = true;
+        const marks = [entry.centre.clone()];
+        for (const child of dimGroup.children) if (child.isSprite) marks.push(child.position.clone());
+        for (const [x, y] of entry.plot.polygon) marks.push(new THREE.Vector3(wx(x), H, wz(y)));
+        desired.radius = fitRadiusFor(marks, desired.theta, desired.phi, desired.radius, desired.target);
       } else {
         desired.radius = portrait ? 34 : 26;
         desired.phi = 0.55;

@@ -459,12 +459,16 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 
 .compass {
   position: absolute; top: var(--s2); right: var(--s2);
-  width: 44px; height: 44px; border: 1px solid rgba(243, 239, 230, 0.4); border-radius: 50%;
+  width: 52px; height: 52px; border: 1px solid rgba(243, 239, 230, 0.4); border-radius: 50%;
   display: grid; place-items: center;
   color: #f3efe6; font-size: var(--t1);
 }
-.compass-dial { display: grid; place-items: center; width: 100%; height: 100%; transition: transform var(--d-state) var(--ease); }
-.compass-n { font-size: var(--t1); letter-spacing: 0.1em; }
+.compass-dial { position: relative; display: block; width: 100%; height: 100%; transition: transform var(--d-state) var(--ease); }
+/* The needle turns to the bearing; the letter is counter-rotated so it always
+   reads as an N. A rotating letter reads as a Z at some angles. */
+.compass-needle { position: absolute; left: 50%; top: 21px; width: 1px; height: 8px; margin-left: -0.5px; background: #f3efe6; }
+.compass-needle::before { content: ''; position: absolute; left: -3px; top: -5px; border-left: 3.5px solid transparent; border-right: 3.5px solid transparent; border-bottom: 6px solid #f3efe6; }
+.compass-n { position: absolute; left: 50%; top: 2px; transform: translateX(-50%); transform-origin: 50% 50%; transition: transform var(--d-state) var(--ease); font-size: var(--t1); letter-spacing: 0.1em; line-height: 1; }
 
 .stage-hud { position: absolute; top: var(--s2); left: var(--s2); display: flex; gap: var(--s1); }
 .chip {
@@ -703,7 +707,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
         <span class="open3d-sub">660 KB, loads only when you tap</span>
       </button>
       <div class="stage-canvas" id="stageCanvas" hidden>
-        <div class="compass" id="compass" hidden><span class="compass-dial" id="compassDial"><span class="compass-n">N</span></span></div>
+        <div class="compass" id="compass" hidden><span class="compass-dial" id="compassDial"><span class="compass-needle"></span><span class="compass-n" id="compassN">N</span></span></div>
         <div class="stage-hud" id="stageHud" hidden>
           <button type="button" class="chip" id="planToggle" aria-pressed="false">Plan view</button>
           <button type="button" class="chip" id="resetView" aria-label="Reset the view and clear the selected plot">Reset view</button>
@@ -1825,6 +1829,7 @@ async function open3D(focusNo) {
       onSelect: (no) => select(no, 'scene'),
       onCompass: (deg) => {
         $('compassDial').style.transform = `rotate(${deg}deg)`;
+        $('compassN').style.transform = `translateX(-50%) rotate(${-deg}deg)`;
       },
       onChange: () => updateStartOver(),
     });

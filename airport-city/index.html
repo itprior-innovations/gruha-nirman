@@ -1467,7 +1467,9 @@ const dateLabel = (iso) => {
 };
 
 function pageUrl() {
-  return location.href.split('#')[0];
+  // The page itself, without whatever query string the reader arrived on: a
+  // shared plot should not carry someone else's tracking tag to the next person.
+  return location.origin + location.pathname;
 }
 
 function statusOf(plot) {
@@ -1791,7 +1793,7 @@ function shareHref(p) {
   const s = statusOf(p);
   const text = [
     `${state.data.project.name}, ${state.data.project.area}`,
-    `Plot ${p.no} · ${p.areaSqYd} sq yd · ${inr(p.price)} · ${s.label}`,
+    `Plot ${p.no} · ${p.frontageFt} × ${p.depthFt} ft · ${p.areaSqYd} sq yd · ${inr(p.price)} · ${s.label}`,
     `${pageUrl()}#plot-${p.no}`,
   ].join('\n');
   return `https://wa.me/?text=${encodeURIComponent(text)}`;
